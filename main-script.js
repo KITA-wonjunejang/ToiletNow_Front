@@ -8,7 +8,7 @@ function initMap() {
     map = new google.maps.Map(document.getElementById("map-canvas"), {
         center: defaultLocation,
         zoom: 14,
-        mapId: "AIzaSyBLNSVvNTMRCrWH8Diu9bcpt8PK7dT8TqU", // Google Cloud에서 생성한 Map ID (스타일 적용 가능)
+        mapId: "66b8fd7bcac0ecdee5365ac6", // Google Cloud에서 생성한 Map ID (스타일 적용 가능)
         disableDefaultUI: true // 기본 UI (줌 버튼 등) 숨기기
     });
 
