@@ -68,7 +68,15 @@ body, html {
     color: var(--text-sub);
     cursor: pointer;
 }
-
+.btn-login {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
 /* 2. 카드 공통 스타일 */
 .card {
     background: var(--bg-white);
