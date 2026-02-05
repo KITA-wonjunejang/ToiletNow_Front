@@ -1,0 +1,251 @@
+:root {
+    --primary-blue: #2196F3;
+    --light-blue: #E3F2FD;
+    --success-green: #4CAF50;
+    --bg-white: #FFFFFF;
+    --bg-gray: #F5F7FA; /* 미세한 그레이로 카드 구분 */
+    --border-color: #ECEFF1;
+    --text-main: #263238;
+    --text-sub: #607D8B;
+    --shadow: 0 8px 24px rgba(149, 157, 165, 0.15);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Pretendard', sans-serif;
+    background-color: var(--bg-white); /* 전체 배경 화이트 */
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* 배경 이미지 제거 또는 아주 연하게 처리 */
+.hero-bg {
+    display: none; /* 배경 사진을 완전히 없애고 화이트로 유지 */
+}
+
+.main-wrapper {
+    padding: 20px;
+    max-width: 540px; /* 모바일 앱 느낌을 위해 너비 제한 */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 1. 헤더 스타일 */
+.glass-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5px;
+    background: transparent;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    height: 35px;
+}
+
+.logo h1 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    margin: 0;
+}
+
+.btn-logout {
+    background: var(--bg-gray);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--text-sub);
+    cursor: pointer;
+}
+.btn-login {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+/* 2. 카드 공통 스타일 */
+.card {
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+
+/* 3. 검색 섹션 */
+.search-section h2 {
+    font-size: 1.15rem;
+    margin: 0 0 15px 0;
+}
+
+.search-bar-container {
+    display: flex;
+    background: var(--bg-gray);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.search-bar-container input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    font-size: 1rem;
+}
+
+.search-icon {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.filter-group {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+.filter-group::-webkit-scrollbar { display: none; }
+
+.filter-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--light-blue);
+    color: var(--primary-blue);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.chip-icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* 4. 지도 섹션 */
+#map-canvas {
+    width: 100%;
+    height: 280px;
+    background: #E0E0E0;
+    border-radius: 16px;
+    margin-bottom: 16px;
+}
+
+.map-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.map-overlay-text p {
+    font-size: 0.85rem;
+    margin: 0 0 8px 0;
+    color: var(--text-sub);
+}
+
+.btn-list-view {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.btn-current-location {
+    background: var(--bg-white);
+    border: 1.5px solid var(--primary-blue);
+    color: var(--primary-blue);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 5. 정보 시트 (하단 상세 정보) */
+.info-sheet {
+    border-top: 4px solid var(--primary-blue); /* 상단에 포인트 컬러 */
+}
+
+.badge.open {
+    background: var(--success-green);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+.stats {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    margin: 10px 0;
+}
+
+.info-icon { width: 14px; }
+
+.facility-icons {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+    justify-content: flex-start;
+}
+
+.facility-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.detail-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.facility-item span {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.btn-nav {
+    width: 100%;
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(33, 150, 243, 0.3);
+}
