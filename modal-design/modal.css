@@ -1,0 +1,83 @@
+/*기본 레이아웃 스타일*/
+* {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-decoration: none;
+}
+
+/*모달 스타일*/
+#modal_back {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal {
+  margin: 0 auto;
+  width: 320px;
+  height: 160px;
+  padding: 25px;
+  background: #fff;
+  color: #000;
+  border-radius: 15px;
+  box-sizing: border-box;
+  font-size: 18px;
+  font-weight: bold;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  align-content: space-between;
+}
+.modal p {
+  width: 100%;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+.modal p span {
+  display: block;
+  font-size: 12px;
+  color: #999;
+}
+
+/*모달 버튼 스타일*/
+.modal_btn {
+  width: 120px;
+  height: 50px;
+  border: none;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.modal_btn:active {
+  color: #ccc;
+}
+
+.yes_btn,
+.check_btn {
+  background: #0088ff;
+  color: #fff;
+}
+.check_btn {
+  margin-left: auto;
+}
+.yes_btn:active,
+.check_btn:active {
+  background: #0069c4;
+}
+
+.no_btn {
+  background: #999;
+  color: #fff;
+}
+.no_btn:active {
+  background: #868686;
+}
