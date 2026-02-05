@@ -1,0 +1,201 @@
+:root {
+    --primary-blue: #2196F3;
+    --light-blue: #E3F2FD;
+    --success-green: #4CAF50;
+    --bg-white: #FFFFFF;
+    --bg-light-gray: #F8F9FA;
+    --border-color: #E0E0E0;
+    --text-main: #333333;
+    --text-sub: #666666;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Pretendard', sans-serif;
+    background-color: var(--bg-light-gray); /* 연한 회색 배경으로 카드 부각 */
+    color: var(--text-main);
+    height: 100%;
+}
+
+.main-wrapper {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 1. 헤더 영역 */
+.glass-header {
+    background: var(--bg-white);
+    padding: 12px 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    height: 32px;
+    /* 로고가 검은색일 경우 파란색 톤과 맞추기 위해 필터 사용 가능 */
+}
+
+.logo h1 {
+    font-size: 1.25rem;
+    color: var(--primary-blue);
+    margin: 0;
+    font-weight: 800;
+}
+
+.btn-logout {
+    background: white;
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: var(--text-sub);
+}
+
+/* 2. 검색 및 필터 섹션 */
+.card {
+    background: var(--bg-white);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.search-section h2 {
+    margin: 0 0 15px 0;
+    font-size: 1.1rem;
+    color: var(--text-main);
+}
+
+.search-bar-container {
+    background: var(--bg-light-gray);
+    border-radius: 50px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    margin-bottom: 15px;
+}
+
+.search-bar-container input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    font-size: 0.95rem;
+}
+
+.search-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.filter-group {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.filter-chip {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* 3. 지도 영역 (Map Finder) */
+.map-finder-container {
+    padding: 10px;
+}
+
+#map-canvas {
+    height: 300px;
+    background: #EBEBEB;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.map-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-list-view {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.btn-current-location {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 4. 하단 상세 정보 (Info Sheet) */
+.info-sheet {
+    background: #444; /* 하단 카드는 사진처럼 다크한 포인트를 유지하거나 화이트로 변경 가능 */
+    color: white;
+}
+
+.info-sheet.white-mode { /* 화이트 모드 적용 시 */
+    background: white;
+    color: var(--text-main);
+}
+
+.badge.open {
+    background: var(--success-green);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    margin-left: 8px;
+}
+
+.btn-nav {
+    width: 100%;
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-top: 15px;
+    cursor: pointer;
+}
