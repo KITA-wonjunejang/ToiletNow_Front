@@ -97,21 +97,37 @@ function loadToiletMarkers(centerLocation) {
     });
 }
 
-// 로그아웃 처리 (다른 페이지에서 호출할 때 사용)
 function handleLogout() {
     if(confirm("로그아웃 하시겠습니까?")) {
-        // 실제 서버에 로그아웃 요청 (fetch)
-        // fetch('/logout.do', { method: 'POST' }).then(...)
-        
-        localStorage.removeItem('userToken'); // 자동 로그인 정보 삭제
-        localStorage.removeItem('userName'); 
-        alert("로그아웃 되었습니다.");
-        window.location.href = 'login.html'; // 로그인 페이지로 이동
+        // 1. 서버 세션 종료를 위해 서블릿 호출 (fetch 사용 시 페이지 이동 없음)
+        fetch('logout.do', { method: 'POST' })
+        .then(response => {
+            // 2. 로컬 저장소 데이터 삭제
+            localStorage.removeItem('userToken');
+            localStorage.removeItem('userName'); 
+            
+            // 3. UI 즉시 업데이트 (페이지 새로고침 없이 사용자 정보 숨기기)
+            const userMenu = document.querySelector('.user-menu');
+            if (userMenu) {
+                // 로그인 버튼으로 교체하거나 UI를 비웁니다.
+                userMenu.innerHTML = `<button onclick="location.href='login.html'" class="btn-login">로그인</button>`;
+            }
+
+            alert("로그아웃 되었습니다.");
+            
+            // 4. 페이지를 새로고침하여 상태를 반영 (가장 확실한 방법)
+            window.location.reload(); 
+        })
+        .catch(error => {
+            console.error('로그아웃 중 오류 발생:', error);
+            // 에러 시에도 안전하게 메인으로 유지
+            window.location.href = 'main.html';
+        });
     }
 }
 
 // 페이지 로드 시 Google Map 초기화 (HTML의 script 태그에서 callback=initMap 지정)
-// 여기서는 API 키를 직접 넣지 않고 콜백 방식으로 로드할 때만 동작합니다.
+// 여기서는 API 키를 직접 넣지 않고 콜백 방식으로 로드할 때만 동작 
 // 만약 <script src="..."></script>를 사용한다면 window.onload = initMap; 으로 변경
 window.onload = () => {
     if (typeof google !== 'undefined' && google.maps) {
