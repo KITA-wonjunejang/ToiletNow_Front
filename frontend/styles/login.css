@@ -1,0 +1,104 @@
+:root {
+    --primary-blue: #2196F3;
+    --text-main: #263238;
+    --text-sub: #90A4AE;
+    --bg-gray: #F5F7FA;
+    --white: #FFFFFF;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Pretendard', sans-serif;
+    background-color: var(--bg-gray); /* 배경은 아주 연한 그레이 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-card {
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-logo {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+.brand-name {
+    font-size: 1.5rem;
+    color: var(--primary-blue);
+    margin: 0;
+    font-weight: 800;
+}
+
+.sub-text {
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    margin: 8px 0 30px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ECEFF1;
+    border-radius: 12px;
+    background-color: var(--bg-gray);
+    box-sizing: border-box;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.input-group input:focus {
+    border: 1.5px solid var(--primary-blue);
+}
+
+.btn-login-submit {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.auth-links {
+    margin-top: 25px;
+    font-size: 0.85rem;
+}
+
+.auth-links a {
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+.divider {
+    margin: 0 10px;
+    color: #CFD8DC;
+}
+
+.back-to-main {
+    margin-top: 20px;
+    font-size: 0.85rem;
+}
+
+.back-to-main a {
+    color: var(--text-sub);
+    text-decoration: underline;
+}
