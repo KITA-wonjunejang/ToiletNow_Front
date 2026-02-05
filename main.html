@@ -16,7 +16,7 @@
                 <img src="logo.png" alt="Toilet Now Logo"> <h1>토일렛나우</h1>
             </div>
             <div class="user-menu">
-                <span class="user-name"><b>길동</b>님, 반갑습니다!</span>
+                <span class="user-name"><b>USER</b>님, 반갑습니다!</span>
                 <button onclick="handleLogout()" class="btn-logout">로그아웃</button>
             </div>
         </header>
@@ -24,7 +24,7 @@
         <section class="search-section card">
             <h2>어떤 화장실을 찾으시나요?</h2>
             <div class="search-bar-container">
-                <input type="text" placeholder="지역명을 입력해주세요 (예: 강남동)" id="searchInput">
+                <input type="text" placeholder="지역명을 입력해주세요 (예: 역삼동)" id="searchInput">
                 <button class="search-icon" onclick="searchToilet()">🔍</button>
             </div>
             
@@ -60,15 +60,29 @@
         </section>
 
         <section class="info-sheet card">
-            <div class="toilet-info">
-                <h3>강남역 1번 출구 공중화장실 <span class="badge open">개방중</span></h3>
-                <p>🚶 도보 3분 (210m) | ⭐ 4.5</p>
-                <div class="facility-icons">
-                    <span>👶 기저귀 OK</span>
-                    <span>🛡️ CCTV 설치</span>
-                    <span>♿ 장애인 전용</span>
-                </div>
+                <div class="toilet-info">
+        <h3>강남역 1번 출구 공중화장실 <span class="badge open">개방중</span></h3>
+        <div class="stats">
+            <img src="icons/walk.png" alt="도보" class="info-icon"> 도보 3분 (210m) 
+            <span class="divider">|</span> 
+            <img src="icons/star.png" alt="별점" class="info-icon"> 4.5
+        </div>
+        
+        <div class="facility-icons">
+            <div class="facility-item">
+                <img src="icons/baby.png" alt="기저귀" class="detail-icon">
+                <span>기저귀 OK</span>
             </div>
+            <div class="facility-item">
+                <img src="icons/shield.png" alt="CCTV" class="detail-icon">
+                <span>CCTV 설치</span>
+            </div>
+            <div class="facility-item">
+                <img src="icons/wheelchair.png" alt="장애인" class="detail-icon">
+                <span>장애인 전용</span>
+            </div>
+    </div>
+</div>
             <button class="btn-nav">길찾기 시작</button>
         </section>
     </div>
