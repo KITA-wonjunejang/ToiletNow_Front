@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>토일렛나우 - 스마트 화장실 찾기</title>
+    <link rel="stylesheet" href="main-style.css" />
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"
+    />
+  </head>
+  <body>
+    <div class="hero-bg"></div>
+
+    <div class="main-wrapper">
+      <header class="glass-header">
+        <div class="logo">
+          <img src="../../assets/images/logo.png" alt="Toilet Now Logo" />
+          <h1>토일렛나우</h1>
+        </div>
+        <div class="user-menu">
+          <span class="user-name"><b>USER</b>님, 반갑습니다!</span>
+          <button onclick="handleLogout()" class="btn-logout">로그아웃</button>
+        </div>
+      </header>
+
+      <section class="search-section card">
+        <h2>어떤 화장실을 찾으시나요?</h2>
+        <div class="search-bar-container">
+          <input type="text" placeholder="지역명을 입력해주세요 (예: 역삼동)" id="searchInput" />
+          <button class="search-icon" onclick="searchToilet()">🔍</button>
+        </div>
+
+        <div class="filter-group">
+          <button class="filter-chip">
+            <img src="../../assets/images/baby.png" alt="기저귀" class="chip-icon" /> 기저귀 교환대
+          </button>
+          <button class="filter-chip">
+            <img src="../../assets/images/shield.png" alt="안심" class="chip-icon" /> 여성
+            안심(CCTV)
+          </button>
+          <button class="filter-chip">
+            <img src="../../assets/images/wheelchair.png" alt="장애인" class="chip-icon" /> 장애인
+            편의
+          </button>
+          <button class="filter-chip">
+            <img src="../../assets/images/star.png" alt="별점" class="chip-icon" /> 별점 높은 순
+          </button>
+        </div>
+      </section>
+
+      <section class="map-finder-container card">
+        <div id="map-canvas" class="map-placeholder"></div>
+        <div class="map-controls">
+          <div class="map-overlay-text">
+            <p>📍 내 주변 500m 이내 화장실 <b>12개</b> 발견!</p>
+            <button class="btn-list-view">목록 보기</button>
+          </div>
+          <button class="btn-current-location" onclick="moveToCurrentLocation()">
+            <span>내 위치로 이동</span>
+            <span class="arrow-icon">➡️</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="info-sheet card">
+        <div class="toilet-info">
+          <h3>강남역 1번 출구 공중화장실 <span class="badge open">개방중</span></h3>
+          <div class="stats">
+            <img src="../../assets/images/walk.png" alt="도보" class="info-icon" /> 도보 3분 (210m)
+            <span class="divider">|</span>
+            <img src="../../assets/images/star.png" alt="별점" class="info-icon" /> 4.5
+          </div>
+
+          <div class="facility-icons">
+            <div class="facility-item">
+              <img src="../../assets/images/baby.png" alt="기저귀" class="detail-icon" />
+              <span>기저귀 OK</span>
+            </div>
+            <div class="facility-item">
+              <img src="../../assets/images/shield.png" alt="CCTV" class="detail-icon" />
+              <span>CCTV 설치</span>
+            </div>
+            <div class="facility-item">
+              <img src="../../assets/images/wheelchair.png" alt="장애인" class="detail-icon" />
+              <span>장애인 전용</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-nav">길찾기 시작</button>
+      </section>
+    </div>
+
+    <script src="main-script.js"></script>
+  </body>
+</html>
