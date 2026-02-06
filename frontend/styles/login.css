@@ -102,3 +102,75 @@ body {
     color: var(--text-sub);
     text-decoration: underline;
 }
+
+/* 비밀번호 그룹 내 아이콘 배치 */
+.password-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-group input {
+    width: 100%;
+    padding-right: 45px; /* 아이콘 공간 */
+}
+
+#togglePassword {
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+    color: #999;
+    font-size: 18px;
+}
+/* 부모: 아이콘 배치의 울타리 역할 */
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+/* 입력창: 우측에 아이콘이 들어갈 공간(40px)을 비워둠 */
+.password-container input {
+    width: 100%;
+    padding: 12px 45px 12px 15px; /* 오른쪽 padding을 충분히 줌 */
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* 아이콘: 입력창 안쪽 우측에 고정 */
+#togglePw {
+    position: absolute;
+    right: 15px;           /* 오른쪽 끝에서 15px 안쪽으로 */
+    top: 50%;              /* 세로 중앙 배치 시작 */
+    transform: translateY(-50%); /* 정확한 중앙 정렬 */
+    width: 20px;           /* 아이콘 크기 조절 */
+    height: auto;
+    cursor: pointer;
+    z-index: 5;            /* input보다 위에 보이게 */
+    opacity: 0.5;          /* 기본 투명도 (선택) */
+}
+/* 구글 버튼 스타일 */
+.btn-google {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #F1F5F9;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.btn-google img { width: 18px; }
+
+.divider {
+    text-align: center;
+    margin: 20px 0;
+    color: #999;
+    position: relative;
+}
+ 
