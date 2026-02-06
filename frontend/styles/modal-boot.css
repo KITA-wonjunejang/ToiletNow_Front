@@ -1,0 +1,91 @@
+/* 미리보기 컨테이너 */
+.all-modals-preview {
+  display: flex;
+  flex-wrap: wrap; /* 옆으로 나열하다 자리가 없으면 다음 줄로 */
+  gap: 30px;      /* 모달 사이 간격 */
+  padding: 50px;
+  background-color: #fff; /* 배경색을 주면 모달이 더 잘 보여요 */
+}
+
+/* 부트스트랩 모달의 '숨김' 속성을 강제로 해제 */
+.static-modal {
+  position: relative; /* 화면 중앙에 뜨지 않게 함 */
+  display: block !important; /* 항상 보이게 함 */
+  z-index: 1;
+}
+
+/* 미리보기 컨테이너에 배경색을 깔면 모달의 하얀색이 더 잘 보여요 */
+body {
+  background-color: #f0f0f0; /* 전체 배경을 약간 어둡게 */
+}
+/* 미리보기 컨테이너 끝 */
+
+
+/* 부트스트랩 모달 다이얼로그 커스텀 */
+.modal-content {
+  width: 340px;
+  padding: 25px;
+  border-radius: 15px;
+  border: none;
+  margin: 0 auto;
+}
+/* 버튼들을 가로로 배치하는 컨테이너 */
+.modal_btn_group {
+  display: flex;
+  justify-content: space-between; /* 버튼 사이 간격 벌리기 */
+  align-items: center;
+  margin-top: 20px; /* 본문과 버튼 사이 간격 */
+}
+
+/* 본문 텍스트 스타일 */
+.modal-body {
+  padding: 0 !important;
+}
+
+.modal_con {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.4;
+  word-break: keep-all; /* 한글 줄바꿈 예쁘게 */
+}
+
+.modal_con span {
+  display: block;
+  font-size: 13px;
+  color: #999;
+  font-weight: normal;
+  margin-top: 5px;
+}
+
+/* 확인 버튼 하나일 때 우측 정렬용 */
+.modal_btn_group.justify-content-end {
+  justify-content: flex-end;
+  gap: 0; 
+}
+
+/* 공통 버튼 스타일 */
+.modal_btn {
+  width: 135px; 
+  height: 50px;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.yes_btn, .check_btn { background: #0088ff; color: #fff; }
+.no_btn { background: #999; color: #fff; }
+
+.yes_btn:active,
+.check_btn:active {
+  background: #0069c4;
+}
+.no_btn:active {
+  background: #868686;
+}
+
+/* 확인 버튼 단독일 때 우측 정렬 */
+.single-btn {
+  margin-left: auto;
+}
