@@ -22,7 +22,7 @@ body {
 /* Page Title */
 .page-title {
   text-align: center;
-  color: var(--primary-blue);
+  color: var(--text-dark);
   font-size: 22px;
   font-weight: 700;
   padding: 20px 16px 24px;

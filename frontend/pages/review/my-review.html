@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <title>리뷰 리스트 페이지</title>
+    <title>리뷰 목록</title>
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
       rel="stylesheet"
@@ -14,17 +14,17 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script src="../../components/ui/reviewCard.js"></script>
     <script src="../../scripts/api/reviewApi.js"></script>
-    <script src="../../scripts/myReview.js"></script>
-    <!-- Custom CSS -->
+    <script src="../../scripts/review/myReview.js"></script>
+    <!-- 페이지 전용 CSS. 추후 병합 -->
     <link rel="stylesheet" href="../../styles/review.css" />
   </head>
   <body>
-    <!-- Page Title -->
+    <!-- 페이지명 -->
     <div class="page-title"><span id="userName"></span>님의 후기 내역</div>
 
-    <!-- Review List -->
+    <!-- 리뷰목록 -->
     <div class="review-list" id="reviewList">
-      <!-- Reviews will be rendered here by JavaScript -->
+      <!-- 컴포넌트로 리스트 렌더링 -->
     </div>
     </div>
   </body>
