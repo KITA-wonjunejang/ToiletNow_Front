@@ -1,5 +1,6 @@
 :root {
   --primary-blue: #1e90ff;
+  --primary-blue-light: #e8f4ff; /* primary-blue와 어울리는 연한 배경색 */
   --star-color: #ffa500;
   --card-bg: #f5f9ff;
   --text-dark: #333;
@@ -30,7 +31,12 @@ body {
 
 /* Review List */
 .review-list {
-  padding: 0 16px 24px;
+  padding: 0 12px 24px;
+}
+
+/* Review List Container */
+#reviewList {
+  padding: 0 16px; /* 좌우 여백 16px */
 }
 
 /* Review Card */
@@ -38,8 +44,13 @@ body {
   background: var(--card-bg);
   border-radius: 16px;
   padding: 16px;
+  margin-top: 12px;
   margin-bottom: 12px;
   width: 100%;
+  border: 1px solid #e0e0e0; /* 기본 테두리 */
+  transition: all 0.3s ease;
+  scroll-margin-top: 20px;
+  position: relative; /* 뱃지 위치 지정을 위해 */
 }
 
 .review-header {
@@ -104,4 +115,479 @@ body {
   color: var(--text-dark);
   line-height: 1.5;
   padding-left: 52px;
+}
+
+/* Review Card Link */
+.review-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.review-card-link:hover {
+  transform: translateY(-2px);
+}
+
+.review-card-link:hover .review-card {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* My Review Style - Primary Blue */
+.review-card.my-review {
+  border: 3px solid var(--primary-blue); /* primary-blue 테두리 */
+  background-color: var(--primary-blue-light); /* primary-blue와 어울리는 연한 배경 */
+}
+
+/* My Review Badge - 우측 상단 */
+.my-review-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: var(--primary-blue);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+/* Empty Review */
+.review-card.empty-review {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+  border: 2px dashed #ddd;
+  cursor: default;
+}
+
+.empty-review-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: #999;
+}
+
+.empty-review-content i {
+  font-size: 48px;
+  color: #ccc;
+}
+
+.empty-review-content p {
+  font-size: 16px;
+  margin: 0;
+  color: #666;
+}
+
+/* Highlight Animation */
+.review-card.highlight {
+  animation: highlightPulse 2s ease-in-out;
+}
+
+@keyframes highlightPulse {
+  0%,
+  100% {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(30, 144, 255, 0.6); /* primary-blue 그림자 */
+    transform: scale(1.02);
+  }
+}
+
+/* Review Form Container */
+.review-form-container {
+  padding: 24px 16px;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.review-form-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 32px;
+}
+
+/* Star Rating Selector */
+.star-rating-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 32px;
+  color: #d0d5dd;
+  transition: all 0.2s;
+}
+
+.star-btn:hover {
+  transform: scale(1.1);
+}
+
+.star-btn .bi-star-fill {
+  color: var(--star-color);
+}
+
+.rating-label {
+  margin-left: auto;
+  font-size: 16px;
+  color: var(--text-gray);
+  font-weight: 500;
+}
+
+/* Review Textarea */
+.review-textarea-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.review-textarea {
+  width: 100%;
+  min-height: 200px;
+  padding: 16px 50px 16px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: vertical;
+  background: white;
+  color: var(--text-dark);
+}
+
+.review-textarea::placeholder {
+  color: #adb5bd;
+}
+
+.review-textarea:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.1);
+}
+
+.camera-btn {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #28a745;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.camera-btn:hover {
+  background: #218838;
+  transform: scale(1.05);
+}
+
+/* Submit Button */
+.review-submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.review-submit-btn:hover {
+  background: #357abd;
+}
+
+.review-submit-btn:active {
+  transform: scale(0.98);
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Review Action Buttons */
+/* Review Emoji Action Buttons */
+.review-emoji-actions {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.review-emoji-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.review-emoji-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.review-emoji-btn:active {
+  transform: scale(0.95);
+}
+
+/* 리뷰 컨텐츠에 패딩 추가하여 이모지와 겹치지 않도록 */
+.review-card {
+  position: relative;
+  padding-bottom: 20px; /* 이모지 버튼 공간 확보 */
+}
+
+.review-content {
+  padding-right: 80px; /* 이모지 버튼 영역 확보 */
+  min-height: 40px; /* 최소 높이 */
+}
+
+/* Modal Card CSS */
+/* Review Form Wrapper */
+.review-form-wrapper {
+  padding: 0 16px 24px; /* 좌우 여백 */
+}
+
+/* Review Form Card - 카드 스타일 추가 */
+.review-form-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 50px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e0e0e0;
+}
+
+/* Star Rating Selector */
+.star-rating-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 32px;
+  color: #d0d5dd;
+  transition: all 0.2s;
+}
+
+.star-btn:hover {
+  transform: scale(1.1);
+}
+
+.star-btn .bi-star-fill {
+  color: var(--star-color);
+}
+
+.rating-label {
+  margin-left: auto;
+  font-size: 16px;
+  color: var(--text-gray);
+  font-weight: 500;
+}
+
+/* Review Textarea */
+.review-textarea-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.review-textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: vertical;
+  background: white;
+  color: var(--text-dark);
+}
+
+.review-textarea::placeholder {
+  color: #adb5bd;
+}
+
+.review-textarea:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.1);
+}
+
+/* Submit Button */
+.review-submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.review-submit-btn:hover {
+  background: #357abd;
+}
+
+.review-submit-btn:active {
+  transform: scale(0.98);
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Modal Card */
+.modal-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 340px;
+  width: 90%;
+  text-align: center;
+  animation: slideUp 0.3s;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.modal-subtitle {
+  font-size: 14px;
+  color: var(--text-gray);
+  margin-bottom: 24px;
+}
+
+/* Modal Buttons */
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-btn-cancel {
+  background: #6c757d;
+  color: white;
+}
+
+.modal-btn-cancel:hover {
+  background: #5a6268;
+}
+
+.modal-btn-confirm {
+  background: var(--primary-blue);
+  color: white;
+}
+
+.modal-btn-confirm:hover {
+  background: #1c7ed6;
+}
+
+.modal-btn:active {
+  transform: scale(0.95);
 }

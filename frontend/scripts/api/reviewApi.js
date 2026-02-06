@@ -9,22 +9,28 @@ async function fetchReviewsByUserId(userId) {
     // if (!response.ok) throw new Error('API 요청 실패');
     // return await response.json();
 
-    // 임시 하드코딩 데이터
+    // 임시 하드코딩 데이터 (userId, toiletId 추가)
     return [
       {
         id: 1,
+        userId: userId, // 작성자 ID
+        toiletId: 101, // 화장실 ID
         rating: 4,
         createdat: "방금 전",
         content: "깨끗하고 좋은 향기가 나요.",
       },
       {
         id: 2,
+        userId: userId,
+        toiletId: 102,
         rating: 3,
         createdat: "방금 전",
         content: "좋아요",
       },
       {
         id: 3,
+        userId: userId,
+        toiletId: 103,
         rating: 4,
         createdat: "1시간 전",
         content: "매우 만족합니다.",
@@ -44,28 +50,36 @@ async function fetchReviewsByToiletId(toiletId) {
     // if (!response.ok) throw new Error('API 요청 실패');
     // return await response.json();
 
-    // 임시 하드코딩 데이터
+    // 임시 하드코딩 데이터 (userId, toiletId 추가)
     return [
       {
         id: 3,
+        userId: "1", // 작성자 ID
+        toiletId: toiletId,
         rating: 5,
         createdat: "1시간 전",
         content: "매우 깨끗합니다!",
       },
       {
         id: 4,
+        userId: "2",
+        toiletId: toiletId,
         rating: 4,
         createdat: "2시간 전",
         content: "쾌적해요",
       },
       {
         id: 5,
+        userId: "1", // 동일한 사용자가 작성
+        toiletId: toiletId,
         rating: 4,
         createdat: "3시간 전",
         content: "관리가 잘 되어있네요",
       },
       {
         id: 6,
+        userId: "3",
+        toiletId: toiletId,
         rating: 3,
         createdat: "5시간 전",
         content: "괜찮습니다",

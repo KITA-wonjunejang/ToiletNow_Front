@@ -15,10 +15,12 @@ async function initMyReviewPage(userId) {
 
     // 사용자 리뷰 가져오기
     const reviews = await fetchReviewsByUserId(userId);
-    renderReviews(reviews, "reviewList");
+
+    // 현재 사용자 ID를 전달하여 본인 리뷰 표시
+    // isLinkable = true: 마이페이지에서는 클릭 시 화장실 리뷰 페이지로 이동
+    renderReviews(reviews, "reviewList", userId, true);
   } catch (error) {
     console.error("마이페이지 리뷰 초기화 실패:", error);
-    // TODO: 에러 UI 표시
     alert("리뷰를 불러오는데 실패했습니다.");
   }
 }
