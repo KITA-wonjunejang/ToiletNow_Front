@@ -1,9 +1,19 @@
 * {
   padding: 0;
   margin: 0;
-  box-sizing: content-box;
+  box-sizing: content-box; /*부트스트랩 box, container 사이즈를 통일시킴*/
+  box-sizing: border-box;
+  font-weight: 500;
 }
 
 body {
   background-color: white;
+}
+
+/* 브라우저에서 디폴트로 제공하는 스타일을 제거하여 
+스타일 통일 */
+button {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
 }
