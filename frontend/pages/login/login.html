@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>토일렛나우 - 로그인</title>
+    <link rel="stylesheet" href="../../styles/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="top-nav">
+                <a href="javascript:history.back()"><i class="fa-solid fa-arrow-left"></i></a>
+                <img src="../../assets/images/logo2.png" alt="logo" class="top-logo">
+            </div>
+
+            <div class="logo-section">
+                <h1 class="login-title">로그인</h1>
+                <p class="sub-text">후기게시판, 문의하기를 이용하시려면 로그인해주세요.</p>
+            </div>
+
+            <button type="button" class="btn-google">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="G">
+                Google
+            </button>
+
+            <div class="divider-text">Or</div>
+
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <input type="email" id="userEmail" placeholder="example@gmail.com" required>
+                </div>
+                
+                <div class="input-group password-container">
+                    <input type="password" id="userPw" placeholder="비밀번호" required>
+                    <img src="../../assets/images/hide.png" alt="비밀번호 토글" id="togglePw">
+                </div>
+                
+                <div class="find-password">
+                    <a href="reset-password.html">비밀번호를 잊으셨나요?</a>
+                </div>
+
+                <button type="submit" class="btn-login-submit">로그인</button>
+            </form>
+
+            <div class="auth-links">
+                계정이 없으신가요? <a href="signup.html" class="link-blue">회원가입</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../scripts/api/login.js"></script>
+</body>
+</html>
