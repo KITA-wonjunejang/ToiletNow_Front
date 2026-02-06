@@ -1,15 +1,15 @@
 document.getElementById('loginForm').addEventListener('submit', function(e) {
     e.preventDefault(); // 폼 기본 제출 동작 방지
 
-    const userId = document.getElementById('userId').value;
-    const userPw = document.getElementById('userPw').value;
+    const uemail = document.getElementById('uemail').value;
+    const upassword = document.getElementById('upassword').value;
 
     // 간단한 유효성 검사
-    if (userId && userPw) {
-        console.log("로그인 요청:", userId);
+    if (uemail && userPw) {
+        console.log("로그인 요청:", uemail);
         
         // 서버 통신(fetch) 코드 
-        const handleLogin = async (uemail, userPassword) => {
+        const handleLogin = async (uemail, upassword) => {
     try {
         // 1. 서버에 로그인 요청 보내기
         const response = await fetch('http://localhost:8081/api/login', {
@@ -48,7 +48,7 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
     };
         // 현재는 성공했다고 가정하고 메인으로 이동
         localStorage.setItem('userName', '길동'); // 사용자 이름 저장
-        alert("반갑습니다, " + userId + "님!");
+        alert("반갑습니다, " + uemail + "님!");
         
         // 동일 폴더 내 main.html로 이동
         location.href = 'main.html';
