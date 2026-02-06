@@ -1,5 +1,5 @@
 // 사용자 이름 (이 값을 서버에서 받아오거나 다른 방식으로 설정)
-const currentUserName = "홍길동";
+const userName = "홍길동";
 
 // 리뷰 데이터
 const reviews = [
@@ -41,6 +41,8 @@ const reviews = [
   },
 ];
 
+const apiReviews = [];
+
 // 별점 생성 함수
 function generateStars(rating) {
   let starsHtml = "";
@@ -64,7 +66,6 @@ function createReviewCard(review) {
         </div>
         <div class="user-info">
           <div class="user-name-row">
-            <span class="user-name">${currentUserName}</span>
             <span class="review-time">• ${review.createdat}</span>
           </div>
           <div class="star-rating">
@@ -80,13 +81,19 @@ function createReviewCard(review) {
 // 리뷰 목록 렌더링
 function renderReviews() {
   const reviewList = document.getElementById("reviewList");
-  reviewList.innerHTML = reviews.map((review) => createReviewCard(review)).join("");
+  if (reviewList) {
+    reviewList.innerHTML = reviews.map((review) => createReviewCard(review)).join("");
+  } else {
+    console.error("reviewList 요소를 찾을 수 없습니다.");
+  }
 }
 
-// 사용자 이름 설정
+// 사용자 이름 설정 (요소가 있으면 설정)
 function setUserName() {
   const userNameElement = document.getElementById("userName");
-  userNameElement.textContent = currentUserName;
+  if (userNameElement) {
+    userNameElement.textContent = userName;
+  }
 }
 
 // 페이지 로드 시 리뷰 렌더링 및 사용자 이름 설정
