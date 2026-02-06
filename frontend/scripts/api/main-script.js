@@ -72,8 +72,8 @@ function searchToilet() {
 }
 
 
-// 4. (예시) 주변 화장실 마커 로드 함수
-// 실제로는 서버에서 Oracle DB의 화장실 데이터를 JSON 형태로 받아와야 합니다.
+// 4. 주변 화장실 마커 로드 함수
+// 실제로는 서버에서 Oracle DB의 화장실 데이터를 JSON 형태로 받아와야 함.
 function loadToiletMarkers(centerLocation) {
     // 기존 마커들 제거 로직 (추후 필요)
     
