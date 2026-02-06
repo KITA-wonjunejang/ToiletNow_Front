@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ToiletNow Modals</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <script defer="" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="../../styles/modal-boot.css" />
+  </head>
+  <body>
+    <!--
+      안 보이게 하려면 static-modal → fade로 바꾸고 미리보기 컨테이너를 지우기
+
+      각 모달의 시작 태그인 div(static-modal이 있는 부분)에 id를 추가하고
+      작동 실행할 버튼에 data-bs-toggle="modal" data-bs-target="#아이디명" 하면 자바스크립트가 적용된 채로 나옴
+
+      예시:
+      <div class="container mt-5">
+        <h3>모달 확인용 테스트 버튼</h3>
+        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteReviewModal">
+          리뷰 삭제 테스트
+        </button>
+      </div>
+      
+      배경을 눌렀을 때 모달이 닫히는걸 방지하고 싶다면 모달의 시작 태그에 data-bs-backdrop="static" 추가
+    -->
+
+    <!-- 리뷰 삭제 모달 -->
+    <div class="modal static-modal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-body text-center">
+            <p class="modal_con">
+              리뷰를 삭제하시겠습니까?  
+              <span>이 작업은 변경할 수 없습니다.</span>
+            </p>
+          </div>
+          <div class="modal_btn_group">
+            <button type="button" class="modal_btn no_btn" data-bs-dismiss="modal">
+              아니요
+            </button>
+            <button type="button" class="modal_btn yes_btn">네</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 리뷰 삭제 완료 모달 -->
+    <div class="modal static-modal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-body text-center">
+            <p class="modal_con mb-0">리뷰가 삭제되었습니다.</p>
+          </div>
+          <div class="modal_btn_group justify-content-end">
+            <button type="button" class="modal_btn yes_btn" data-bs-dismiss="modal">
+              확인
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 리뷰 수정 모달 -->
+  <div class="modal static-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <p class="modal_con">리뷰를 수정하시겠습니까?</p>
+        </div>
+        <div class="modal_btn_group">
+          <button type="button" class="modal_btn no_btn" data-bs-dismiss="modal">아니요</button>
+          <button type="button" class="modal_btn yes_btn">네</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 리뷰 수정 완료 모달 -->
+  <div class="modal static-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <p class="modal_con mb-0">리뷰가 수정되었습니다.</p>
+        </div>
+        <div class="modal_btn_group justify-content-end">
+          <button type="button" class="modal_btn yes_btn" data-bs-dismiss="modal">확인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 이메일 중복 확인 모달 -->
+  <div class="modal static-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <p class="modal_con">
+            사용 가능한 이메일입니다.
+            <span>이 메일을 사용하시겠습니까?</span>
+          </p>
+        </div>
+        <div class="modal_btn_group">
+          <button type="button" class="modal_btn no_btn" data-bs-dismiss="modal">아니요</button>
+          <button type="button" class="modal_btn yes_btn">네</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 이메일 중복 확인 완료 모달 -->
+  <div class="modal static-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <p class="modal_con">
+            이미 가입된 계정입니다.
+            <span>다른 이메일을 사용하거나 로그인 해주세요.</span>
+          </p>
+        </div>
+        <div class="modal_btn_group justify-content-end">
+          <button type="button" class="modal_btn yes_btn" data-bs-dismiss="modal">확인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 비밀번호 변경 모달 -->
+  <div class="modal static-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <p class="modal_con">비밀번호를 변경하시겠습니까?</p>
+        </div>
+        <div class="modal_btn_group">
+          <button type="button" class="modal_btn no_btn" data-bs-dismiss="modal">아니요</button>
+          <button type="button" class="modal_btn yes_btn">네</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 비밀번호 변경 완료 모달 -->
+  <div class="modal static-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <p class="modal_con mb-0">비밀번호가 변경되었습니다.</p>
+        </div>
+        <div class="modal_btn_group justify-content-end">
+          <button type="button" class="modal_btn yes_btn" data-bs-dismiss="modal">확인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 회원 탈퇴 모달-->
+  <div class="modal static-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <p class="modal_con">회원 탈퇴하시겠습니까?</p>
+        </div>
+        <div class="modal_btn_group">
+          <button type="button" class="modal_btn no_btn" data-bs-dismiss="modal">아니요</button>
+          <button type="button" class="modal_btn yes_btn">네</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 회원 탈퇴 완료 모달 -->
+  <div class="modal static-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <p class="modal_con mb-0">회원 탈퇴가 완료되었습니다.</p>
+        </div>
+        <div class="modal_btn_group justify-content-end">
+          <button type="button" class="modal_btn yes_btn" data-bs-dismiss="modal">
+            확인
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </body>
+</html>
