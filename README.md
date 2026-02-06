@@ -82,12 +82,15 @@
   - git commit -m "your_commit_msg"
   - git push origin your_branch # 이후부터는 -u 없이
 
-예상질문
+- eclipse의 경우 해당 프로젝트 폴더 우클릭하셔서 같은 과정 밟으시면 됩니다
+
+### 예상질문
 
 1. Conflict 발생했어요
    - 같은 부분 여러명 작업시 자주 발생
    - 타인 파트 or 협업 파트 작업시 같은 팀원들이 해당 파일 작업하고 있나 확인해주세요
-   - 같이 파일 보면서 어느 부분 수정하고, 유지할지 확인하시면 됩니다
+   - 같이 파일 보면서 어느 부분 수정하고, 유지할지 확인하시면 됩니다.
+   - 주말에 conflict 발생시 제게 연락 한번만 주시면 감사하겠습니다.
 
 2. master 브랜치로 작업했어요
 
@@ -105,7 +108,7 @@
   - git commit -m "feat: 복구한 작업 내용"
   - git push -u origin feature/정상적인이름
 
-master 브랜치 제가 막을거긴 한데.. 혹시 master로 작업되신다면 위 따라하시고 해결 안되시면 연락주세요
+- 혹시 master로 작업되신다면 위 따라하시고 해결 안되시면 연락주세요
 
 3. git push가 안돼요
    - "Updates were rejected" 에러
@@ -119,4 +122,5 @@ master 브랜치 제가 막을거긴 한데.. 혹시 master로 작업되신다�
    - git push -u origin feature/올바른이름 # 새 이름 푸시
 
 5. 저 지금 무슨 브랜치에서 작업중인가요
-   - vscode terminal 가시면 폴더경로 옆에 보입니다!
+   - vscode terminal => git bash 가시면 폴더경로 옆에 보입니다!
+   - eclipse => project 파일명 옆에 보입니다.
