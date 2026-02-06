@@ -53,6 +53,7 @@
    - git add .
    - git commit -m "feat: 리뷰 페이지 추가" # 기능 추가
    - git commit -m "bugfix: 버튼 호버 버그 수정" # 버그 수정
+   - git pull origin develop --rebase # develop의 최신 내용을 반영합니다
    - git commit -m "style: CSS 들여쓰기 정리" # 스타일 변경
    - git commit -m "chore: 폴더 구조 정리" # 기타
 
