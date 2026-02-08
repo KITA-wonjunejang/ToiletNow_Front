@@ -167,32 +167,27 @@ async function handleDeleteReview(reviewId, toiletId, currentUserId) {
   }
 }
 
-// 페이지 로드 시 실행
-document.addEventListener("DOMContentLoaded", () => {
-  // URL에서 화장실 ID 가져오기 (예: ?toiletId=456)
-  const urlParams = new URLSearchParams(window.location.search);
-  const toiletId = urlParams.get("toiletId") || "1"; // 기본값 1
+async function initToiletReviewPage(toiletId, currentUserId = null) {
+  try {
+    const container = document.getElementById("reviewContainer");
+    if (!container) return;
 
-  // TODO: 실제로는 로그인한 사용자 ID를 세션/쿠키에서 가져와야 함
-  const currentUserId = "1"; // 임시로 하드코딩 (실제로는 로그인 정보에서 가져오기)
+    container.innerHTML = createReviewForm("create");
 
-  initToiletReviewPage(toiletId, currentUserId);
+    const getRating = initStarRating(5);
 
-  // 이벤트 위임으로 수정/삭제 버튼 처리
-  document.addEventListener("click", async (e) => {
-    const btn = e.target.closest(".review-emoji-btn");
-    if (!btn) return;
+    document.querySelector(".review-submit-btn").addEventListener("click", async () => {
+      await handleSubmitReview(toiletId, currentUserId, getRating);
+    });
 
-    e.preventDefault(); // 기본 동작 방지
-    e.stopPropagation(); // 이벤트 버블링 방지
+    container.insertAdjacentHTML("beforeend", '<div id="reviewList"></div>');
 
-    const action = btn.dataset.action;
-    const reviewId = btn.dataset.reviewId;
+    const reviews = await fetchReviewsByToiletId(toiletId);
+    renderReviews(reviews, "reviewList", currentUserId, false, true);
 
-    if (action === "edit") {
-      await handleEditReview(reviewId, toiletId, currentUserId);
-    } else if (action === "delete") {
-      await handleDeleteReview(reviewId, toiletId, currentUserId);
-    }
-  });
-});
+    scrollToReview();
+  } catch (error) {
+    console.error("화장실 리뷰 초기화 실패:", error);
+    alert("리뷰를 불러오는데 실패했습니다.");
+  }
+}
