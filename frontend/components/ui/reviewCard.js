@@ -22,9 +22,6 @@ function createReviewCard(review, currentUserId = null, isLinkable = true, showA
   // 각 리뷰 카드에 고유 ID 부여
   const cardId = `review-${review.id}`;
 
-  // 리뷰 상세 페이지 링크 생성 (앵커 포함)
-  const reviewDetailUrl = `../../pages/toilet/toilet-review.html?toiletId=${review.toiletId}#${cardId}`;
-
   // 수정/삭제 이모지 버튼 (toilet-review 페이지에서 본인 리뷰에만 표시)
   const actionButtons =
     showActions && isMyReview
@@ -40,7 +37,7 @@ function createReviewCard(review, currentUserId = null, isLinkable = true, showA
   `
       : "";
 
-  // 링크 가능 여부에 따라 래퍼 결정
+  // 카드 내용
   const cardContent = `
     <div class="review-card ${myReviewClass}" id="${cardId}">
       <div class="review-header">
@@ -62,9 +59,9 @@ function createReviewCard(review, currentUserId = null, isLinkable = true, showA
     </div>
   `;
 
-  // myReview 페이지에서만 링크 적용
+  // myReview 페이지에서만 링크 적용 (SPA 방식으로 변경)
   if (isLinkable) {
-    return `<a href="${reviewDetailUrl}" class="review-card-link">${cardContent}</a>`;
+    return `<a href="javascript:void(0)" onclick="showPage('toiletReview', {toiletId: '${review.toiletId}'})" class="review-card-link">${cardContent}</a>`;
   } else {
     // toilet-review 페이지에서는 링크 없이 카드만 표시
     return cardContent;

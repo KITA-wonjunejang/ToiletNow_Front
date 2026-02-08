@@ -68,85 +68,68 @@ function initStarRating(initialRating = 5) {
   return () => selectedRating;
 }
 
-// 확인 모달 생성
-function createConfirmModal(type = "submit") {
-  const messages = {
-    create: {
-      title: "리뷰를 등록하시겠습니까?",
-      subtitle: "이 작업은 되돌릴 수 없습니다.",
-      confirmText: "예",
-      cancelText: "아니요",
-    },
-    submit: {
-      title: "리뷰를 수정하시겠습니까?",
-      subtitle: "이 작업은 되돌릴 수 없습니다.",
-      confirmText: "예",
-      cancelText: "아니요",
-    },
-    delete: {
-      title: "리뷰를 삭제하시겠습니까?",
-      subtitle: "이 작업은 되돌릴 수 없습니다.",
-      confirmText: "예",
-      cancelText: "아니요",
-    },
-    success_create: {
-      title: "리뷰가 등록되었습니다",
-      confirmText: "확인",
-    },
-    success_submit: {
-      title: "리뷰가 수정되었습니다",
-      confirmText: "확인",
-    },
-    success_delete: {
-      title: "리뷰가 삭제되었습니다",
-      confirmText: "확인",
-    },
-  };
-
-  const msg = messages[type];
-  const hasCancel = msg.cancelText !== undefined;
-
-  return `
-    <div class="modal-overlay" id="confirmModal">
-      <div class="modal-card">
-        <h3 class="modal-title">${msg.title}</h3>
-        ${msg.subtitle ? `<p class="modal-subtitle">${msg.subtitle}</p>` : ""}
-        <div class="modal-buttons">
-          ${hasCancel ? `<button class="modal-btn modal-btn-cancel" data-action="cancel">${msg.cancelText}</button>` : ""}
-          <button class="modal-btn modal-btn-confirm" data-action="confirm">${msg.confirmText}</button>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-// 모달 표시
+// Bootstrap 모달 사용 (modal-boot.html에서 불러온 모달 활용)
 function showModal(type) {
   return new Promise((resolve) => {
-    const modalHtml = createConfirmModal(type);
-    document.body.insertAdjacentHTML("beforeend", modalHtml);
+    const modalConfigs = {
+      create: { id: "createReviewModal", confirmId: "createReviewConfirm" },
+      submit: { id: "submitReviewModal", confirmId: "submitReviewConfirm" },
+      delete: { id: "deleteReviewModal", confirmId: "deleteReviewConfirm" },
+      success_create: { id: "successCreateModal" },
+      success_submit: { id: "successSubmitModal" },
+      success_delete: { id: "successDeleteModal" },
+    };
 
-    const modal = document.getElementById("confirmModal");
+    const config = modalConfigs[type];
+    const modalElement = document.getElementById(config.id);
 
-    // 버튼 클릭 이벤트
-    modal.querySelectorAll(".modal-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const action = btn.dataset.action;
-        document.body.style.overflow = ""; // 스크롤 복원
-        modal.remove();
-        // confirm 버튼(예) 누르면 true, cancel 버튼(아니요) 누르면 false
-        resolve(action === "confirm");
-      });
-    });
+    if (!modalElement) {
+      console.error(`모달을 찾을 수 없습니다: ${config.id}`);
+      resolve(false);
+      return;
+    }
 
-    // 배경 클릭 방지 (드래그 막기)
-    modal.addEventListener("mousedown", (e) => {
-      if (e.target === modal) {
-        e.preventDefault();
+    const modal = new bootstrap.Modal(modalElement);
+
+    // "네" 버튼 클릭 처리
+    if (config.confirmId) {
+      const confirmBtn = document.getElementById(config.confirmId);
+      const handleConfirm = () => {
+        modal.hide();
+        resolve(true);
+      };
+
+      // 기존 이벤트 리스너 제거 후 새로 등록
+      const newConfirmBtn = confirmBtn.cloneNode(true);
+      confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
+      newConfirmBtn.addEventListener("click", handleConfirm);
+    }
+
+    // 모달이 닫힐 때 처리
+    modalElement.addEventListener("hidden.bs.modal", function handler() {
+      modalElement.removeEventListener("hidden.bs.modal", handler);
+
+      // success 모달은 항상 true, 나머지는 "네" 버튼을 눌렀을 때만 true
+      if (type.startsWith("success")) {
+        resolve(true);
       }
+      // "아니요" 버튼으로 닫으면 이미 resolve(false) 처리됨
     });
 
-    // 스크롤 방지
-    document.body.style.overflow = "hidden";
+    // "아니요" 버튼 처리 (data-bs-dismiss="modal"로 자동 닫힘)
+    const cancelBtn = modalElement.querySelector(".no_btn");
+    if (cancelBtn) {
+      const handleCancel = () => {
+        resolve(false);
+      };
+
+      // 기존 이벤트 리스너 제거 후 새로 등록
+      const newCancelBtn = cancelBtn.cloneNode(true);
+      cancelBtn.parentNode.replaceChild(newCancelBtn, cancelBtn);
+      newCancelBtn.addEventListener("click", handleCancel);
+    }
+
+    // 모달 표시
+    modal.show();
   });
 }
