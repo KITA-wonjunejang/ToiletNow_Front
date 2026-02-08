@@ -68,9 +68,11 @@ window.addEventListener("popstate", (event) => {
 
   currentPage = page;
 
-  if (page === "home") {
-    document.getElementById("homePage").style.display = "block";
-  } else if (page === "myReview") {
+  // if (page === "home") {
+  //   document.getElementById("homePage").style.display = "block";
+  // } else
+
+  if (page === "myReview") {
     // http://127.0.0.1:5500/frontend/?page=myReview&userId=1
     // userId=임시 아이디로, 차후 로그인 막는 로직 생기면 작동 안합니다
     document.getElementById("myReviewPage").style.display = "block";
