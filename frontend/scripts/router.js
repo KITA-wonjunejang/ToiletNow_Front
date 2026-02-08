@@ -32,9 +32,11 @@ window.showPage = function (pageName, params = {}) {
   currentPage = pageName;
 
   // 페이지 분기 처리
-  if (pageName === "home") {
-    document.getElementById("homePage").style.display = "block";
-  } else if (pageName === "myReview") {
+  // if (pageName === "home") {
+  //   document.getElementById("homePage").style.display = "block";
+  // } else
+  // main page 옮기고 난 뒤에 main page 설정하시고 myreview는 else if 로 바꿔주세요
+  if (pageName === "myReview") {
     document.getElementById("myReviewPage").style.display = "block";
 
     if (typeof initMyReviewPage === "function") {
