@@ -3,41 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>토일렛나우 - 로그인</title>
-    <link rel="stylesheet" href="../../styles/login.css">
+    <title>토일렛나우-로그인</title>
+    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link rel="stylesheet" href="../../styles/login.css">
 </head>
 <body>
+    <!-- 로그인 랩퍼 -->
     <div class="login-wrapper">
+
+        <!-- 로그인 카드 -->
         <div class="login-card">
+            <!-- 탑 네비(로고, 뒤로가기, 로그인 타이틀, 안내문구까지) -->
             <div class="top-nav">
-                <a href="javascript:history.back()"><i class="fa-solid fa-arrow-left"></i></a>
-                <img src="../../assets/images/logo2.png" alt="logo" class="top-logo">
-            </div>
+                <div class="logo-section">
+                    <a href="javascript:history.back()"><img src="../../assets/images/arrow_back.png" alt="뒤로가기"></a>
 
-            <div class="logo-section">
-                <h1 class="login-title">로그인</h1>
-                <p class="sub-text">후기게시판, 문의하기를 이용하시려면 로그인해주세요.</p>
-            </div>
+                    <h1>
+                        <a href="../main/main.html"><img src="../../assets/images/logo2.png" alt="logo"></a>
+                    </h1>
+                </div>
 
+                <h2 class="login-title" style="color: #0088ff;">
+                    로그인
+                </h2>
+                
+                <p class="sub-text" style="color: #999;">
+                    후기게시판, 문의하기를 이용하시려면 로그인해주세요.
+                </p>
+            </div> <!-- 탑 네비 끝 -->
+
+            <!-- Google 계정 연동 버튼-->
             <button type="button" class="btn-google">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="G">
-                Google
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google 아이콘">
+                Google 계정 연동하기
             </button>
 
-            <div class="divider-text">Or</div>
+            <!-- 구분선 -->
+            <div class="divider-text">
+                Or
+            </div>
 
-            <form id="loginForm" class="login-form">
+            <!-- 로그인 인풋 -->
+            <form id="loginForm" class="login-form input-group">
                 <div class="input-group">
                     <input type="email" id="userEmail" placeholder="example@gmail.com" required>
                 </div>
                 
-            <div class="input-group password-container">
-                <input type="password" id="userPw" placeholder="비밀번호" required>
-                <img src="../../assets/images/hide.png" alt="비밀번호 토글" id="togglePw">
-            </div>
-                
+                <div class="input-group password-container">
+                    <input type="password" id="userPw" placeholder="비밀번호" required>
+                    <img src="../../assets/images/hide.png" alt="비밀번호 숨기기" id="togglePw">
+                </div>
+                    
                 <div class="find-password">
                     <a href="reset-password.html">비밀번호를 잊으셨나요?</a>
                 </div>
@@ -45,11 +63,15 @@
                 <button type="submit" class="btn-login-submit">로그인</button>
             </form>
 
+            <!-- 회원가입 -->
             <div class="auth-links">
-                계정이 없으신가요? <a href="signup.html" class="link-blue">회원가입</a>
+                계정이 없으신가요?
+                <a href="signup.html">회원가입</a>
             </div>
-        </div>
-    </div>
+
+        </div> <!-- 로그인 카드 끝 -->
+
+    </div> <!-- 로그인 랩퍼 끝 -->
 
     <script src="../../scripts/api/login.js"></script>
 </body>
