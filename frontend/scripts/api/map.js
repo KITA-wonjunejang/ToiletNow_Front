@@ -1,5 +1,3 @@
-// 반드시 main.js 먼저 실행 해주세요!
-
 const script = document.createElement("script");
 script.src = "http://dapi.kakao.com/v2/maps/sdk.js?appkey=b4bdeafb28756e12666ef97753a76a99&autoload=false&libraries=clusterer,services&";
 document.head.appendChild(script);
