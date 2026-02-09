@@ -13,8 +13,11 @@ export let geocode = async (city) => {
     const json = await response.json();
     // console.log(json.documents[0]);
     const kakao = json.documents[0];
-    console.log(kakao.address_name, kakao.y, kakao.x);
-    console.log(kakao);
+
+    // if (!kakao?.road_address) return null;
+
+    // console.log(kakao.road_address, kakao.road_address.y, kakao.road_address.x, kakao.road_address.region_3depth_name);
+    // console.log(kakao);
     return kakao;
 };
 // 화면 처리

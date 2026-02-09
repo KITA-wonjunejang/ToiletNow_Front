@@ -1,0 +1,66 @@
+:root {
+    --main-blue: #0088FF;
+    --bg-white: #FFFFFF;
+    --text-dark: #1A1A1A;
+    --text-gray: #718096;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0;}
+
+body { background-color: #F8FAFC; display: flex; justify-content: center; }
+
+.iphone-container {
+    width: 100%; max-width: 480px; min-height: 100vh;
+    background-color: var(--bg-white); padding: 0 24px;
+    display: flex; flex-direction: column;
+}
+
+.top-nav { height: 60px; display: flex; align-items: center; }
+.back-btn { background: none; border: none; cursor: pointer; }
+
+.terms-content { flex: 1; padding-top: 20px; }
+.text-center { text-align: center; }
+.page-title { font-size: 1.8rem; color: var(--main-blue); margin-bottom: 40px; }
+
+.terms-intro { margin-bottom: 24px; }
+.terms-intro strong { display: block; margin-bottom: 8px; font-size: 1rem; }
+.terms-intro p { font-size: 0.9rem; color: var(--text-gray); line-height: 1.5; }
+
+.all-agree-box {
+    padding: 16px 0;
+    border-top: 1px solid #EDF2F7;
+    border-bottom: 1px solid #EDF2F7;
+    margin-bottom: 24px;
+}
+
+.individual-terms strong { display: block; margin-bottom: 16px; font-size: 1rem; }
+.term-item { margin-bottom: 20px; }
+.term-desc { font-size: 0.85rem; color: var(--text-gray); padding-left: 30px; margin-top: 4px; line-height: 1.5; }
+
+/* 커스텀 체크박스 */
+.checkbox-container {
+    display: flex; align-items: center; position: relative;
+    padding-left: 30px; cursor: pointer; font-size: 0.95rem; font-weight: 600;
+}
+.checkbox-container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; }
+.checkmark {
+    position: absolute; left: 0; top: 0; height: 20px; width: 20px;
+    background-color: #EDF2F7; border-radius: 4px; border: 1px solid #E2E8F0;
+}
+.checkbox-container input:checked ~ .checkmark { background-color: var(--main-blue); border-color: var(--main-blue); }
+.checkmark:after {
+    content: ""; position: absolute; display: none;
+    left: 6px; top: 2px; width: 5px; height: 10px;
+    border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.checkbox-container input:checked ~ .checkmark:after { display: block; }
+
+/* 하단 버튼 */
+.footer-action { padding: 24px 0 40px; text-align: center; }
+.btn-submit {
+    width: 100%; padding: 18px; border-radius: 16px; border: none;
+    background-color: var(--main-blue); color: white;
+    font-size: 1.1rem; font-weight: 700; cursor: pointer;
+}
+.btn-submit:disabled { background-color: #E2E8F0; color: #CBD5E0; cursor: not-allowed; }
+.footer-guide { font-size: 0.85rem; color: var(--text-gray); margin-top: 16px; }

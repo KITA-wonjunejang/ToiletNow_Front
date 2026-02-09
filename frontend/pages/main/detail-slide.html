@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>상세페이지 슬라이드</title>
+  <!--
+      내부, 외부 스타일 사용 시 부트스트랩에 자신의 스타일을 덮어씌울거기 때문에 css를 부트스트랩 아래에 쓴다.
+      스타일은 위에서 아래로 읽기 때문에 순서가 중요
+      무조건 돼야 하는 거 or 스타일 적용이 안 되면 스타일(?)을 닫기 전(; 앞에) !important
+    -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script defer="" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="../../styles/detail-slide.css">
+</head>
+
+<body>
+  <!--
+    전체화면(슬라이드가 활성화 됐을 때 뒤에 깔리는 화면, 적용한다면 메인페이지)
+    필요 없다면 해당 div 삭제해도 됩니다. 확인해봄 (container 클래스가 있는 거랑 맨 끝 div)
+    ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓
+  -->
+  <div class="container" style="padding: 0; background: red;">
+
+    <!-- 슬라이드 화면 영역 -->
+    <div class="detail-container mx-auto shadow-sm" id="detailSlide"
+      style="border-radius: 20px 20px 0 0; overflow-y: auto; background: #fff;">
+      <!-- 화장실 이미지 & 닫기 버튼 -->
+      <div class="position-relative">
+        <img src="../../assets/images/toilet.webp" class="w-100" style="height: 200px; object-fit: cover;" alt="화장실 이미지">
+
+        <!-- 닫기 버튼 -->
+        <!-- 부트스트랩을 이용해서 닫을거면 data-bs-dismiss="offcanvas"가 있어야 함(추가되어 있음) -->
+        <button type="button"
+          class="btn-close position-absolute top-0 end-0 m-3 bg-white p-2 rounded-circle close-slide"
+          data-bs-dismiss="offcanvas" style="font-size: 0.8rem;"></button>
+      </div>
+
+      <!-- 화장실 정보-->
+      <div class="detail-content">
+
+        <!-- 화장실 명, 내 위치에서의 거리 -->
+        <div class="mb-4">
+          <h2 class="fw-bold" style="margin-bottom: 10px;">센트럴 파크 공중화장실</h2>
+
+          <p class="fw-bold d-flex align-items-center" style="font-size: 0.9rem; margin-bottom: 10px; color: #999;">
+            <img src="../../assets/images/map.png" alt="지도 아이콘" style="margin-right: 10px;">
+            정문 근처
+          </p>
+
+          <p style="font-size: 0.75rem; color: #0088ff; margin-left: 2.5em;">
+            내 위치 120m
+          </p>
+        </div>
+
+        <!-- 화장실 운영 시간 -->
+        <div class="d-flex align-content-start p-3"
+          style="background-color: #F8FAFC; border: 1px solid #F1F1F1; border-radius: 15px; margin-bottom: 40px;">
+
+          <!-- 시계 아이콘 -->
+          <div class="clock-icon me-3 "></div>
+
+          <!-- 개방 정보 -->
+          <div class="open-info">
+            <p class="fw-bold" style="font-size: 0.8em; color: #999;">
+              운영 시간
+            </p>
+
+            <p class="fw-bold" style="font-size: 1.1em;">
+              08:00 AM ~ 10:00 PM
+            </p>
+
+            <!-- 임시 클래스 toilet-open으로 개방중일 때 색 변경함 -->
+            <p class="fw-bold text-success toilet-open" style="font-size: 0.8em;">
+              ● 개방 중
+            </p>
+          </div>
+
+        </div>
+
+        <!-- 화장실 편의시설 정보 -->
+        <div class="facility-section">
+
+          <h6 class="fw-bold d-flex align-items-center" style="margin-bottom: 20px;">
+            <img src="../../assets/images/safety.png" alt="안심/안전 정보와 편의시설 아이콘" class="me-2">
+            안심/안전 정보 & 편의 시설
+          </h6>
+
+          <!-- 기저귀 교환대 -->
+          <div class="facility-item d-flex align-items-center p-3" style="border-radius: 12px; margin-bottom: 0.65em;">
+            <!-- 아기 아이콘 -->
+            <div class="baby-icon me-3"></div>
+
+            <p class="fw-bold" style="font-size: 0.95rem; margin: 0;">
+              기저귀 교환대
+              <span class="fw-bold" style="color: #999; font-size: 0.8em;  display: block;">
+                공용 공간
+              </span>
+              <!--
+                  이런 작은 부가설명 같은 건 따로 p로 쓰는 것보다 span이 정렬하기 쉽다.
+                  줄을 바꾸려면 display: block; 필수
+                -->
+            </p>
+          </div>
+
+          <!-- 장애인용 -->
+          <div class="facility-item d-flex align-items-center p-3" style="border-radius: 12px; margin-bottom: 0.65em;">
+            <!-- 장애인용 아이콘 -->
+            <div class="disabledperson-icon me-3"></div>
+
+            <p class="fw-bold" style="font-size: 0.95rem;">장애인용</p>
+          </div>
+
+          <!-- 입구 CCTV -->
+          <div class="facility-item d-flex align-items-center p-3" style="border-radius: 12px; margin-bottom: 0.65em;">
+            <!-- 입구 CCTV 아이콘 -->
+            <div class="cctv-icon me-3"></div>
+
+            <p class="fw-bold" style="font-size: 0.95rem;">
+              입구 CCTV
+            </p>
+          </div>
+
+          <!-- 비상벨 -->
+          <div class="facility-item d-flex align-items-center p-3" style="border-radius: 12px; margin-bottom: 0.65em;">
+            <!-- 비상벨 아이콘 -->
+            <div class="warningbell-icon me-3"></div>
+
+            <p class="fw-bold" style="font-size: 0.95rem;">비상벨</p>
+          </div>
+
+        </div> <!-- 화장실 편의시설 정보 끝 -->
+
+        <!-- 길찾기 버튼 -->
+        <div class="d-flex justify-content-center">
+          <button class="btn py-3 fw-bold" style="border-radius: 15px; width: 100%; height: 60px;">
+            길찾기
+          </button>
+        </div>
+
+      </div> <!-- 화장실 정보 끝 -->
+
+    </div> <!-- 슬라이드 화면 영역 끝 -->
+    <!-- 슬라이드 화면 영역은 지우면 안됩니다!! -->
+
+  </div> <!-- 전체 화면 끝(위에서 지워도 된다고 한 영역) -->
+
+</body>
+
+</html>

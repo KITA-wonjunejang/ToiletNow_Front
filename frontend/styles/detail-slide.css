@@ -1,0 +1,130 @@
+/*
+    내부 스타일이 아닌 외부 스타일의 경우 부트스트랩, 마스터 css와 같은 공동 스타일이나 p, h2 등과 같은 태그는 직접 스타일을 수정 시 다른 레이아웃이 망가질 수 있기 때문에 해당 문서에 아이디를 추가해서 분리해주는게 좋음
+    한두개 정도의 간단한 스타일 수정은 아예 태그에서 하는 게 낫다.
+
+    예시로 아래 중
+    #detailSlide .p-3{padding: 0.7rem;}
+    detail-slide.html 속 아이디 detail-slide 안에 있는 부트스트랩 클래스 p-3 전체의 스타일을 수정함
+    
+    무조건 돼야 하는 거 or 스타일 적용이 안 되면 스타일(?)을 닫기 전(; 앞에) !important
+    너무 남발하지 않게 주의해야 함
+*/
+
+
+/* 화장실 개방 상태(임시 클래스) */
+.toilet-open {
+    color: #08A300;
+}
+
+
+/* 길찾기 버튼 */
+#detailSlide .btn {
+    background: #0088ff;
+    color: #fff;
+    display: block;
+    margin-top: 50px;
+    margin-bottom: 20px;
+}
+
+/* 버튼 클릭 효과 */
+#detailSlide .btn:active {
+    background: #0069c4;
+    transform: scale(0.99);
+    /* 살짝 눌리는 효과 */
+}
+
+
+/* 슬라이드 콘텐츠 영역 */
+.detail-content {
+    padding: 15px 25px 25px 25px;
+    /*
+        위 오른쪽 아래 왼쪽
+        만약 버튼을 화면에 고정 할거면 버튼 뒤에 내용이 가려지지 않도록 버튼의 높이값보다 높게 패딩을 줘야 함
+    */
+}
+
+/* 시계 아이콘 */
+.clock-icon {
+    width: 44px;
+    height: 44px;
+    background: url(../assets/images/clock.png) no-repeat #fff;
+    /*
+        background를 사용하면 background-image, background-color를 따로 쓸 필요 없이 한번에 작업 가능하다.
+
+        한번에 쓸 때도 image, color를 따로 쓸 때도 동일한 사항: 배경색을 이미지 뒤에 써야 이미지가 배경색에 가려지지 않음. 한마디로 background는 나중에 생긴게 아래에 깔리는 구조. 그냥 한 번 해보고 안되면 순서를 바꾸면 된다.
+
+        background-image는 배경으로 패턴을 넣을 게 아니면 no-repeat을 해야함
+        가로만 반복(repeat-x), 세로만 반복(repeat-y)도 있음.
+    */
+
+    background-position: 50% 50%;
+    /*
+        배경에 넣은 이미지의 위치 조정(x값 y값)
+        맨 아래 아이콘 부분에도 나와있듯이 no-repeat의 앞이든 뒤든 위의 background에서 한번에 해도 된다.
+        대부분 50%씩으로 하면 맞지만 해보고 좀 안맞는다 싶으면 개발자 창에서 조절해보고 수정해야 함
+    */
+
+    border-radius: 10px;
+    box-shadow: 2px 2px 4px #d8d8d8;
+    /*
+        순서대로 그림자 위치의 x값 y값, 퍼짐 정도, 그림자의 크기(위에선 생략됨), 색
+        색 다음에 insert를 붙이면 그림자가 안쪽으로 생긴다.
+    */
+}
+
+/* 운영시간 텍스트 */
+.open-info>p {
+    margin-bottom: 0;
+}
+
+.open-info>p:first-child {
+    margin-bottom: 4px;
+}
+
+#detailSlide .p-3 {
+    padding: 0.7rem;
+}
+
+
+
+/* 편의시설 영역 */
+.facility-item {
+    height: 65px;
+    border: 1px solid #E7E7E7;
+    box-sizing: border-box;
+}
+
+.facility-item p {
+    margin-bottom: 0;
+}
+
+
+/* 아이콘 스타일 */
+/* 공통 */
+/* 아이콘의 뒷배경 */
+.baby-icon,
+.disabledperson-icon,
+.cctv-icon,
+.warningbell-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+}
+
+/* 위치 */
+/* 아이콘 이미지와 배경 색을 따로 줘야해서 따로 만들어야 함 */
+.baby-icon {
+    background: url(../assets/images/baby-pink.png) 50% 50% no-repeat #FFE9F8;
+}
+
+.disabledperson-icon {
+    background: url(../assets/images/disabledperson.png) 45% 56% no-repeat #E9F0FF;
+}
+
+.cctv-icon {
+    background: url(../assets/images/cctv.png) 53% 50% no-repeat #E9F8FF;
+}
+
+.warningbell-icon {
+    background: url(../assets/images/bell-red.png) 50% 50% no-repeat #FFE9E9;
+}
