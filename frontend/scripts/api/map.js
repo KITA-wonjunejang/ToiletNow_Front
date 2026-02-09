@@ -5,6 +5,9 @@ document.head.appendChild(script);
 // 딜레이 함수
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
+
+// 여기서는 임의의 위치를 정해서 페이지가 로딩됐을 때 맵 위치를 지정해주는건가?
+// script src를 main.html에서 경로지정해주면 안되나?
 script.onload = () => {
   kakao.maps.load( async () => {
     const node = document.getElementById('mapContainer'); // 지도를 표시할 div
@@ -15,48 +18,6 @@ script.onload = () => {
     };
     const map = new kakao.maps.Map(node, options); // 지도 생성
 
-    // ----------마커찍기----------
-    // 마커를 표시할 위치와 title 객체 배열
-    var positions = [
-        {
-            title: '카카오', 
-            latlng: new kakao.maps.LatLng(33.450705, 126.570677)
-        },
-        {
-            title: '생태연못', 
-            latlng: new kakao.maps.LatLng(33.450936, 126.569477)
-        },
-        {
-            title: '텃밭', 
-            latlng: new kakao.maps.LatLng(33.450879, 126.569940)
-        },
-        {
-            title: '근린공원',
-            latlng: new kakao.maps.LatLng(33.451393, 126.570738)
-        }
-    ];
-
-    // 마커 이미지의 이미지 주소입니다
-    var imageSrc = "https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/markerStar.png"; 
-        
-    for (let i = 0; i < positions.length; i ++) {
-        
-        // 마커 이미지의 이미지 크기 입니다
-        var imageSize = new kakao.maps.Size(24, 35); 
-        
-        // 마커 이미지를 생성합니다    
-        var markerImage = new kakao.maps.MarkerImage(imageSrc, imageSize); 
-        
-        // 마커를 생성합니다
-        var marker = new kakao.maps.Marker({
-            map: map, // 마커를 표시할 지도
-            position: positions[i].latlng, // 마커를 표시할 위치
-            title : positions[i].title, // 마커의 타이틀, 마커에 마우스를 올리면 타이틀이 표시됩니다
-            image : markerImage // 마커 이미지 
-        });
-
-         await delay(500); // 0.5초 기다리고 다음 마커 찍음
-    }
-
+    await delay(500); // 0.5초 기다리고 다음 마커 찍음
   });
 };
