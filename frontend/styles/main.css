@@ -1,5 +1,32 @@
+/* 토글, 로고 배치 */
+h1{
+    /* 로고가 가운데에 오게 정렬 */
+    text-align: center;
+}
+button.logo-line{
+    /* 버튼이 왼쪽 끝에 가게 정렬 */
+    text-align: left;
+}
+.logo-line{
+    width: 34%;
+    /*
+        logo-line 클래스를 가지고 있는 태그에 너비를 줘서
+        내용물이 들어있지 않은 div도 space-between이 적용되게
+    */
+}
+h1 a img{
+    width: 80%; /* 너비에 따라 크기 조절 */
+    max-width: 150px;
+    /* 
+        로고 이미지가 너무 커져서 깨지는걸 방지
+        로고는 큰 걸 줄이는 쪽이 덜 깨져서 보통 좀 크게 저장해서 줄여서 사용함
+    */
+}
+
 .container {
-padding: 0 21px;
+    max-width: 1000px; /* 너비가 너무 넓어져서 요소들이 너무 퍼지지 않게 */ 
+    margin: 0 auto; /* 가운데 정렬 */
+    padding: 0 25px;
 }
 
 #markerStateBox {
@@ -7,7 +34,7 @@ width: 130px;
 height: 89px;
 padding: 13px 25px;
 background-color: white;
-box-shadow: 1px 1px 9px 1px #b0b0b0;
+box-shadow: 2px 2px 4px #ccc;
 bottom: 35px;
 left: 25px;
 font-size: 12px;
@@ -37,12 +64,20 @@ box-sizing: border-box; /*실제 넓이를 width로 지정한 값으로 하고�
 fill: var(--blue);
 }
 
+#gpsBtn:active {
+    background-color: #f2f2f2;
+}
+
 #regionFilterInput {
 font-size: 16px;
 padding: 12px 25px;
+border: 1px solid #ccc;
 }
 
-input:focus {outline: none;}
+#regionFilterInput:focus {
+outline: none; 
+border: 1px solid #0088FF;
+}
 
 #regionFilterInput::placeholder {
 color: #aaaaaa;
