@@ -14,7 +14,7 @@ document.getElementById('resetForm').addEventListener('submit', function(e) {
     }
 
     // 서버로 데이터 전송 (Java Controller 연동 시 fetch 사용)
-    // 예: fetch('/updatePassword.do', { method: 'POST', body: ... })
+    //  fetch('/updatePassword.do', { method: 'POST', body: ... })
     
     alert("비밀번호가 성공적으로 변경되었습니다. 다시 로그인해주세요.");
     window.location.href = "login.html";
