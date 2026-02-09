@@ -1,114 +1,115 @@
+/* basic style */
 :root {
-    --primary-blue: #2196F3;
-    --bg-dark: #121212;
-    --card-white: rgba(255, 255, 255, 0.95);
+    --primary-color: #0088FF; /* 토일렛나우 블루 */
+    --bg-color: #f4f7f9;
+    --text-main: #333;
+    --text-sub: #666;
+    --white: #ffffff;
 }
 
-body, html {
-    margin: 0;
-    height: 100%;
-    font-family: 'Pretendard', sans-serif;
-}
+*{margin: 0; padding: 0;}
 
-/* 배경 이미지 설정 */
-body {
-    background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=2070&auto=format&fit=crop'); 
-    background-size: cover;
-    background-position: center;
+body {background-color: var(--bg-color);}
+
+/* 로그인 박스(랩퍼 역할) */
+.login-container {
     display: flex;
     justify-content: center;
     align-items: center;
-}
-
-.overlay {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.6); /* 배경 이미지 어둡게 처리 */
-    z-index: 1;
-}
-
-.reset-container {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 420px;
+    min-height: 100vh;
     padding: 20px;
 }
 
-.reset-box {
-    background: var(--card-white);
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+/* 로그인 박스 내용물 */
+.auth-box {
+    background: var(--white);
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
     text-align: center;
 }
-
-.logo {
-    color: var(--primary-blue);
-    font-weight: 900;
-    font-size: 1.8rem;
-    margin-bottom: 20px;
+.auth-box h1{
+    margin-bottom: 2rem;
+    height: 30px;
+    text-align: center;
+}
+.auth-box h1 a img{
+  width: 90px;
+  vertical-align: text-top;
+}
+.auth-box h2{
+    font-size: 2rem;
+    color: var(--primary-color);
 }
 
-h2 { margin: 0 0 10px 0; color: #333; }
-.subtitle { color: #666; font-size: 0.9rem; margin-bottom: 30px; }
-
-.input-group {
-    text-align: left;
-    margin-bottom: 20px;
+.info-text {
+    font-size: 0.8rem;
+    word-break: keep-all;
+    color: #999;
+    margin: .8rem 0 1.8rem;
 }
 
-.input-group label {
-    display: block;
-    font-size: 0.85rem;
-    margin-bottom: 8px;
-    color: #444;
-    font-weight: 600;
-}
-
-input {
+#resetForm input[type="email"] {
     width: 100%;
-    box-sizing: border-box;
-    padding: 12px 15px;
+    height: 50px;
+    padding: 14px 16px;
+    margin-bottom: 15px;
     border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 1rem;
+    border-radius: 12px;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
 }
 
-input:focus {
+#resetForm input[type="email"]:focus {
     outline: none;
-    border-color: var(--primary-blue);
+    border-color: var(--primary-color);
+}
+#resetForm input::placeholder{
+  color: #aaa;
 }
 
-.btn-reset {
+.btn-primary {
     width: 100%;
+    height: 50px;
     padding: 15px;
-    background: var(--primary-blue);
+    background-color: var(--primary-color);
     color: white;
     border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: bold;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
     cursor: pointer;
-    transition: 0.3s;
-    margin-top: 10px;
+    transition: 0.3s ease;
 }
 
-.btn-reset:hover { background: #1976D2; }
-
-.error-text {
-    color: #f44336;
-    font-size: 0.8rem;
-    display: none;
-    margin-top: 5px;
+.btn-primary:hover {
+    background-color: #1976D2;
 }
 
-.back-link {
-    display: inline-block;
-    margin-top: 25px;
-    color: #888;
+/* 로그인 화면으로 돌아가기 */
+.auth-footer {
+    position: relative;
+    margin-top: 20px;
+    padding-top: 20px;
+}
+.auth-footer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 1px; /* 선의 높이 */
+    width: 100%; /* 너비만큼 선의 길이*/
+    background: #e0e0e0;
+}
+.auth-footer a {
+    color: #999;
     text-decoration: none;
-    font-size: 0.85rem;
+    font-size: 14px;
+    transition: color 0.2s;
 }
-
-.back-link:hover { text-decoration: underline; }
+.auth-footer a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
