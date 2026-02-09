@@ -13,10 +13,10 @@
     />
     <link rel="stylesheet" href="../../styles/base.css" />
     <link rel="stylesheet" href="../../styles/main.css" />
-    <!-- <script defer src="../../scripts/main.js"></script> -->
-    <script src="../../scripts/mainRender.js"></script>
-    <script src="../../scripts/mainFunction.js"></script>
-    <!-- Refused to execute script from 'http://127.0.0.1:5500/frontend/scripts/mainRender.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled. -->
+    <!-- map.js보다 main.js가 먼저 실행되도록 -->
+    <script src="../../scripts/api/map.js"></script>
+    <script src="../../scripts/main/mainFunction.js"></script>
+    <script src="../../scripts/main/mainRender.js"></script>
   </head>
   <body>
     
@@ -55,29 +55,11 @@
             type="text"
             class="rounded-5 container-fluid"
             id="regionFilterInput"
-            placeholder="지역(동)을 입력하세요."
+            placeholder="지역 검색 (구·동)"
           />
           </div>
-          <div id="filterContainer" class="container-sm-4 mt-3 mb-3">
-
-            <!-- 중복 선택이 가능한 버튼 -->
-            <!-- <div class="" role="group" aria-label="Basic checkbox toggle button group">
-
-              <input type="checkbox" class="btn-check" id="btncheck1" autocomplete="off">
-              <label class="svgStar btn btn-outline-dark btn-sm rounded-5 mt-2" for="btncheck1">별점</label>
-
-              <input type="checkbox" class="btn-check" id="btncheck2" autocomplete="off">
-              <label class="btn btn-outline-primary" for="btncheck2">기저귀 교환대</label>
-
-              <input type="checkbox" class="btn-check" id="btncheck3" autocomplete="off">
-              <label class="btn btn-outline-primary" for="btncheck3">안식</label>
-
-              <input type="checkbox" class="btn-check" id="btncheck4" autocomplete="off">
-              <label class="btn btn-outline-primary" for="btncheck4">장애인용</label>
-              
-            </div> -->
-
-          </div>
+          <!-- 필터 버튼 -->
+          <div id="filterContainer" class="container-sm-4 mt-3 mb-3"></div>
         </nav>
       </div>
 
@@ -119,45 +101,21 @@
           <!-- 로그인 전 -->
           <div id="beforeLoginContainer" class="d-none">
               <div class="container-fluid d-flex p-0 space-between">
-                  <button class="btn btn-primary btn-lg rounded-4 p-3 my-5 w-75 me-3">로그인</button>
+                  <a href="../login/login.html" class="btn btn-primary btn-lg rounded-4 p-3 my-5 w-75 me-3">로그인</a>
                   <button class="btn btn-secondary btn-lg rounded-4 p-3 my-5 w-75">회원가입</button>
-
               </div>
           </div>
-          
-          <!-- 전체 배경은 흐릿하게 -->
-          <!-- <div class="container-fluid offcanvas-backdrop">
-          </div> -->
 
       </div> <!--메뉴사이드바-->
       
-      <div class="flex-fill overflow-auto position-relative bg-success">
-        <!-- map 표시 -->
+      <!-- map 표시 -->
+      <div id="mapContainer" class="flex-fill position-relative">
         
         <!-- 마커 상태 표시 -->
-        <div id="markerStateBox" class="rounded-4 position-absolute d-flex flex-column p-3 bg-light">
-          <!-- <div class="d-flex align-items-center mb-1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" class="bi bi-circle-fill me-2" viewBox="0 0 16 16">
-              <circle cx="8" cy="8" r="8"/>
-            </svg> 개방 중
-          </div>
+        <div id="markerStateBox" class="rounded-4 position-absolute d-flex flex-column p-3"></div>
 
-          <div class="d-flex align-items-center mb-1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" class="bi bi-circle-fill me-2" viewBox="0 0 16 16">
-              <circle cx="8" cy="8" r="8"/>
-            </svg> 점검 중
-          </div>
-
-          <div class="d-flex align-items-center">
-            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" class="bi bi-circle-fill me-2" viewBox="0 0 16 16">
-              <circle cx="8" cy="8" r="8"/>
-            </svg> 개방 종료
-          </div> -->
-        </div>
-
-        
         <!-- 내 현재 위치 찍기 -->
-        <svg id="gpsBtn" xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-crosshair position-absolute" viewBox="0 0 16 16">
+        <svg id="gpsBtn" xmlns="http://www.w3.org/2000/svg" width="52" height="52" class="bi bi-crosshair position-absolute" viewBox="0 0 16 16">
           <path d="M8.5.5a.5.5 0 0 0-1 0v.518A7 7 0 0 0 1.018 7.5H.5a.5.5 0 0 0 0 1h.518A7 7 0 0 0 7.5 14.982v.518a.5.5 0 0 0 1 0v-.518A7 7 0 0 0 14.982 8.5h.518a.5.5 0 0 0 0-1h-.518A7 7 0 0 0 8.5 1.018zm-6.48 7A6 6 0 0 1 7.5 2.02v.48a.5.5 0 0 0 1 0v-.48a6 6 0 0 1 5.48 5.48h-.48a.5.5 0 0 0 0 1h.48a6 6 0 0 1-5.48 5.48v-.48a.5.5 0 0 0-1 0v.48A6 6 0 0 1 2.02 8.5h.48a.5.5 0 0 0 0-1zM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/>
         </svg>
       </div>
