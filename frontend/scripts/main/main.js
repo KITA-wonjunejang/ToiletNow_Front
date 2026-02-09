@@ -53,6 +53,7 @@ const markUserLocation = () => {
     });
 };
 
+
 /*
 필터 객체(별점: false, 기저귀 교환대: false, 안심: false, 장애인용: false)
 #filterContainer에 클릭이벤트리스너 -> e.target으로 클릭한 textContent 가져옴
@@ -60,6 +61,7 @@ const markUserLocation = () => {
 필터 객체의 value가 true인 값이 모두 참일 때만 화장실 정보 가져옴
 */
 const selectFilters = () => {
+    document.querySelector("#filterContainer").append(document.createElement('button'));
     const selectedFilterObj = {
         '별점': false,
         '기저귀 교환대': false,
@@ -72,10 +74,23 @@ const selectFilters = () => {
         if(!label) return;
 
         console.log(label.textContent.trim());
+        const filterBtns = document.querySelectorAll("#filterContainer input");
+    filterBtns.forEach((node, idx) => {
+        const state = node.nextElementSibling;
+        console.log(idx, state.textContent.trim());
+        console.log(node.checked);
+    });
     });
 
 
     // 필터 검색 버튼이 있어야함 -> 없으니까 필터 누를 때마다 로딩해야됨 -> 필터를 다 선택한 후에 작동하도록
     //input[type="checkbox"].svgStar:checked
     //버튼들 돌면서 속성이 checked -> 키 값 얻어오기 -> selectedFilterObj[키 값].value=true; 변경
+    const filterBtns = document.querySelectorAll("#filterContainer input");
+    filterBtns.forEach((node, idx) => {
+        const state = node.nextElementSibling;
+        console.log(idx, state.textContent.trim());
+        console.log(state.getAttribute('checked'));
+    });
+    
 };
