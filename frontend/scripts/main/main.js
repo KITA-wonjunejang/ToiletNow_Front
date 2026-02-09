@@ -4,12 +4,17 @@ import renderMain from "../main/mainRender.js"; // render 모듈
 
 let regionInput; //지역명 검색해서 받은 값
 
-window.onload = () => {
+// async : 순서를 지켜야할 때
+
+window.onload = async () => {
     renderByRegionName();
-    createMap();
+    // await createMap();
+    // markUserLocation();
 
     // 메인페이지 렌더링
     renderMain();
+
+    selectFilters();
     
 };
 
@@ -19,7 +24,8 @@ const createMap = async () => {
   navigator.geolocation.getCurrentPosition(async (position) => {
     const { latitude: lat, longitude: lon } = position.coords;
     console.log(lat, lon);
-
+    
+    
     const map = await setKakaoMap(lat, lon); // 현재 위치를 지도에 찍어줌
 
     console.log(map);
@@ -41,8 +47,35 @@ function renderByRegionName() {
 }
 
 //gpsBtn 누르면 현재 위치 지도에 표시해주기
-function markUserLocation() {
-    document.querySelector('#gpsBtn').addEventListener('click', e => {
-        createMap();
+const markUserLocation = () => {
+    document.querySelector('#gpsBtn').addEventListener('click', async e => {
+        await createMap();
     });
-}
+};
+
+/*
+필터 객체(별점: false, 기저귀 교환대: false, 안심: false, 장애인용: false)
+#filterContainer에 클릭이벤트리스너 -> e.target으로 클릭한 textContent 가져옴
+필터 객체 순회 -> e.target.textContent.trim()이랑 객체의 key값이랑 일치하면 value를 true로 변경
+필터 객체의 value가 true인 값이 모두 참일 때만 화장실 정보 가져옴
+*/
+const selectFilters = () => {
+    const selectedFilterObj = {
+        '별점': false,
+        '기저귀 교환대': false,
+        '안심': false,
+        '장애인용': false
+    };
+
+    document.querySelector("#filterContainer").addEventListener('click', e => {
+        const label = e.target.closest('label');
+        if(!label) return;
+
+        console.log(label.textContent.trim());
+    });
+
+
+    // 필터 검색 버튼이 있어야함 -> 없으니까 필터 누를 때마다 로딩해야됨 -> 필터를 다 선택한 후에 작동하도록
+    //input[type="checkbox"].svgStar:checked
+    //버튼들 돌면서 속성이 checked -> 키 값 얻어오기 -> selectedFilterObj[키 값].value=true; 변경
+};

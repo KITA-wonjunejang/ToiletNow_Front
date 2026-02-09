@@ -1,8 +1,12 @@
 const script = document.createElement("script");
-script.src = "http://dapi.kakao.com/v2/maps/sdk.js?appkey=b4bdeafb28756e12666ef97753a76a99&autoload=false&libraries=clusterer,services&";
+script.src = "http://dapi.kakao.com/v2/maps/sdk.js?appkey=ac554cadb3d5aa66d6ad626b13896a25&autoload=false&libraries=clusterer,services&";
 document.head.appendChild(script);
+
+// 딜레이 함수
+const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
 script.onload = () => {
-  kakao.maps.load(() => {
+  kakao.maps.load( async () => {
     const node = document.getElementById('mapContainer'); // 지도를 표시할 div
     const center = new kakao.maps.LatLng(33.450701, 126.570667); //지도의 중심 좌표(내 위치/검색한 지역)
     const options = {
@@ -33,39 +37,26 @@ script.onload = () => {
     ];
 
     // 마커 이미지의 이미지 주소입니다
-    // var imageSrc = "https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/markerStar.png"; 
+    var imageSrc = "https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/markerStar.png"; 
         
-    for (var i = 0; i < positions.length; i ++) {
+    for (let i = 0; i < positions.length; i ++) {
         
         // 마커 이미지의 이미지 크기 입니다
-        // var imageSize = new kakao.maps.Size(24, 35); 
+        var imageSize = new kakao.maps.Size(24, 35); 
         
         // 마커 이미지를 생성합니다    
-        // var markerImage = new kakao.maps.MarkerImage(imageSrc, imageSize); 
+        var markerImage = new kakao.maps.MarkerImage(imageSrc, imageSize); 
         
         // 마커를 생성합니다
         var marker = new kakao.maps.Marker({
             map: map, // 마커를 표시할 지도
             position: positions[i].latlng, // 마커를 표시할 위치
-            title : positions[i].title // 마커의 타이틀, 마커에 마우스를 올리면 타이틀이 표시됩니다
-            // image : markerImage // 마커 이미지 
+            title : positions[i].title, // 마커의 타이틀, 마커에 마우스를 올리면 타이틀이 표시됩니다
+            image : markerImage // 마커 이미지 
         });
+
+         await delay(500); // 0.5초 기다리고 다음 마커 찍음
     }
-
-    // -----마커 한 개 표시
-    // // 마커가 표시될 위치입니다 
-    // var markerPosition  = new kakao.maps.LatLng(33.450701, 126.570667); 
-
-    // // 마커를 생성합니다
-    // var marker = new kakao.maps.Marker({
-    //     position: markerPosition
-    // });
-
-    // // 마커가 지도 위에 표시되도록 설정합니다
-    // marker.setMap(map);
-
-    // // 아래 코드는 지도 위의 마커를 제거하는 코드입니다
-    // // marker.setMap(null);  
 
   });
 };

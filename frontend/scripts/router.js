@@ -32,11 +32,9 @@ window.showPage = function (pageName, params = {}) {
   currentPage = pageName;
 
   // 페이지 분기 처리
-  // if (pageName === "home") {
-  //   document.getElementById("homePage").style.display = "block";
-  // } else
-  // main page 옮기고 난 뒤에 main page 설정하시고 myreview는 else if 로 바꿔주세요
-  if (pageName === "myReview") {
+  if (pageName === "home") {
+    document.getElementById("homePage").style.display = "block";
+  } else if (pageName === "myReview") {
     document.getElementById("myReviewPage").style.display = "block";
 
     if (typeof initMyReviewPage === "function") {
@@ -68,11 +66,9 @@ window.addEventListener("popstate", (event) => {
 
   currentPage = page;
 
-  // if (page === "home") {
-  //   document.getElementById("homePage").style.display = "block";
-  // } else
-
-  if (page === "myReview") {
+  if (page === "home") {
+    document.getElementById("homePage").style.display = "block";
+  } else if (page === "myReview") {
     // http://127.0.0.1:5500/frontend/?page=myReview&userId=1
     // userId=임시 아이디로, 차후 로그인 막는 로직 생기면 작동 안합니다
     document.getElementById("myReviewPage").style.display = "block";
