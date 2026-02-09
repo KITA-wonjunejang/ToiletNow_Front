@@ -31,24 +31,54 @@ body { background-color: var(--bg-white); display: flex; justify-content: center
 .divider span { position: relative; background: #FFF; padding: 0 10px; color: #94A3B8; font-size: 0.8rem; }
 
 /* 입력창 공통 스타일 */
-.input-group { margin-bottom: 12px; position: relative; }
-.input-group input {
-    width: 100%; padding: 16px; border-radius: 12px; border: 1px solid transparent;
-    background-color: var(--input-bg); font-size: 1rem; outline: none;
+/* 이메일 입력창 그룹 전용 */
+.input-group {
+    position: relative;
+    margin-bottom: 12px;
 }
 
-/* 비밀번호창 내 아이콘 배치 */
-.password-container { display: flex; align-items: center; }
+.input-group input {
+    width: 100%;
+    padding: 16px;
+    padding-right: 100px; /* 버튼이 들어갈 공간 */
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background-color: #F1F5F9;
+    font-size: 1rem;
+    outline: none;
+}
+
+/* 왼쪽 가이드 이미지 스타일: 파란색 배경의 중복체크 버튼 */
+.inner-btn-blue {
+    position: absolute;
+    right: 5px; /* 박스 내부 우측 정렬 */
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #0088FF;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.inner-btn-blue:hover {
+    background-color: #0077EE;
+}
+
+/* 비밀번호 눈 아이콘 스타일 유지 */
 .eye-btn {
     position: absolute;
-    right: 16px; /* 박스 안 오른쪽 배치 */
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
     background: none;
     border: none;
     cursor: pointer;
-    display: flex;
-    align-items: center;
 }
-
 /* 버튼 스타일 */
 .btn-submit {
     width: 100%; padding: 18px; background-color: var(--main-blue);
