@@ -42,12 +42,13 @@ font-size: 16px;
 padding: 12px 25px;
 }
 
+input:focus {outline: none;}
+
 #regionFilterInput::placeholder {
 color: #aaaaaa;
 }
 
 .btn-outline-dark, .btn-primary {
-font-size: 15px;
 padding: 6.5px 10px;
 }
 
@@ -80,11 +81,6 @@ input[type="checkbox"].svgSafe:checked+label svg path {
 --bs-btn-active-color: #fff;
 --bs-btn-active-bg: #0088FF;
 --bs-btn-active-border-color: #0088FF;
-}
-
-.btn-primary {
-    font-size: 20px;
-    font-weight: bold;
 }
 
 .btn-link {
