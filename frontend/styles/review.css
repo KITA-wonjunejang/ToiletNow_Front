@@ -1,10 +1,10 @@
 :root {
-  --primary-blue: #1e90ff;
+  --primary-blue: #0088ff;
   --primary-blue-light: #e8f4ff;
   --star-color: #ffa500;
-  --card-bg: #f5f9ff;
+  --card-bg: #ffffff;
   --text-dark: #333;
-  --text-gray: #888;
+  --text-gray: #999;
 }
 
 * {
@@ -12,8 +12,8 @@
 }
 
 body {
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /*font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;*/
   background-color: #fff;
   max-width: 430px;
   margin: 0 auto;
@@ -51,13 +51,11 @@ body {
   transition: all 0.3s ease;
   scroll-margin-top: 20px;
   position: relative;
-  padding-bottom: 56px;
-  min-height: 120px;
 }
 
 .review-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   margin-bottom: 12px;
 }
@@ -65,26 +63,29 @@ body {
 .user-avatar {
   width: 40px;
   height: 40px;
-  background: #ddd;
+  background: #f7fbff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #999;
+  color: #A8B6C9;
   font-size: 20px;
   flex-shrink: 0;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
 }
 
 .user-info {
-  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-
+/* 사용자명
 .user-name-row {
   display: flex;
   align-items: center;
   gap: 6px;
   margin-bottom: 6px;
-}
+} */
 
 .user-name {
   font-size: 15px;
@@ -97,10 +98,11 @@ body {
   color: var(--text-gray);
 }
 
+/* 별
 .star-rating {
   display: flex;
   gap: 2px;
-}
+}*/
 
 .star-rating .bi-star-fill {
   color: var(--star-color);
@@ -113,11 +115,10 @@ body {
 }
 
 .review-content {
-  font-size: 14px;
+  font-size: .9rem;
   color: var(--text-dark);
   line-height: 1.5;
   padding-left: 52px;
-  padding-right: 80px;
   min-height: 40px;
 }
 
@@ -139,15 +140,16 @@ body {
 
 /* My Review Style - Primary Blue */
 .review-card.my-review {
-  border: 3px solid var(--primary-blue);
+  border: 2px solid var(--primary-blue);
   background-color: var(--primary-blue-light);
+  padding-bottom: 56px;
 }
 
 /* My Review Badge */
 .my-review-badge {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 16px;
+  right: 16px;
   background-color: var(--primary-blue);
   color: white;
   padding: 4px 10px;
@@ -160,16 +162,16 @@ body {
 /* Review Emoji Action Buttons */
 .review-emoji-actions {
   position: absolute;
-  bottom: 12px;
-  right: 12px;
+  bottom: 16px;
+  right: 16px;
   display: flex;
-  gap: 8px;
+  gap: 10px;
   z-index: 10;
 }
 
 .review-emoji-btn {
-  width: 32px;
-  height: 32px;
+  width: 35px;
+  height: 35px;
   border: none;
   background: rgba(255, 255, 255, 0.9);
   border-radius: 50%;
@@ -182,10 +184,10 @@ body {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.review-emoji-btn:hover {
+/*.review-emoji-btn:hover {
   transform: scale(1.1);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
+}*/
 
 .review-emoji-btn:active {
   transform: scale(0.95);
@@ -193,18 +195,17 @@ body {
 
 /* Empty Review */
 .review-card.empty-review {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 60px 20px;
+  padding: 45px 16px 60px;
   background-color: #f9f9f9;
   border: 2px dashed #ddd;
   cursor: default;
 }
 
 .empty-review-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
   color: #999;
 }
 
@@ -214,9 +215,9 @@ body {
 }
 
 .empty-review-content p {
-  font-size: 16px;
+  font-size: 1rem;
   margin: 0;
-  color: #666;
+  color: #999;
 }
 
 /* Highlight Animation */
@@ -235,9 +236,9 @@ body {
   }
 }
 /* Review Form Wrapper */
-.review-form-wrapper {
-  padding: 0 16px 24px; /* 좌우 여백 */
-}
+  /*.review-form-wrapper {
+padding: 0 16px 24px; /* 좌우 여백 
+}*/
 
 /* Review Form Card - 카드 스타일 추가 */
 .review-form-card {
@@ -252,8 +253,8 @@ body {
 .star-rating-selector {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 10px;
   background: #f8f9fa;
   padding: 16px;
   border-radius: 12px;
@@ -261,10 +262,11 @@ body {
 
 .star-btn {
   background: none;
+  margin-top: -5px;
   border: none;
   padding: 0;
   cursor: pointer;
-  font-size: 32px;
+  font-size: 35px;
   color: #d0d5dd;
   transition: all 0.2s;
 }
@@ -278,8 +280,8 @@ body {
 }
 
 .rating-label {
-  margin-left: auto;
-  font-size: 16px;
+  margin-left: 25px;
+  font-size: .9rem;
   color: var(--text-gray);
   font-weight: 500;
 }
@@ -287,16 +289,16 @@ body {
 /* Review Textarea */
 .review-textarea-wrapper {
   position: relative;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 .review-textarea {
   width: 100%;
-  min-height: 150px;
-  padding: 16px;
+  min-height: 130px;
+  padding: 12px;
   border: 1px solid #e0e0e0;
   border-radius: 12px;
-  font-size: 15px;
+  font-size: .9rem;
   font-family: inherit;
   resize: vertical;
   background: white;
@@ -304,7 +306,8 @@ body {
 }
 
 .review-textarea::placeholder {
-  color: #adb5bd;
+  font-size: .9rem;
+  color: #aaa;
 }
 
 .review-textarea:focus {
@@ -316,19 +319,19 @@ body {
 /* Submit Button */
 .review-submit-btn {
   width: 100%;
-  padding: 16px;
-  background: #4a90e2;
+  height: 50px;
+  background: #0088ff;
   color: white;
   border: none;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .review-submit-btn:hover {
-  background: #357abd;
+  background: #0069c4;
 }
 
 .review-submit-btn:active {
