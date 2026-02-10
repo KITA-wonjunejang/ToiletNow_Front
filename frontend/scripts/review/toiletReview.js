@@ -1,39 +1,32 @@
 // 화장실 리뷰 페이지 초기화
 async function initToiletReviewPage(toiletId, currentUserId = null) {
   try {
-    const container = document.getElementById("reviewContainer");
+    const tid = Number(toiletId) || 1;
+    console.log("🔍 toiletId 변환:", toiletId, "→", tid);
 
+    const container = document.getElementById("reviewContainer");
     if (!container) {
-      console.error("reviewContainer 요소를 찾을 수 없습니다.");
+      console.error("❌ reviewContainer 없음");
       return;
     }
 
-    // 리뷰 작성 폼 추가
-    container.innerHTML = createReviewForm("create");
+    // 1️⃣ 폼 + 리스트 컨테이너를 같이 만든다 (핵심)
+    container.innerHTML = `
+      ${createReviewForm("create")}
+      <div id="toiletReviewList" class="review-list"></div>
+    `;
 
-    // 별점 선택 이벤트 초기화 (기본값 5)
+    // 2️⃣ 이벤트 바인딩
     const getRating = initStarRating(5);
-
-    // 제출 버튼 이벤트
     document.querySelector(".review-submit-btn").addEventListener("click", async () => {
       await handleSubmitReview(toiletId, currentUserId, getRating);
     });
 
-    // 리뷰 목록 컨테이너 추가
-    container.insertAdjacentHTML("beforeend", '<div id="reviewList"></div>');
-
-    // 화장실 리뷰 가져오기
-    const reviews = await fetchReviewsByToiletId(toiletId);
-
-    // 현재 로그인한 사용자 ID를 전달하여 본인 리뷰 표시
-    // showActions = true: 수정/삭제 버튼 표시
-    renderReviews(reviews, "reviewList", currentUserId, false, true);
-
-    // 해시가 있으면 해당 리뷰로 스크롤
-    scrollToReview();
+    // 3️⃣ API 호출 후 화장실 리뷰 전용 렌더링
+    const reviews = await fetchReviewsByToiletId(tid);
+    renderToiletReviews(reviews || [], "toiletReviewList", currentUserId, true);
   } catch (error) {
-    console.error("화장실 리뷰 초기화 실패:", error);
-    alert("리뷰를 불러오는데 실패했습니다.");
+    console.error("🚨 실패:", error);
   }
 }
 
@@ -53,12 +46,12 @@ async function handleSubmitReview(toiletId, currentUserId, getRating) {
     const confirmed = await showModal("create");
 
     if (confirmed) {
-      // API 호출
+      // API 호출 - 백엔드 필드명에 맞춤
       await createReview({
-        toiletId,
+        tid: toiletId,
         userId: currentUserId,
-        rating,
-        content: content || "",
+        rstar: rating,
+        rreview: content || "",
       });
 
       // 성공 모달
@@ -67,7 +60,6 @@ async function handleSubmitReview(toiletId, currentUserId, getRating) {
       // 페이지 새로고침
       initToiletReviewPage(toiletId, currentUserId);
     }
-    // confirmed가 false면 아무 동작 안 함 (이전 화면 유지)
   } catch (error) {
     console.error("리뷰 등록 실패:", error);
     alert("리뷰 등록에 실패했습니다.");
@@ -79,30 +71,33 @@ async function handleEditReview(reviewId, toiletId, currentUserId) {
   try {
     // 기존 리뷰 데이터 가져오기
     const reviews = await fetchReviewsByToiletId(toiletId);
-    const review = reviews.find((r) => r.id == reviewId);
+    const review = reviews.find((r) => r.rid == reviewId);
 
     if (!review) {
       alert("리뷰를 찾을 수 없습니다.");
       return;
     }
 
-    // 원본 데이터 저장
-    const originalRating = review.rating;
-    const originalContent = review.content;
+    // 원본 데이터 저장 - API 필드명
+    const originalRating = review.rstar;
+    const originalContent = review.rreview;
 
-    // 리뷰 폼으로 교체
+    // 리뷰 폼으로 교체 (프론트 형식으로 변환)
     const container = document.getElementById("reviewContainer");
     if (!container) return;
 
-    const formHtml = createReviewForm("edit", review);
+    const formHtml = createReviewForm("edit", {
+      rating: review.rstar,
+      content: review.rreview,
+    });
     container.innerHTML = formHtml;
 
     // 별점 선택 이벤트 초기화 (기존 별점으로)
-    const getRating = initStarRating(review.rating);
+    const getRating = initStarRating(review.rstar);
 
     // 리뷰 목록 다시 추가
     container.insertAdjacentHTML("beforeend", '<div id="reviewList"></div>');
-    renderReviews(reviews, "reviewList", currentUserId, false, true);
+    renderToiletReviews(reviews, "reviewList", currentUserId, true);
 
     // 폼 영역으로 스크롤 이동
     setTimeout(() => {
@@ -127,8 +122,11 @@ async function handleEditReview(reviewId, toiletId, currentUserId) {
       const confirmed = await showModal("submit");
 
       if (confirmed) {
-        // API 호출
-        await updateReview(reviewId, { rating: newRating, content: newContent || "" });
+        // API 호출 - 백엔드 필드명에 맞춤
+        await updateReview(reviewId, {
+          rstar: newRating,
+          rreview: newContent || "",
+        });
 
         // 성공 모달
         await showModal("success_submit");
@@ -136,7 +134,6 @@ async function handleEditReview(reviewId, toiletId, currentUserId) {
         // 리뷰 목록 다시 로드
         initToiletReviewPage(toiletId, currentUserId);
       }
-      // confirmed가 false면 아무 동작 안 함 (이전 화면 유지)
     });
   } catch (error) {
     console.error("리뷰 수정 실패:", error);
@@ -152,7 +149,7 @@ async function handleDeleteReview(reviewId, toiletId, currentUserId) {
 
     if (confirmed) {
       // API 호출
-      await deleteReview(reviewId);
+      await deleteReview(reviewId, currentUserId);
 
       // 성공 모달
       await showModal("success_delete");
@@ -160,34 +157,13 @@ async function handleDeleteReview(reviewId, toiletId, currentUserId) {
       // 리뷰 목록 다시 로드
       initToiletReviewPage(toiletId, currentUserId);
     }
-    // confirmed가 false면 아무 동작 안 함 (이전 화면 유지)
   } catch (error) {
     console.error("리뷰 삭제 실패:", error);
     alert("리뷰 삭제에 실패했습니다.");
   }
 }
 
-async function initToiletReviewPage(toiletId, currentUserId = null) {
-  try {
-    const container = document.getElementById("reviewContainer");
-    if (!container) return;
-
-    container.innerHTML = createReviewForm("create");
-
-    const getRating = initStarRating(5);
-
-    document.querySelector(".review-submit-btn").addEventListener("click", async () => {
-      await handleSubmitReview(toiletId, currentUserId, getRating);
-    });
-
-    container.insertAdjacentHTML("beforeend", '<div id="reviewList"></div>');
-
-    const reviews = await fetchReviewsByToiletId(toiletId);
-    renderReviews(reviews, "reviewList", currentUserId, false, true);
-
-    scrollToReview();
-  } catch (error) {
-    console.error("화장실 리뷰 초기화 실패:", error);
-    alert("리뷰를 불러오는데 실패했습니다.");
-  }
-}
+// ✅ SPA 라우터에서 호출할 수 있도록 전역으로 노출
+window.initToiletReviewPage = initToiletReviewPage;
+window.handleEditReview = handleEditReview;
+window.handleDeleteReview = handleDeleteReview;
