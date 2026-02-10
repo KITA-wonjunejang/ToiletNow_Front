@@ -1,169 +1,119 @@
-// API Base URL
-const API_BASE_URL = "/api";
+// Review API Base URL
+const API_BASE_URL = "http://localhost:8081/api";
 
-// 사용자 ID로 리뷰 가져오기
-async function fetchReviewsByUserId(userId) {
+/*
+ * 사용자 ID로 리뷰 가져오기
+ * GET /api/review/user/{userId}
+ */
+window.fetchReviewsByUserId = async function (userId) {
   try {
-    // TODO: 실제 API 호출
-    // const response = await fetch(`${API_BASE_URL}/reviews/user/${userId}`);
-    // if (!response.ok) throw new Error('API 요청 실패');
-    // return await response.json();
+    const response = await fetch(`${API_BASE_URL}/review/user/${userId}`);
+    if (!response.ok) throw new Error("API 요청 실패");
 
-    // 임시 하드코딩 데이터 (userId, toiletId 추가)
-    return [
-      {
-        id: 1,
-        userId: userId, // 작성자 ID
-        toiletId: 101, // 화장실 ID
-        rating: 4,
-        createdat: "방금 전",
-        content: "깨끗하고 좋은 향기가 나요.",
-      },
-      {
-        id: 2,
-        userId: userId,
-        toiletId: 102,
-        rating: 3,
-        createdat: "방금 전",
-        content: "좋아요",
-      },
-      {
-        id: 3,
-        userId: userId,
-        toiletId: 103,
-        rating: 4,
-        createdat: "1시간 전",
-        content: "매우 만족합니다.",
-      },
-    ];
+    const result = await response.json();
+    return result.data; // ⭐ ApiResponse 구조 대응
   } catch (error) {
     console.error("사용자 리뷰 불러오기 실패:", error);
     throw error;
   }
-}
+};
 
-// 화장실 ID로 리뷰 가져오기
-async function fetchReviewsByToiletId(toiletId) {
+/*
+ * 화장실 ID로 리뷰 가져오기
+ * GET /api/review/toilet/{tid}
+ */
+window.fetchReviewsByToiletId = async function (toiletId) {
   try {
-    // TODO: 실제 API 호출
-    // const response = await fetch(`${API_BASE_URL}/reviews/toilet/${toiletId}`);
-    // if (!response.ok) throw new Error('API 요청 실패');
-    // return await response.json();
+    const response = await fetch(`${API_BASE_URL}/review/toilet/${toiletId}`);
+    if (!response.ok) throw new Error("API 요청 실패");
 
-    // 임시 하드코딩 데이터 (userId, toiletId 추가)
-    return [
-      {
-        id: 3,
-        userId: "1", // 작성자 ID
-        toiletId: toiletId,
-        rating: 5,
-        createdat: "1시간 전",
-        content: "매우 깨끗합니다!",
-      },
-      {
-        id: 4,
-        userId: "2",
-        toiletId: toiletId,
-        rating: 4,
-        createdat: "2시간 전",
-        content: "쾌적해요",
-      },
-      {
-        id: 5,
-        userId: "1", // 동일한 사용자가 작성
-        toiletId: toiletId,
-        rating: 4,
-        createdat: "3시간 전",
-        content: "관리가 잘 되어있네요",
-      },
-      {
-        id: 6,
-        userId: "3",
-        toiletId: toiletId,
-        rating: 3,
-        createdat: "5시간 전",
-        content: "괜찮습니다",
-      },
-    ];
+    const result = await response.json();
+    return result.data;
   } catch (error) {
     console.error("화장실 리뷰 불러오기 실패:", error);
     throw error;
   }
-}
+};
 
-// 사용자 정보 가져오기
-async function fetchUserInfo(userId) {
+/*
+ * 리뷰 작성
+ * POST /api/review
+ */
+window.createReview = async function (reviewData) {
   try {
-    // TODO: 실제 API 호출
-    // const response = await fetch(`${API_BASE_URL}/users/${userId}`);
-    // if (!response.ok) throw new Error('API 요청 실패');
-    // return await response.json();
+    const response = await fetch(`${API_BASE_URL}/review`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(reviewData),
+    });
 
-    // 임시 하드코딩 데이터
-    return {
-      id: userId,
-      name: "홍길동",
-    };
-  } catch (error) {
-    console.error("사용자 정보 불러오기 실패:", error);
-    throw error;
-  }
-}
+    if (!response.ok) throw new Error("API 요청 실패");
 
-// 리뷰 작성
-async function createReview(reviewData) {
-  try {
-    // TODO: 실제 API 호출
-    // const response = await fetch(`${API_BASE_URL}/reviews`, {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify(reviewData),
-    // });
-    // if (!response.ok) throw new Error('API 요청 실패');
-    // return await response.json();
-
-    console.log("리뷰 작성:", reviewData);
-    return { success: true, id: Date.now() };
+    return await response.json();
   } catch (error) {
     console.error("리뷰 작성 실패:", error);
     throw error;
   }
-}
+};
 
-// 리뷰 수정
-async function updateReview(reviewId, reviewData) {
+/*
+ * 리뷰 수정
+ * PUT /api/review/{rid}
+ */
+window.updateReview = async function (reviewId, reviewData) {
   try {
-    // TODO: 실제 API 호출
-    // const response = await fetch(`${API_BASE_URL}/reviews/${reviewId}`, {
-    //   method: 'PUT',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify(reviewData),
-    // });
-    // if (!response.ok) throw new Error('API 요청 실패');
-    // return await response.json();
+    const response = await fetch(`${API_BASE_URL}/review/${reviewId}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(reviewData),
+    });
 
-    console.log("리뷰 수정:", reviewId, reviewData);
-    return { success: true };
+    if (!response.ok) throw new Error("API 요청 실패");
+
+    return await response.json();
   } catch (error) {
     console.error("리뷰 수정 실패:", error);
     throw error;
   }
-}
+};
 
-// 리뷰 삭제
-async function deleteReview(reviewId) {
+/*
+ * 리뷰 삭제
+ * DELETE /api/review/{rid}?userId={userId}
+ */
+window.deleteReview = async function (reviewId, userId) {
   try {
-    // TODO: 실제 API 호출
-    // const response = await fetch(`${API_BASE_URL}/reviews/${reviewId}`, {
-    //   method: 'DELETE',
-    // });
-    // if (!response.ok) throw new Error('API 요청 실패');
-    // return await response.json();
+    const response = await fetch(`${API_BASE_URL}/review/${reviewId}?userId=${userId}`, {
+      method: "DELETE",
+    });
 
-    console.log("리뷰 삭제:", reviewId);
-    return { success: true };
+    if (!response.ok) throw new Error("API 요청 실패");
+
+    return await response.json();
   } catch (error) {
     console.error("리뷰 삭제 실패:", error);
     throw error;
   }
-}
+};
+
+/*
+ * 사용자 정보 가져오기 (세션 기반)
+ * GET /api/common/me
+ */
+window.fetchUserInfo = async function () {
+  try {
+    const response = await fetch(`${API_BASE_URL}/common/me`, {
+      credentials: "include", // 세션 쿠키 포함
+    });
+
+    if (!response.ok) {
+      throw new Error("API 요청 실패");
+    }
+
+    const result = await response.json();
+    return result.data; // { userId, uemail, uname, unickname, upicture }
+  } catch (error) {
+    console.error("사용자 정보 불러오기 실패:", error);
+    throw error;
+  }
+};
