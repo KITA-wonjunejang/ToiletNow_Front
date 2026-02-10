@@ -57,9 +57,9 @@ body {background-color: var(--bg-color);}
     margin-bottom: 15px;
     border: 1px solid #ddd;
     border-radius: 12px;
-    font-size: .9rem;
+    font-size: .8rem;
     box-sizing: border-box;
-    transition: 0.3s ease;
+    transition: border-color 0.3s ease;
 }
 
 #resetForm input[type="email"]:focus {
@@ -67,7 +67,7 @@ body {background-color: var(--bg-color);}
     border-color: var(--primary-color);
 }
 #resetForm input::placeholder{
-  font-size: .9rem;
+  font-size: .8rem;
   color: #aaa;
 }
 
