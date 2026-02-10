@@ -9,7 +9,7 @@
 
 *{margin: 0; padding: 0;}
 
-body {background-color: var(--bg-gray); /* 배경은 아주 연한 그레이 */}
+body {background-color: var(--bg-gray);}
 
 /* 로그인 랩퍼 */
 .login-wrapper {
@@ -17,7 +17,7 @@ body {background-color: var(--bg-gray); /* 배경은 아주 연한 그레이 */}
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 20px; /* 모바일에서 양옆 여백 */
+    padding: 0 20px; /* 모바일에서 양옆 여백 */
 }
 
 /* 로그인 카드 */
@@ -55,24 +55,18 @@ body {background-color: var(--bg-gray); /* 배경은 아주 연한 그레이 */}
 .top-nav h2{
   font-size: 2rem;
 }
-
-.brand-name {
-  font-size: 1.5rem;
-  color: var(--primary-blue);
-  margin: 0;
-  font-weight: 800;
-}
-
+/* 안내 문구 */
 .sub-text {
   font-size: 0.8rem;
   word-break: keep-all; /* 단어째 줄바꿈 */ 
   margin: .8rem 0 1.8rem;
 }
 
+/* 입력창 그룹 */
 .input-group {
   margin-bottom: 15px;
 }
-
+.login-form {margin: 0;} 
 .input-group input {
   width: 100%;
   height: 50px;
@@ -81,7 +75,7 @@ body {background-color: var(--bg-gray); /* 배경은 아주 연한 그레이 */}
   border-radius: 12px;
   background-color: var(--bg-gray);
   box-sizing: border-box;
-  font-size: 1rem;
+  font-size: .9rem;
   outline: none;
   transition: border 0.2s;
 }
@@ -91,13 +85,13 @@ body {background-color: var(--bg-gray); /* 배경은 아주 연한 그레이 */}
 }
 .input-group input::placeholder{
   font-weight: normal;
-  font-size: .8rem;
+  font-size: .9rem;
   color: #aaa;
 }
 
 .btn-login-submit {
   width: 100%;
-  padding: 16px;
+  height: 50px;
   background-color: var(--primary-blue);
   color: white;
   border: none;
@@ -192,7 +186,7 @@ body {background-color: var(--bg-gray); /* 배경은 아주 연한 그레이 */}
   background: #f1f5f9;
   padding: 14px;
   border-radius: 12px;
-  font-weight: 500;
+  font-size: .9rem;
   margin-bottom: 20px;
   cursor: pointer;
   border: 1px solid #eceff1;
@@ -205,20 +199,20 @@ body {background-color: var(--bg-gray); /* 배경은 아주 연한 그레이 */}
 
 /* 로그인 버튼 구분 */
 .divider-text {
-    display: flex; /* 가로 정렬 */
-    align-items: center;
-    width: 100%;
-    margin: 24px 0;
-    color: #999;
-    font-size: .9rem;
+  display: flex; /* 가로 정렬 */
+  align-items: center;
+  width: 100%;
+  margin: 24px 0;
+  color: #999;
+  font-size: .9rem;
 }
 
 .divider-text::before,
 .divider-text::after {
-    content: "";
-    flex-grow: 1; /* 선이 가용한 공간을 모두 채움 */
-    height: 1px; /* 선의 높이 */ 
-    background: #e0e0e0;
+  content: "";
+  flex-grow: 1; /* 선이 가용한 공간을 모두 채움 */
+  height: 1px; /* 선의 높이 */ 
+  background: #e0e0e0;
 }
 
 /* 글자 양옆에 간격 */
