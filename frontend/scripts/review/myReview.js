@@ -7,24 +7,23 @@ function setUserName(name) {
 }
 
 // 사용자 리뷰 페이지 초기화
-async function initMyReviewPage(userId) {
+async function initMyReviewPage() {
   try {
-    const userInfo = await fetchUserInfo(userId);
-    setUserName(userInfo.name);
+    // 세션에서 사용자 정보 가져오기
+    const userInfo = await fetchUserInfo();
+    const userId = userInfo.userId;
 
+    // 사용자 이름 설정 (uname 또는 unickname 사용)
+    setUserName(userInfo.uname || userInfo.unickname || "사용자");
+
+    // 사용자 ID로 리뷰 목록 가져오기
     const reviews = await fetchReviewsByUserId(userId);
-    renderReviews(reviews, "reviewList", userId, true);
+    renderMyReviews(reviews, "reviewList", userId);
   } catch (error) {
     console.error("마이페이지 리뷰 초기화 실패:", error);
-    alert("리뷰를 불러오는데 실패했습니다.");
+    alert("리뷰를 불러오는데 실패했습니다. 로그인 상태를 확인해주세요.");
   }
 }
 
-// 페이지 로드 시 실행
-document.addEventListener("DOMContentLoaded", () => {
-  // URL에서 사용자 ID 가져오기 (예: ?userId=123)
-  const urlParams = new URLSearchParams(window.location.search);
-  const userId = urlParams.get("userId") || "1"; // 기본값 1
-
-  initMyReviewPage(userId);
-});
+// ✅ SPA 라우터에서 호출할 수 있도록 전역으로 노출
+window.initMyReviewPage = initMyReviewPage;
