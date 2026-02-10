@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
         passwordInput.type = isPassword ? 'text' : 'password';
         
         // 아이콘 이미지 변경 (준비된 이미지 경로로 수정하세요)
-        eyeIcon.src = isPassword ? "../../assets/images/eye_show.png" : "../../assets/images/eye_hide.png";
+        togglePw.src = isPassword ? "../../assets/images/eye_show.png" : "../../assets/images/eye_hide.png";
     });
 
     // 2. 회원가입 API 전송
