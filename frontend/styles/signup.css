@@ -162,17 +162,16 @@ a{color: #0088FF;}
 }
 
 /* 비밀번호 눈 아이콘 */
-.eye-btn {
+#togglePw {
   position: absolute;
   right: 15px; /* 오른쪽 끝에서 15px 안쪽으로 */
   top: 50%; /* 세로 중앙 배치 시작 */
   transform: translateY(-50%); /* 정확한 중앙 정렬 */
+  width: 20px; /* 아이콘 크기 조절 */
   height: auto;
   cursor: pointer;
   z-index: 5; /* input보다 위에 보이게 */
-  opacity: 0.5;
-  border: none;
-  background: none;
+  opacity: 0.5; /* 기본 투명도 (선택) */
 }
 
 /* 이용약관 문구 */
