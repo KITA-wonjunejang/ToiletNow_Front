@@ -69,9 +69,10 @@ fill: var(--blue);
 }
 
 #regionFilterInput {
-font-size: 16px;
+font-size: 1rem;
 padding: 12px 25px;
 border: 1px solid #ccc;
+transition: border 0.2s;
 }
 
 #regionFilterInput:focus {
@@ -80,11 +81,17 @@ border: 1px solid #0088FF;
 }
 
 #regionFilterInput::placeholder {
+font-size: 1rem;
 color: #aaaaaa;
 }
 
 .btn-outline-dark, .btn-primary {
 padding: 6.5px 10px;
+}
+.btn-primary{
+background: #0088FF;
+font-size: .9rem;
+font-weight: bold;
 }
 
 /* 별점버튼(button.svgStar)을 클릭했을 때 아이콘(svg) 변경 */
