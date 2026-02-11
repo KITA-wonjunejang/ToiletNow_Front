@@ -88,19 +88,6 @@ onAuthStateChanged(auth, async (user) => {
         if (userEmail) userEmail.textContent = user.email;
         if (userPhoto) userPhoto.src = user.photoURL;
 
-        // 로컬스토리지 복원
-        let userInfo = localStorage.getItem('userInfo');
-
-        if (!userInfo) {
-            userInfo = await getUserInfoFromServer();
-            if (userInfo) {
-                localStorage.setItem('userInfo', JSON.stringify(userInfo));
-                console.log('✅ 서버에서 복원:', userInfo);
-            }
-        } else {
-            console.log('📦 로컬스토리지:', JSON.parse(userInfo));
-        }
-
     } else {
         console.log('🔓 로그아웃 상태');
 
@@ -109,12 +96,11 @@ onAuthStateChanged(auth, async (user) => {
             userSection.classList.add('hidden');
         }
 
-        localStorage.removeItem('userInfo');
     }
 });
 
 /*
-   서버 세션 확인
+    서버 세션 확인
 */
 async function checkServerSession() {
     try {
@@ -221,7 +207,6 @@ logoutLink?.addEventListener('click', async (e) => {
         window.location.href = "/index.html";
     } catch (error) {
         console.error('❌ 로그아웃 오류:', error);
-        localStorage.removeItem('userInfo');
     }
 });
 
@@ -244,8 +229,8 @@ unlinkAccountBtn?.addEventListener('click', async () => {
 
         if (response.ok && result.success) {
             await signOut(auth);
-            localStorage.removeItem('userInfo');
             alert('탈퇴 완료');
+            localStorage.removeItem("user");
         } else {
             alert(result.message || '탈퇴 실패');
         }
