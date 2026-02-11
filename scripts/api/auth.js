@@ -46,7 +46,10 @@ googleLoginBtn?.addEventListener('click', async () => {
             ussocial: 'Y'
         };
 
+        console.log('📤 전송 데이터:', userData);
+
         await saveUserToServer(userData);
+        window.location.href = "/index.html";
         window.location.href = "/index.html";
 
     } catch (error) {
@@ -88,6 +91,19 @@ onAuthStateChanged(auth, async (user) => {
         if (userEmail) userEmail.textContent = user.email;
         if (userPhoto) userPhoto.src = user.photoURL;
 
+        // 로컬스토리지 복원
+        let userInfo = localStorage.getItem('userInfo');
+
+        if (!userInfo) {
+            userInfo = await getUserInfoFromServer();
+            if (userInfo) {
+                localStorage.setItem('userInfo', JSON.stringify(userInfo));
+                console.log('✅ 서버에서 복원:', userInfo);
+            }
+        } else {
+            console.log('📦 로컬스토리지:', JSON.parse(userInfo));
+        }
+
     } else {
         console.log('🔓 로그아웃 상태');
 
@@ -96,11 +112,12 @@ onAuthStateChanged(auth, async (user) => {
             userSection.classList.add('hidden');
         }
 
+        localStorage.removeItem('userInfo');
     }
 });
 
 /*
-    서버 세션 확인
+   서버 세션 확인
 */
 async function checkServerSession() {
     try {
@@ -157,85 +174,93 @@ async function saveUserToServer(userData) {
         console.log('📤 서버 로그인 요청:', userData);
 
         const response = await fetch('http://127.0.0.1:8081/api/common/social-login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify(userData)
-        });
+            const response = await fetch('http://127.0.0.1:8081/api/common/social-login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify(userData)
+            });
 
-        const result = await response.json();
-        console.log('📥 서버 응답:', result);
+            const result = await response.json();
+            console.log('📥 서버 응답:', result);
 
-        // 로컬스토리지 저장
-        if (result.success && result.data) {
-            const user = {
-                userId: result.data.userId,
-                userName: result.data.userName,
-                email: result.data.email,
-                ussocial: result.data.ussocial,
-                isNewUser: result.data.isNewUser
-            };
+            // 로컬스토리지 저장
+            if(result.success && result.data) {
+                const user = {
+                    const user = {
+                        userId: result.data.userId,
+                        userName: result.data.userName,
+                        email: result.data.email,
+                        ussocial: result.data.ussocial,
+                        ussocial: result.data.ussocial,
+                        isNewUser: result.data.isNewUser
+                    };
 
-            localStorage.setItem('user', JSON.stringify(user));
-            console.log('✅ 로컬스토리지 저장:', user);
-        }
+                    localStorage.setItem('user', JSON.stringify(user));
+                    console.log('✅ 로컬스토리지 저장:', user);
+                    localStorage.setItem('user', JSON.stringify(user));
+                    console.log('✅ 로컬스토리지 저장:', user);
+                }
 
-    } catch (error) {
-        console.error('❌ 서버 저장 실패:', error);
+            } catch (error) {
+                console.error('❌ 서버 저장 실패:', error);
+            }
     }
-}
 
 /*
    로그아웃
 */
 logoutLink?.addEventListener('click', async (e) => {
-    e.preventDefault();
+        e.preventDefault();
 
-    if (!confirm('로그아웃 하시겠습니까?')) return;
+        if (!confirm('로그아웃 하시겠습니까?')) return;
 
-    try {
-        await fetch('http://127.0.0.1:8081/api/common/logout', {
-            method: 'POST',
-            credentials: 'include'
-        });
-
-        await signOut(auth);
-        localStorage.removeItem('user');
-
-        alert('로그아웃 완료');
-
-        window.location.href = "/index.html";
-    } catch (error) {
-        console.error('❌ 로그아웃 오류:', error);
-    }
-});
-
-/*
-   연동 해제
-*/
-unlinkAccountBtn?.addEventListener('click', async () => {
-    if (!confirm('⚠️ 정말로 연동을 해제하시겠습니까?\n모든 데이터가 삭제됩니다.')) return;
-
-    try {
-        const response = await fetch(
-            'http://127.0.0.1:8081/api/common/delete-user/social',
-            {
-                method: 'DELETE',
+        try {
+            await fetch('http://127.0.0.1:8081/api/common/logout', {
+                method: 'POST',
                 credentials: 'include'
-            }
-        );
+            });
 
-        const result = await response.json();
-
-        if (response.ok && result.success) {
             await signOut(auth);
-            alert('탈퇴 완료');
-            localStorage.removeItem("user");
-        } else {
-            alert(result.message || '탈퇴 실패');
-        }
+            localStorage.removeItem('user');
 
-    } catch (error) {
-        console.error('❌ 탈퇴 오류:', error);
-    }
-});
+            alert('로그아웃 완료');
+
+            window.location.href = "/index.html";
+            window.location.href = "/index.html";
+        } catch (error) {
+            console.error('❌ 로그아웃 오류:', error);
+            localStorage.removeItem('userInfo');
+        }
+    });
+
+    /*
+       연동 해제
+    */
+    unlinkAccountBtn?.addEventListener('click', async () => {
+        if (!confirm('⚠️ 정말로 연동을 해제하시겠습니까?\n모든 데이터가 삭제됩니다.')) return;
+
+        try {
+            const response = await fetch(
+                'http://127.0.0.1:8081/api/common/delete-user/social',
+                {
+                    method: 'DELETE',
+                    credentials: 'include'
+                }
+            );
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                await signOut(auth);
+                localStorage.removeItem('userInfo');
+                alert('탈퇴 완료');
+                localStorage.removeItem("user");
+            } else {
+                alert(result.message || '탈퇴 실패');
+            }
+
+        } catch (error) {
+            console.error('❌ 탈퇴 오류:', error);
+        }
+    });
