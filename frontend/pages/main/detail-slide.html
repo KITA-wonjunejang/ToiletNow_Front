@@ -27,6 +27,17 @@
     <link rel="stylesheet" href="../../styles/review.css" />
     <link rel="stylesheet" href="../../styles/modal-boot.css" />
 
+    <style>
+      /* 에러 모달 버튼 스타일 */
+      .modal_btn.error_btn {
+        background-color: #dc3545 !important;
+        color: white !important;
+      }
+      .modal_btn.error_btn:hover {
+        background-color: #c82333 !important;
+      }
+    </style>
+
     <!-- 리뷰 관련 스크립트 -->
     <script src="../../scripts/api/reviewApi.js"></script>
     <script src="../../components/ui/reviewList.js"></script>
@@ -327,6 +338,26 @@
           </div>
           <div class="modal_btn_group justify-content-end">
             <button type="button" class="modal_btn yes_btn" data-bs-dismiss="modal">확인</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 에러 모달 -->
+    <div
+      class="modal fade"
+      id="errorModal"
+      tabindex="-1"
+      aria-hidden="true"
+      data-bs-backdrop="static"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-body text-center">
+            <p class="modal_con mb-0" id="errorModalMessage">오류가 발생했습니다.</p>
+          </div>
+          <div class="modal_btn_group justify-content-end">
+            <button type="button" class="modal_btn error_btn" data-bs-dismiss="modal">확인</button>
           </div>
         </div>
       </div>
