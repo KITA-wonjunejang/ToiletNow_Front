@@ -26,11 +26,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 4. 다음 단계(회원가입 폼)로 이동
+    // terms.js 파일의 버튼 클릭 이벤트 부분
     nextStepBtn.addEventListener('click', () => {
-        // 선택 약관 동의 여부를 세션에 잠시 저장할 수 있습니다.
-        const optionalAgree = document.getElementById('optionalCheck').checked;
-        sessionStorage.setItem('locationTermAgree', optionalAgree);
+        // 1. 로컬 스토리지에 동의 완료 상태 저장
+        localStorage.setItem('termsAgreed', 'true');
         
-        location.href = "../../pages/signup/signup.html";
+        // 2. 이전에 확인한 올바른 경로로 이동
+        location.href = "../../pages/signup/signup.html"; 
     });
 });
