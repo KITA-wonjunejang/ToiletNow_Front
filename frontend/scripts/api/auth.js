@@ -48,6 +48,7 @@ if (googleLoginBtn) { // 요소가 있을 때만 이벤트 연결
                 ussocial: 'Y'
             };
 
+<<<<<<< HEAD
             console.log('📤 전송 데이터:', userData);
             const userData = {
                 socialId: user.uid,
@@ -61,6 +62,10 @@ if (googleLoginBtn) { // 요소가 있을 때만 이벤트 연결
             await saveUserToServer(userData);
             await saveUserToServer(userData);
             window.location.href = "/index.html";
+=======
+        await saveUserToServer(userData);
+        window.location.href = "/index.html";
+>>>>>>> 231e833003b01da64832a3eb6b99ba5b2a0639df
 
         } catch (error) {
             console.error('❌ 로그인 실패:', error);
@@ -95,6 +100,7 @@ onAuthStateChanged(auth, async (user) => {
                 ussocial: 'Y'
             };
             await saveUserToServer(userData);
+<<<<<<< HEAD
         }
 
         // UI 업데이트
@@ -122,7 +128,19 @@ onAuthStateChanged(auth, async (user) => {
             }
         } else {
             console.log('📦 로컬스토리지:', JSON.parse(userInfo));
+=======
+>>>>>>> 231e833003b01da64832a3eb6b99ba5b2a0639df
         }
+
+        // UI 업데이트
+        if (loginSection && userSection) {
+            loginSection.classList.add('hidden');
+            userSection.classList.remove('hidden');
+        }
+
+        if (welcomeMessage) welcomeMessage.textContent = `환영합니다, ${user.displayName}님`;
+        if (userEmail) userEmail.textContent = user.email;
+        if (userPhoto) userPhoto.src = user.photoURL;
 
     } else {
         console.log('🔓 로그아웃 상태');
@@ -132,12 +150,19 @@ onAuthStateChanged(auth, async (user) => {
             userSection.classList.add('hidden');
         }
 
+<<<<<<< HEAD
         localStorage.removeItem('userInfo');
+=======
+>>>>>>> 231e833003b01da64832a3eb6b99ba5b2a0639df
     }
 });
 
 /*
+<<<<<<< HEAD
    서버 세션 확인
+=======
+    서버 세션 확인
+>>>>>>> 231e833003b01da64832a3eb6b99ba5b2a0639df
 */
 async function checkServerSession() {
     try {
@@ -187,6 +212,7 @@ async function getUserInfoFromServer() {
 }
 
 /*
+<<<<<<< HEAD
    서버 세션 확인
 */
 async function checkServerSession() {
@@ -238,6 +264,9 @@ async function getUserInfoFromServer() {
 
 /*
    서버에 사용자 저장 (기존 로직 유지)
+=======
+   서버에 사용자 저장
+>>>>>>> 231e833003b01da64832a3eb6b99ba5b2a0639df
 */
 async function saveUserToServer(userData) {
     try {
@@ -322,8 +351,12 @@ unlinkAccountBtn?.addEventListener('click', async () => {
 
         if (response.ok && (result.success || result.code === 200)) {
             await signOut(auth);
+<<<<<<< HEAD
             localStorage.removeItem('userInfo');
+=======
+>>>>>>> 231e833003b01da64832a3eb6b99ba5b2a0639df
             alert('탈퇴 완료');
+            localStorage.removeItem("user");
         } else {
             alert(result.message || '탈퇴 처리에 실패했습니다.');
         }
