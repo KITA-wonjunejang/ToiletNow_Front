@@ -1,19 +1,19 @@
 // signup.js 파일 상단에 추가
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. 저장된 동의 상태 가져오기
-    const isAgreed = localStorage.getItem('termsAgreed');
-    
-    // 2. HTML 내의 동의 체크박스 요소를 가져옵니다. 
-    // (HTML 내 체크박스에 id="termsCheckbox" 가 있다고 가정합니다)
-    const termsCheckbox = document.getElementById('termsCheckbox');
+  // 1. 저장된 동의 상태 가져오기
+  const isAgreed = localStorage.getItem('termsAgreed');
 
-    if (isAgreed === 'true' && termsCheckbox) {
-        // 3. 체크박스를 체크 상태로 변경
-        termsCheckbox.checked = true;
-        
-        // 4. 사용한 데이터는 삭제 (다음에 새로 들어올 때를 위해)
-        localStorage.removeItem('termsAgreed');
-    }
+  // 2. HTML 내의 동의 체크박스 요소를 가져옵니다. 
+  // (HTML 내 체크박스에 id="termsCheckbox" 가 있다고 가정합니다)
+  const termsCheckbox = document.getElementById('termsCheckbox');
+
+  if (isAgreed === 'true' && termsCheckbox) {
+    // 3. 체크박스를 체크 상태로 변경
+    termsCheckbox.checked = true;
+
+    // 4. 사용한 데이터는 삭제 (다음에 새로 들어올 때를 위해)
+    localStorage.removeItem('termsAgreed');
+  }
 });
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const uPassword = document.getElementById('uPassword');
   const uPasswordConfirm = document.getElementById('uPasswordConfirm');
 
-  
+
   let emailCheckMsg = document.getElementById('emailCheckMsg');
   if (!emailCheckMsg) {
     emailCheckMsg = document.createElement('p');
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     emailGroup.insertAdjacentElement('afterend', emailCheckMsg);
   }
 
-  
+
   const pwMatchMsg = document.getElementById('pwMatchMsg');
 
   let isEmailChecked = false;
@@ -134,9 +134,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-   
+
   //  (C) 비밀번호 일치 체크
-  
+
   const checkPasswordMatch = () => {
     const ok = uPassword.value !== "" && uPassword.value === uPasswordConfirm.value;
 
@@ -150,9 +150,9 @@ document.addEventListener('DOMContentLoaded', () => {
   uPassword.addEventListener('input', checkPasswordMatch);
   uPasswordConfirm.addEventListener('input', checkPasswordMatch);
 
-  
+
   //  (D) 회원가입 제출 -> 서버 POST -> 성공 시 main으로 이동
-  
+
   signupForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
