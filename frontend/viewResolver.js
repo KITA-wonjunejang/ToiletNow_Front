@@ -47,7 +47,7 @@ document.querySelector("#mypage").addEventListener("click", (e) => {
     // 2. onclick="handleLogout(event)"로 변경 (event 인자 전달)
     mypageView.innerHTML = `
       <div class="container-fluid d-flex p-0 space-between">
-        <a href="./pages/ex/my-review.html" class="btn btn-secondary btn-lg rounded-4 p-3 my-5 w-75 ">리뷰보기</a>
+        <a href="./pages/mypage/my-review.html" class="btn btn-secondary btn-lg rounded-4 p-3 my-5 w-75 ">리뷰보기</a>
         <button onclick="handleLogout(event)" class="btn btn-secondary btn-lg rounded-4 p-3 my-5 w-75">로그아웃</button>
       </div>`;
   }
