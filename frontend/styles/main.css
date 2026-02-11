@@ -30,8 +30,8 @@ h1 a img{
 }
 
 #markerStateBox {
-width: 130px;
-height: 89px;
+width: 120px;
+height: 80px;
 padding: 13px 25px;
 background-color: white;
 box-shadow: 2px 2px 4px #ccc;
@@ -41,15 +41,15 @@ font-size: 12px;
 z-index: 99;
 }
 
+#markerStateBox div {
+    margin: 2px 0;
+}
+
 #markerStateBox>div:first-child {
 color: #08A300;
 }
 
 #markerStateBox>div:nth-child(2) {
-color: #D00000;
-}
-
-#markerStateBox>div:nth-child(3) {
 color: #999999;
 }
 
@@ -62,6 +62,7 @@ border-radius: 50%;
 padding: 10px;
 box-sizing: border-box; /*실제 넓이를 width로 지정한 값으로 하고싶을 때*/
 fill: var(--blue);
+box-shadow: 2px 2px 4px #ccc;
 }
 
 #gpsBtn:active {

@@ -1,5 +1,4 @@
 import renderMain from "../main/mainRender.js"; // render 모듈
-import * as Map from "../main/main2.js";
 
 let regionInput = null; //지역명 검색해서 받은 값
 let map; // 모든 함수에 적용할 수 있도록 전역 변수
@@ -26,7 +25,6 @@ window.onload = async () => {
             });
 
             regionInput = e.target.value;
-            console.log(regionInput);
 
             // 지역의 위도 경도 값을 반환해줌
             try {
@@ -59,7 +57,9 @@ kakao.maps.load(() => { //load함수는 전체 파일에서 딱 한 번만 불�
     
     //gpsBtn 누르면 현재 위치 지도에 표시해주기
     document.querySelector('#gpsBtn').addEventListener('click', async e => {
+        await markToiletJsonByUserLoc();
         currentLoc();
+
     });
 });
 
@@ -137,6 +137,7 @@ const markToiletJsonByUserLoc = async () => {
     const response = await fetch(`http://localhost:8081/api/toilet/?lat=${lat}&lon=${lon}`); // lat , lon 값 수정하면 거기 근처 정보를 가져와요
     const json = await response.json();
     
+
     displayAllMarker(json, false);
 };
 
@@ -189,10 +190,73 @@ const clearMarkers = () => {
     markers = [];
 };
 
+// 화장실 개방 여부 (시간 정보 값 받아서)
+const isToiletOpen = (ttime, toptime) => {
+    // ttime : 정시/상시
+    // toptime : 구체적인 운영시간
+
+    // 1. 현재 시간 구하기
+    const now = new Date(); //Wed Feb 11 2026 14:55:32 GMT+0900 (한국 표준시)
+    const currentMinutes = now.getHours() * 60 + now.getMinutes(); // 분으로 합쳐서 계산하려고.
+
+    // 2. 개방 시간과 현재 시간 비교해서 개방 여부 판단
+    let startMinutes, endMinutes;
+    // 2-1. 상시 개방
+    if(ttime=='상시' || toptime=='상시' || /24/.test(toptime)){
+        return true;
+    } else if(toptime.includes('시간')){ // 2-2. '시간'으로 표현된 곳은 일단 개방 종료로..
+        return false;
+    } 
+    else {
+        // 3. 여러 시간 형식을 하나로 통일해서 계산
+
+        // 3-1. 시간 형식을 ~로 통일
+        toptime = toptime.replace(/-|`/,'~').replace(/시|[시간]/g,''); // ~로 통일하고 '시' 제거
+
+        // 3-2. 시작시간 종료시간 분리
+        const [startStr, endStr] = toptime.split('~');
+
+        if(toptime.includes(":")){ // 3-3. 분 단위(9:00~18:00)
+            // 시작시간
+            const [startH, startM] = startStr.split(":").map(a=>parseInt(a));
+            startMinutes = startH * 60 + startM;
+            
+            // 종료시간
+            const [endH, endM] = endStr.split(":").map(a=>parseInt(a));
+            endMinutes = endH * 60 + endM;
+        } else { // 시간 단위 (9시~22시)
+            startMinutes = startStr * 60;
+            endMinutes = endStr * 60;
+        }
+        
+        // 4. 현재 시간과 비교하기
+        // 일반 케이스 (ex. 09:00 ~ 18:00)
+        if (startMinutes <= endMinutes) {
+            return currentMinutes >= startMinutes && currentMinutes <= endMinutes;
+        }
+        // 자정 넘어가는 케이스 (ex. 22:00 ~ 06:00)
+        return currentMinutes >= startMinutes || currentMinutes <= endMinutes;
+    }
+
+};
+
+// ---------------------------------------- 별점 평균 얻어오기
+const averageFetch = async (tid) => {
+    const response = await fetch(`http://localhost:8081/api/review/toilet/${tid}/average`);
+    const json = await response.json();
+    return json;
+}
+// ----------------------------------------------별점 평균
+    // const averageList = [];
+    // json.map( async v => {
+    // averageList.push(await averageFetch(v.tid));
+    // })
+    // console.log(averageList); // 별점 평균
+
 // 마커 여러개 (1km 반경 화장실 출력)
 // star : boolean값.
 const displayAllMarker = (json, star) => {
-
+    
     // 기존 마커 제거
     clearMarkers();
 
@@ -201,19 +265,19 @@ const displayAllMarker = (json, star) => {
 
     // ------마커 이미지 등록해서 영업시간에 따라 다르게 표시하기
     // 마커 이미지의 이미지 주소입니다
-    let isOpen = false; // 화장실 개방 여부
-    const imageSrc = 
-        isOpen?
-        "/assets/images/openMarker.png" :
-        "/assets/images/closeMarker.png"
-    ;
-
+    
     json.forEach(j => {
         // 마커 이미지의 이미지 크기 입니다
-        var imageSize = new kakao.maps.Size(24, 35); 
+        var imageSize = new kakao.maps.Size(40, 40); 
         
         // 마커 이미지를 생성합니다    
-        var markerImage = new kakao.maps.MarkerImage(imageSrc, imageSize); 
+        var markerImage = new kakao.maps.MarkerImage(
+            // 개방 여부에 따라 다르게 렌더링
+            isToiletOpen(j.ttime, j.toptime)
+            ? "../../assets/images/openMarker.png"
+            : "../../assets/images/closeMarker.png", 
+            imageSize
+        ); 
 
         // 마커를 생성합니다
         const marker = new kakao.maps.Marker({
