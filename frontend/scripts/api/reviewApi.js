@@ -100,20 +100,20 @@ window.deleteReview = async function (reviewId, userId) {
  * 사용자 정보 가져오기 (세션 기반)
  * GET /api/common/me
  */
-window.fetchUserInfo = async function () {
-  try {
-    const response = await fetch(`${API_BASE_URL}/common/me`, {
-      credentials: "include", // 세션 쿠키 포함
-    });
+// window.fetchUserInfo = async function () {
+//   try {
+//     const response = await fetch(`${API_BASE_URL}/common/me`, {
+//       credentials: "include", // 세션 쿠키 포함
+//     });
 
-    if (!response.ok) {
-      throw new Error("API 요청 실패");
-    }
+//     if (!response.ok) {
+//       throw new Error("API 요청 실패");
+//     }
 
-    const result = await response.json();
-    return result.data; // { userId, uemail, uname, unickname, upicture }
-  } catch (error) {
-    console.error("사용자 정보 불러오기 실패:", error);
-    throw error;
-  }
-};
+//     const result = await response.json();
+//     return result.data; // { userId, uemail, uname, unickname, upicture }
+//   } catch (error) {
+//     console.error("사용자 정보 불러오기 실패:", error);
+//     throw error;
+//   }
+// };

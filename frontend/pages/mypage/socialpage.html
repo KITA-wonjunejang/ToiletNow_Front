@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공중화장실 찾기 - 로그인</title>
+  <link rel="stylesheet" href="../../styles/socailpage.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- 로그인 전 화면 -->
+    <div id="loginSection" class="login-section">
+      <div class="login-box">
+        <h1 class="welcome-title">🚻 공중화장실 찾기</h1>
+        <p class="description">
+          Google 계정으로 간편하게 로그인하세요
+        </p>
+        <button id="googleLoginBtn" class="btn-google">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"
+            class="google-icon">
+          <span>Sign in with google</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 로그인 후 화면 -->
+    <div id="userSection" class="user-section hidden">
+      <!-- 환영 인사 -->
+      <h1 id="welcomeMessage" class="welcome-message"></h1>
+      <p id="userEmail" class="user-email"></p>
+
+      <!-- 프로필 사진 -->
+      <div class="profile-photo-container">
+        <img id="userPhoto" src="" alt="프로필" class="profile-photo">
+      </div>
+
+      <!-- 연동 상태 메시지 -->
+      <p class="status-message">현재 <span class="highlight">구글</span> 계정 연동중입니다.</p>
+
+      <!-- 버튼 그룹 -->
+      <div class="button-group">
+        <!-- 후기 확인 버튼 -->
+        <button id="reviewBtn" class="btn btn-review">
+          작성한 후기 확인하기
+        </button>
+
+        <!-- 연동해제 버튼 -->
+        <button id="unlinkAccountBtn" class="btn btn-unlink">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"
+            class="google-icon-small">
+          <span>Google 연동 해제하기</span>
+        </button>
+      </div>
+
+      <!-- 로그아웃 링크 -->
+      <a href="#" id="logoutLink" class="logout-link">로그아웃</a>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module" src="../../scripts/api/firebase-config.js"></script>
+  <script type="module" src="../../scripts/api/auth.js"></script>
+
+</body>
+
+</html>
