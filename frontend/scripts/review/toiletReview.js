@@ -4,6 +4,13 @@ async function initToiletReviewPage(toiletId, currentUserId = null) {
     const tid = Number(toiletId) || 1;
     console.log("🔍 toiletId 변환:", toiletId, "→", tid);
 
+    // currentUserId가 없으면 로컬 스토리지에서 가져오기
+    let userId = currentUserId;
+    if (!userId) {
+      const userInfo = getLoginInfo();
+      userId = userInfo ? userInfo.userId : null;
+    }
+
     const container = document.getElementById("reviewContainer");
     if (!container) {
       console.error("❌ reviewContainer 없음");
@@ -19,12 +26,12 @@ async function initToiletReviewPage(toiletId, currentUserId = null) {
     // 2️⃣ 이벤트 바인딩
     const getRating = initStarRating(5);
     document.querySelector(".review-submit-btn").addEventListener("click", async () => {
-      await handleSubmitReview(toiletId, currentUserId, getRating);
+      await handleSubmitReview(toiletId, userId, getRating);
     });
 
     // 3️⃣ API 호출 후 화장실 리뷰 전용 렌더링
     const reviews = await fetchReviewsByToiletId(tid);
-    renderToiletReviews(reviews || [], "toiletReviewList", currentUserId, true);
+    renderToiletReviews(reviews || [], "toiletReviewList", userId, true);
   } catch (error) {
     console.error("🚨 실패:", error);
   }
@@ -33,6 +40,17 @@ async function initToiletReviewPage(toiletId, currentUserId = null) {
 // 리뷰 제출 처리 (등록 모달 추가)
 async function handleSubmitReview(toiletId, currentUserId, getRating) {
   try {
+    // currentUserId가 없으면 로컬 스토리지에서 가져오기
+    let userId = currentUserId;
+    if (!userId) {
+      const userInfo = getLoginInfo();
+      if (!userInfo) {
+        alert("로그인이 필요합니다.");
+        return;
+      }
+      userId = userInfo.userId;
+    }
+
     const rating = getRating();
     const content = document.getElementById("reviewTextarea").value.trim();
 
@@ -49,7 +67,7 @@ async function handleSubmitReview(toiletId, currentUserId, getRating) {
       // API 호출 - 백엔드 필드명에 맞춤
       await createReview({
         tid: toiletId,
-        userId: currentUserId,
+        userId: userId,
         rstar: rating,
         rreview: content || "",
       });
@@ -58,7 +76,7 @@ async function handleSubmitReview(toiletId, currentUserId, getRating) {
       await showModal("success_create");
 
       // 페이지 새로고침
-      initToiletReviewPage(toiletId, currentUserId);
+      initToiletReviewPage(toiletId, userId);
     }
   } catch (error) {
     console.error("리뷰 등록 실패:", error);
@@ -69,6 +87,17 @@ async function handleSubmitReview(toiletId, currentUserId, getRating) {
 // 리뷰 수정 처리
 async function handleEditReview(reviewId, toiletId, currentUserId) {
   try {
+    // currentUserId가 없으면 로컬 스토리지에서 가져오기
+    let userId = currentUserId;
+    if (!userId) {
+      const userInfo = getLoginInfo();
+      if (!userInfo) {
+        alert("로그인이 필요합니다.");
+        return;
+      }
+      userId = userInfo.userId;
+    }
+
     // 기존 리뷰 데이터 가져오기
     const reviews = await fetchReviewsByToiletId(toiletId);
     const review = reviews.find((r) => r.rid == reviewId);
@@ -96,8 +125,11 @@ async function handleEditReview(reviewId, toiletId, currentUserId) {
     const getRating = initStarRating(review.rstar);
 
     // 리뷰 목록 다시 추가
-    container.insertAdjacentHTML("beforeend", '<div id="reviewList"></div>');
-    renderToiletReviews(reviews, "reviewList", currentUserId, true);
+    container.insertAdjacentHTML(
+      "beforeend",
+      '<div id="toiletReviewList" class="review-list"></div>',
+    );
+    renderToiletReviews(reviews, "toiletReviewList", userId, true);
 
     // 폼 영역으로 스크롤 이동
     setTimeout(() => {
@@ -132,7 +164,7 @@ async function handleEditReview(reviewId, toiletId, currentUserId) {
         await showModal("success_submit");
 
         // 리뷰 목록 다시 로드
-        initToiletReviewPage(toiletId, currentUserId);
+        initToiletReviewPage(toiletId, userId);
       }
     });
   } catch (error) {
@@ -144,26 +176,32 @@ async function handleEditReview(reviewId, toiletId, currentUserId) {
 // 리뷰 삭제 처리
 async function handleDeleteReview(reviewId, toiletId, currentUserId) {
   try {
+    // currentUserId가 없으면 로컬 스토리지에서 가져오기
+    let userId = currentUserId;
+    if (!userId) {
+      const userInfo = getLoginInfo();
+      if (!userInfo) {
+        alert("로그인이 필요합니다.");
+        return;
+      }
+      userId = userInfo.userId;
+    }
+
     // 삭제 확인 모달
     const confirmed = await showModal("delete");
 
     if (confirmed) {
       // API 호출
-      await deleteReview(reviewId, currentUserId);
+      await deleteReview(reviewId, userId);
 
       // 성공 모달
       await showModal("success_delete");
 
       // 리뷰 목록 다시 로드
-      initToiletReviewPage(toiletId, currentUserId);
+      initToiletReviewPage(toiletId, userId);
     }
   } catch (error) {
     console.error("리뷰 삭제 실패:", error);
     alert("리뷰 삭제에 실패했습니다.");
   }
 }
-
-// ✅ SPA 라우터에서 호출할 수 있도록 전역으로 노출
-window.initToiletReviewPage = initToiletReviewPage;
-window.handleEditReview = handleEditReview;
-window.handleDeleteReview = handleDeleteReview;
