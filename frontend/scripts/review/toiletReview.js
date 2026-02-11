@@ -43,7 +43,7 @@ async function handleSubmitReview(toiletId, currentUserId, getRating) {
     // 로그인 체크
     const userInfo = getLoginInfo();
     if (!userInfo) {
-      alert("리뷰를 남기시려면 로그인해주세요.");
+      await showErrorModal("리뷰를 남기시려면 로그인해주세요.");
       return;
     }
 
@@ -53,7 +53,7 @@ async function handleSubmitReview(toiletId, currentUserId, getRating) {
 
     // 별점만 필수, 내용은 선택
     if (rating === 0) {
-      alert("별점을 선택해주세요.");
+      await showErrorModal("별점을 선택해주세요.");
       return;
     }
 
@@ -78,7 +78,7 @@ async function handleSubmitReview(toiletId, currentUserId, getRating) {
   } catch (error) {
     console.error("리뷰 등록 실패:", error);
     // 백엔드에서 반환한 message를 그대로 사용
-    alert(error.message);
+    await showErrorModal(error.message);
   }
 }
 
@@ -88,7 +88,7 @@ async function handleEditReview(reviewId, toiletId, currentUserId) {
     // 로그인 체크
     const userInfo = getLoginInfo();
     if (!userInfo) {
-      alert("리뷰를 수정하시려면 로그인해주세요.");
+      await showErrorModal("리뷰를 수정하시려면 로그인해주세요.");
       return;
     }
 
@@ -99,7 +99,7 @@ async function handleEditReview(reviewId, toiletId, currentUserId) {
     const review = reviews.find((r) => r.rid == reviewId);
 
     if (!review) {
-      alert("리뷰를 찾을 수 없습니다.");
+      await showErrorModal("리뷰를 찾을 수 없습니다.");
       return;
     }
 
@@ -142,7 +142,7 @@ async function handleEditReview(reviewId, toiletId, currentUserId) {
 
       // 변경사항 확인
       if (newRating === originalRating && newContent === originalContent) {
-        alert("변경된 내용이 없습니다.");
+        await showErrorModal("변경된 내용이 없습니다.");
         return;
       }
 
@@ -165,14 +165,14 @@ async function handleEditReview(reviewId, toiletId, currentUserId) {
         } catch (error) {
           console.error("리뷰 수정 실패:", error);
           // 백엔드에서 반환한 message를 그대로 사용
-          alert(error.message);
+          await showErrorModal(error.message);
         }
       }
     });
   } catch (error) {
     console.error("리뷰 수정 실패:", error);
     // 백엔드에서 반환한 message를 그대로 사용
-    alert(error.message);
+    await showErrorModal(error.message);
   }
 }
 
@@ -182,7 +182,7 @@ async function handleDeleteReview(reviewId, toiletId, currentUserId) {
     // 로그인 체크
     const userInfo = getLoginInfo();
     if (!userInfo) {
-      alert("리뷰를 삭제하시려면 로그인해주세요.");
+      await showErrorModal("리뷰를 삭제하시려면 로그인해주세요.");
       return;
     }
 
@@ -204,12 +204,12 @@ async function handleDeleteReview(reviewId, toiletId, currentUserId) {
       } catch (error) {
         console.error("리뷰 삭제 실패:", error);
         // 백엔드에서 반환한 message를 그대로 사용
-        alert(error.message);
+        await showErrorModal(error.message);
       }
     }
   } catch (error) {
     console.error("리뷰 삭제 실패:", error);
     // 백엔드에서 반환한 message를 그대로 사용
-    alert(error.message);
+    await showErrorModal(error.message);
   }
 }

@@ -355,3 +355,38 @@ function showModal(type) {
     modal.show();
   });
 }
+
+// 에러 모달 표시 함수
+function showErrorModal(message) {
+  return new Promise((resolve) => {
+    const modalElement = document.getElementById("errorModal");
+
+    if (!modalElement) {
+      console.error("에러 모달을 찾을 수 없습니다");
+      alert(message); // fallback
+      resolve();
+      return;
+    }
+
+    // 메시지 설정
+    const messageElement = document.getElementById("errorModalMessage");
+    if (messageElement) {
+      messageElement.textContent = message;
+    }
+
+    const modal = new bootstrap.Modal(modalElement);
+
+    // 모달이 닫힐 때 처리
+    modalElement.addEventListener(
+      "hidden.bs.modal",
+      function handler() {
+        modalElement.removeEventListener("hidden.bs.modal", handler);
+        resolve();
+      },
+      { once: true },
+    );
+
+    // 모달 표시
+    modal.show();
+  });
+}

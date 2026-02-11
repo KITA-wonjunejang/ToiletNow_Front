@@ -17,6 +17,18 @@
     <!-- CSS -->
     <link rel="stylesheet" href="../../styles/review.css" />
     <link rel="stylesheet" href="../../styles/modal-boot.css" />
+
+    <style>
+      /* 에러 모달 버튼 스타일 */
+      .modal_btn.error_btn {
+        background-color: #dc3545 !important;
+        color: white !important;
+      }
+      .modal_btn.error_btn:hover {
+        background-color: #c82333 !important;
+      }
+    </style>
+
     <script src="../../scripts/api/reviewApi.js"></script>
     <script src="../../components/ui/reviewList.js"></script>
     <script src="../../scripts/review/myReview.js"></script>
@@ -34,6 +46,26 @@
       </div>
     </div>
 
+    <!-- 에러 모달 -->
+    <div
+      class="modal fade"
+      id="errorModal"
+      tabindex="-1"
+      aria-hidden="true"
+      data-bs-backdrop="static"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-body text-center">
+            <p class="modal_con mb-0" id="errorModalMessage">오류가 발생했습니다.</p>
+          </div>
+          <div class="modal_btn_group justify-content-end">
+            <button type="button" class="modal_btn error_btn" data-bs-dismiss="modal">확인</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- 페이지 초기화 스크립트 -->
     <script>
       // 페이지 로드 시 리뷰 목록 초기화
@@ -42,7 +74,7 @@
         const userInfo = getLoginInfo();
 
         if (!userInfo) {
-          alert("로그인이 필요합니다.");
+          await showErrorModal("로그인이 필요합니다.");
           // 로그인 페이지로 리다이렉트 (경로는 실제 환경에 맞게 수정)
           // window.location.href = '/login.html';
           return;
@@ -60,7 +92,7 @@
           renderMyReviews(reviews, "reviewList", userInfo.userId);
         } catch (error) {
           console.error("리뷰 목록 불러오기 실패:", error);
-          alert("리뷰를 불러오는데 실패했습니다.");
+          await showErrorModal("리뷰를 불러오는데 실패했습니다.");
         }
       });
     </script>
