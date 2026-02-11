@@ -1,5 +1,4 @@
 import renderMain from "../main/mainRender.js"; // render 모듈
-import * as Map from "../main/main2.js";
 
 let regionInput = null; //지역명 검색해서 받은 값
 let map; // 모든 함수에 적용할 수 있도록 전역 변수
@@ -201,19 +200,19 @@ const displayAllMarker = (json, star) => {
 
     // ------마커 이미지 등록해서 영업시간에 따라 다르게 표시하기
     // 마커 이미지의 이미지 주소입니다
-    let isOpen = false; // 화장실 개방 여부
-    const imageSrc = 
-        isOpen?
-        "/assets/images/openMarker.png" :
-        "/assets/images/closeMarker.png"
-    ;
-
+    
     json.forEach(j => {
         // 마커 이미지의 이미지 크기 입니다
-        var imageSize = new kakao.maps.Size(24, 35); 
+        var imageSize = new kakao.maps.Size(40, 40); 
         
         // 마커 이미지를 생성합니다    
-        var markerImage = new kakao.maps.MarkerImage(imageSrc, imageSize); 
+        var markerImage = new kakao.maps.MarkerImage(
+            // 개방 여부에 따라 다르게 렌더링
+            j.ttime=='상시'
+            ? "../../assets/images/openMarker.png"
+            : "../../assets/images/closeMarker.png", 
+            imageSize
+        ); 
 
         // 마커를 생성합니다
         const marker = new kakao.maps.Marker({

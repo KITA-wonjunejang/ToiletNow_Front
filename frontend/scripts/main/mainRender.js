@@ -21,12 +21,12 @@ export default function renderMain() {
 
 
     //[마커 상태]
-    const stateArr = ['개방 중', '점검 중', '개방 종료'];
+    const stateArr = ['개방 중', '개방 종료'];
 
     let stateStr = '';
     for(const i in stateArr) {
         stateStr += `
-            <div class="d-flex align-items-center mb-1">
+            <div class="d-flex align-items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="currentColor" class="bi bi-circle-fill me-2" viewBox="0 0 16 16">
                 <circle cx="8" cy="8" r="8"/>
                 </svg> ${stateArr[i]}
