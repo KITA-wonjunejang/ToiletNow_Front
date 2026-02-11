@@ -66,6 +66,15 @@ function scrollToReview() {
   }
 }
 
+// ✅ 리뷰 최신순 정렬 (수정일 기준)
+function sortReviewsByLatest(reviews) {
+  return [...reviews].sort((a, b) => {
+    const dateA = new Date(a.rupdatedat || a.rcreatedat);
+    const dateB = new Date(b.rupdatedat || b.rcreatedat);
+    return dateB - dateA; // 최신순 (내림차순)
+  });
+}
+
 // ============================================
 // 📝 리뷰 폼 관련 함수들
 // ============================================
@@ -147,10 +156,12 @@ function renderMyReviews(apiReviews, containerId = "reviewList", currentUserId =
     return;
   }
 
-  const reviewsForDisplay = apiReviews.map((review) => ({
+  const sortedReviews = sortReviewsByLatest(apiReviews);
+
+  const reviewsForDisplay = sortedReviews.map((review) => ({
     id: review.rid,
     rating: review.rstar,
-    createdat: review.rcreatedat || "방금 전",
+    updatedat: review.rupdatedat || "방금 전",
     content: review.rreview || "",
     userId: review.userId,
     toiletId: review.tid,
@@ -214,12 +225,15 @@ function renderToiletReviews(apiReviews, containerId, currentUserId, showActions
     return;
   }
 
-  const reviewsForDisplay = apiReviews.map((review) => ({
+  const sortedReviews = sortReviewsByLatest(apiReviews);
+
+  const reviewsForDisplay = sortedReviews.map((review) => ({
     id: review.rid,
     rating: review.rstar,
-    createdat: review.rcreatedat || "방금 전",
+    updatedat: review.rupdatedat || "방금 전",
     content: review.rreview || "",
     userId: review.userId,
+    toiletId: review.tid,
   }));
 
   toiletReviewList.innerHTML = reviewsForDisplay
