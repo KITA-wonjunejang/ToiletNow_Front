@@ -1,9 +1,8 @@
-
 const logoutUser = () => {
   localStorage.removeItem("user");
-}
+};
 
-document.querySelector("#mypage").addEventListener("click", e => {
+document.querySelector("#mypage").addEventListener("click", (e) => {
   e.preventDefault();
 
   const mypageView = document.querySelector("#beforeLoginContainer");
@@ -18,9 +17,7 @@ document.querySelector("#mypage").addEventListener("click", e => {
     window.location.href = "./pages/mypage/socialpage.html";
   } else if (user != null && user.ussocial == "N") {
     mypageView.innerHTML = `<div class="container-fluid d-flex p-0 space-between">
-                                <a href="./pages/ex/my-review.html" class="btn btn-secondary btn-lg rounded-4 p-3 my-5 w-75 ">리뷰보기</a>
+                                <a href="./mypage/my-review.html" class="btn btn-secondary btn-lg rounded-4 p-3 my-5 w-75 ">리뷰보기</a>
                             </div>`;
   }
-
-
 });
