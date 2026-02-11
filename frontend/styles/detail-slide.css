@@ -10,11 +10,8 @@
     너무 남발하지 않게 주의해야 함
 */
 
-
-/* 화장실 개방 상태(임시 클래스) */
-.toilet-open {
-    color: #08A300;
-}
+/* 화장실 이름 */
+#toiletName {word-break: keep-all}
 
 
 /* 길찾기 버튼 */
@@ -69,6 +66,11 @@
 .btn-close{
     top: 35px;
     right: 25px;
+}
+
+/* 거리 정보 */
+.distance-row{
+    display: flex;
 }
 
 /* 시계 아이콘 */
