@@ -28,11 +28,12 @@ kakao.maps.load(() => { //load함수는 전체 파일에서 딱 한 번만 불�
 
 // SDK 로드 완료 후 실행해야 함.로드 전에 접근하면 undefined 뜸.
 // 맵 생성
-const initMap = () => {
+const initMap = async () => {
     const container = document.getElementById("mapContainer");
 
+    const [lat, lon] = await currentLatLon();
     const options = {
-        center: new kakao.maps.LatLng(33.450701, 126.570667),
+        center: new kakao.maps.LatLng(lat, lon),
         level: 3
     };
 
@@ -118,84 +119,51 @@ const displayMarker = (locPosition, message) => {
 };
 
 // 마커 여러개 (1km 반경 화장실 출력)
-const displayAllMarker = (positions) => {
-    // title: pos.tname,
-    // lat: pos.tlat,
-    // lot: pos.tlot
+const displayAllMarker = (json) => {
+    //json 가공
+    // 주변의 화장실 이름, 위도, 경도를 넘겨줄 값
+    let positions = [];
 
-    // positions : 이름, 위도, 경도 정보가 담긴 화장실 객체 
-    // positions 순회하면서 좌표 생성 및 마커 등록
-    positions.forEach(ele => {
+    // 마커를 표시할 위치와 title 객체 배열
+    // json.forEach(pos => {
+    //     positions.push({
+    //     title: pos.tname,
+    //     lat: pos.tlat,
+    //     lon: pos.tlot
+    //     });
+    // });
+
+    // console.log(positions);
+
+    // // positions : 이름, 위도, 경도 정보가 담긴 화장실 객체 
+    // // positions 순회하면서 좌표 생성 및 마커 등록
+    // positions.forEach(ele => {
+    //     // 마커를 생성합니다
+    //     new kakao.maps.Marker({
+    //         map: map, // 마커를 표시할 지도
+    //         position: new kakao.maps.LatLng(ele.lat, ele.lon), // 마커를 표시할 위치
+    //         title : ele.title // 마커의 타이틀, 마커에 마우스를 올리면 타이틀이 표시됩니다
+    //     });
+    // });
+    json.forEach(j => {
         // 마커를 생성합니다
         new kakao.maps.Marker({
             map: map, // 마커를 표시할 지도
-            position: new kakao.maps.LatLng(ele.tlat, ele.tlot), // 마커를 표시할 위치
-            title : ele.tname // 마커의 타이틀, 마커에 마우스를 올리면 타이틀이 표시됩니다
+            position: new kakao.maps.LatLng(j.tlat, j.tlot), // 마커를 표시할 위치
+            title : j.tname // 마커의 타이틀, 마커에 마우스를 올리면 타이틀이 표시됩니다
         });
     });
 };
 
-// 지도 중심 이동 : 위도 경도 값 받아서
-const moveTo = (lat, lot) => {
-    // 입력한 지역명으로 lat, lot값을 받아와서 지도 기준 점 세팅하기
-    var coords = new kakao.maps.LatLng(lat, lot);
-    // 지도의 중심을 결과값으로 받은 위치로 이동시킵니다 (부드럽게 이동)
-    // Map.getMap() : 화면에 표시되고 있는 지도 객체
-    Map.getMap().panTo(coords);  
-};
-
-// json 값 입력 받아서 마커에 필요한 정보들로 가공 후 마커 찍기
-const jsonToMarker = (json) => {
-    //json 가공
-    let positions = []; // 주변의 화장실 이름, 위도, 경도를 넘겨줄 값
-
-    // 마커를 표시할 위치와 title 객체 배열
-    json.forEach(pos => {
-        positions.push({
-        title: pos.tname,
-        lat: pos.tlat,
-        lot: pos.tlot
-        });
-    });
-    // Map.displayAllMarker(positions);
-};
-
-// 지역명으로 마커 찍기
-const setMarkerByRegion = async (region) => {
-    // 지역명 넘겨주고 해당 지역의 화장실 json 받아오기
-    const json = await getJsonFromRegion(region);
-    // json 가공 후 마커 찍기
-    jsonToMarker(json);
-};
-
-// 지역명으로 json 가져오기
-const getJsonFromRegion = async (region) => {
-    // CORS 오류 : 크롬 확장자 (Allow CORS)로 해결
-    const response = await fetch(`http://localhost:8081/api/toilet/searchDong?dongName=${region}`);
+// 좌표로 화장실json 가져오기
+const getToiletJson = async (lat, lon) => {
+    const response = await fetch(`http://localhost:8081/api/toilet/?lat=${lat}&lon=${lon}`); // lat , lon 값 수정하면 거기 근처 정보를 가져와요
     const json = await response.json();
-    console.log(`${region} 주변의 화장실 정보`);
-    console.log(json);
     return json;
 };
 
-// 좌표으로 json 가져오기
-const getJsonFromUserLocation = async () => {
-    // 현재 위치 위도 경도
-    if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(async (position) => {
-            const lat = position.coords.latitude;
-            const lon = position.coords.longitude;
-            const response = await fetch(`http://localhost:8081/api/toilet/?lat=${lat}&lon=${lon}`); // lat , lon 값 수정하면 거기 근처 정보를 가져와요
-            const json = await response.json();
-            console.log("현재위치 주변의 화장실 정보 ");
-            console.log(json);
-            return json;
-        });
-    }    
-};
-
 // 지역명 검색
-const getToiletByRegion = async () => {
+const getToiletByRegion = () => {
     // regionFilterInput에서 입력값 가져오기 -> 구, 동
     document.querySelector('#regionFilterInput').addEventListener('keyup', async (e) => {
         if(e.key == 'Enter') {
@@ -203,13 +171,24 @@ const getToiletByRegion = async () => {
             console.log(regionInput);
 
             // 지역의 위도 경도 값을 반환해줌
-            const [lat, lon] = await regionLatLon(regionInput);
-            console.log(lat, lon);
-        //     // 지도 중심 이동
-        //     moveTo(lat, lot);
+            try {
+                const [lat, lon] = await regionLatLon(regionInput);
 
-        //    // 해당 지역의 화장실 마커 찍기
-        //    setMarkerByRegion(regionInput);
+                // 해당 위치의 json 값 받아오기
+                const json = await getToiletJson(lat, lon);
+
+                // 지도 중심점 이동
+                var coords = new kakao.maps.LatLng(lat, lon);
+                map.panTo(coords); 
+
+                // 마커 찍기
+                // json 데이터를 넘겨주어서 마커 찍도록
+                
+                displayAllMarker(json);
+
+            } catch (err) {
+                console.log("정보를 받아오지 못했습니다.", err);
+            }
         }
     });
 };
