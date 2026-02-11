@@ -71,7 +71,14 @@ function sortReviewsByLatest(reviews) {
   return [...reviews].sort((a, b) => {
     const dateA = new Date(a.rupdatedat || a.rcreatedat);
     const dateB = new Date(b.rupdatedat || b.rcreatedat);
-    return dateB - dateA; // 최신순 (내림차순)
+
+    // 날짜가 다르면 날짜 기준 최신순
+    if (dateB - dateA !== 0) {
+      return dateB - dateA;
+    }
+
+    // 날짜가 같으면 rid 내림차순
+    return b.rid - a.rid;
   });
 }
 
@@ -187,7 +194,7 @@ function createMyReviewCard(review, currentUserId = null) {
         </div>
         <div class="user-info">
           <div class="user-name-row">
-            <span class="review-time">• ${review.createdat}</span>
+            <span class="review-time">• ${review.updatedat}</span>
           </div>
           <div class="star-rating">
             ${generateStars(review.rating)}
@@ -254,7 +261,7 @@ function createToiletReviewCard(review, currentUserId = null, showActions = fals
         </div>
         <div class="user-info">
           <div class="user-name-row">
-            <span class="review-time">• ${review.createdat}</span>
+            <span class="review-time">• ${review.updatedat}</span>
           </div>
           <div class="star-rating">
             ${generateStars(review.rating)}
