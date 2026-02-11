@@ -40,17 +40,14 @@ async function initToiletReviewPage(toiletId, currentUserId = null) {
 // 리뷰 제출 처리 (등록 모달 추가)
 async function handleSubmitReview(toiletId, currentUserId, getRating) {
   try {
-    // currentUserId가 없으면 로컬 스토리지에서 가져오기
-    let userId = currentUserId;
-    if (!userId) {
-      const userInfo = getLoginInfo();
-      if (!userInfo) {
-        alert("로그인이 필요합니다.");
-        return;
-      }
-      userId = userInfo.userId;
+    // 로그인 체크
+    const userInfo = getLoginInfo();
+    if (!userInfo) {
+      alert("리뷰를 남기시려면 로그인해주세요.");
+      return;
     }
 
+    const userId = currentUserId || userInfo.userId;
     const rating = getRating();
     const content = document.getElementById("reviewTextarea").value.trim();
 
@@ -80,23 +77,22 @@ async function handleSubmitReview(toiletId, currentUserId, getRating) {
     }
   } catch (error) {
     console.error("리뷰 등록 실패:", error);
-    alert("리뷰 등록에 실패했습니다.");
+    // 백엔드에서 반환한 message를 그대로 사용
+    alert(error.message);
   }
 }
 
 // 리뷰 수정 처리
 async function handleEditReview(reviewId, toiletId, currentUserId) {
   try {
-    // currentUserId가 없으면 로컬 스토리지에서 가져오기
-    let userId = currentUserId;
-    if (!userId) {
-      const userInfo = getLoginInfo();
-      if (!userInfo) {
-        alert("로그인이 필요합니다.");
-        return;
-      }
-      userId = userInfo.userId;
+    // 로그인 체크
+    const userInfo = getLoginInfo();
+    if (!userInfo) {
+      alert("리뷰를 수정하시려면 로그인해주세요.");
+      return;
     }
+
+    const userId = currentUserId || userInfo.userId;
 
     // 기존 리뷰 데이터 가져오기
     const reviews = await fetchReviewsByToiletId(toiletId);
@@ -154,54 +150,66 @@ async function handleEditReview(reviewId, toiletId, currentUserId) {
       const confirmed = await showModal("submit");
 
       if (confirmed) {
-        // API 호출 - 백엔드 필드명에 맞춤
-        await updateReview(reviewId, {
-          rstar: newRating,
-          rreview: newContent || "",
-        });
+        try {
+          // API 호출 - 백엔드 필드명에 맞춤
+          await updateReview(reviewId, {
+            rstar: newRating,
+            rreview: newContent || "",
+          });
 
-        // 성공 모달
-        await showModal("success_submit");
+          // 성공 모달
+          await showModal("success_submit");
 
-        // 리뷰 목록 다시 로드
-        initToiletReviewPage(toiletId, userId);
+          // 리뷰 목록 다시 로드
+          initToiletReviewPage(toiletId, userId);
+        } catch (error) {
+          console.error("리뷰 수정 실패:", error);
+          // 백엔드에서 반환한 message를 그대로 사용
+          alert(error.message);
+        }
       }
     });
   } catch (error) {
     console.error("리뷰 수정 실패:", error);
-    alert("리뷰 수정에 실패했습니다.");
+    // 백엔드에서 반환한 message를 그대로 사용
+    alert(error.message);
   }
 }
 
 // 리뷰 삭제 처리
 async function handleDeleteReview(reviewId, toiletId, currentUserId) {
   try {
-    // currentUserId가 없으면 로컬 스토리지에서 가져오기
-    let userId = currentUserId;
-    if (!userId) {
-      const userInfo = getLoginInfo();
-      if (!userInfo) {
-        alert("로그인이 필요합니다.");
-        return;
-      }
-      userId = userInfo.userId;
+    // 로그인 체크
+    const userInfo = getLoginInfo();
+    if (!userInfo) {
+      alert("리뷰를 삭제하시려면 로그인해주세요.");
+      return;
     }
+
+    const userId = currentUserId || userInfo.userId;
 
     // 삭제 확인 모달
     const confirmed = await showModal("delete");
 
     if (confirmed) {
-      // API 호출
-      await deleteReview(reviewId, userId);
+      try {
+        // API 호출
+        await deleteReview(reviewId, userId);
 
-      // 성공 모달
-      await showModal("success_delete");
+        // 성공 모달
+        await showModal("success_delete");
 
-      // 리뷰 목록 다시 로드
-      initToiletReviewPage(toiletId, userId);
+        // 리뷰 목록 다시 로드
+        initToiletReviewPage(toiletId, userId);
+      } catch (error) {
+        console.error("리뷰 삭제 실패:", error);
+        // 백엔드에서 반환한 message를 그대로 사용
+        alert(error.message);
+      }
     }
   } catch (error) {
     console.error("리뷰 삭제 실패:", error);
-    alert("리뷰 삭제에 실패했습니다.");
+    // 백엔드에서 반환한 message를 그대로 사용
+    alert(error.message);
   }
 }
