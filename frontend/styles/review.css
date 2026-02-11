@@ -30,9 +30,6 @@ body {
 }
 
 /* Review List */
-.review-list {
-  padding: 0 16px 24px; /* 좌우 패딩 추가 */
-}
 
 /* Review Card Container - reviewList의 직접 자식인 카드들에 여백 적용 */
 #reviewList {
@@ -244,6 +241,7 @@ padding: 0 16px 24px; /* 좌우 여백
 .review-form-card {
   background: white;
   border-radius: 16px;
+  margin-bottom: 3rem;
   padding: 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   border: 1px solid #e0e0e0;
