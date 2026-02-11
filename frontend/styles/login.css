@@ -1,224 +1,156 @@
-/* basic style */
-:root {
-  --primary-blue: #0088FF;
-  --text-main: #000000;
-  --text-sub: #90a4ae;
-  --bg-gray: #f5f7fa;
-  --white: #ffffff;
-}
+/* 기본 초기화 */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Pretendard', sans-serif; }
 
-*{margin: 0; padding: 0;}
-
-body {background-color: var(--bg-gray);}
-
-/* 로그인 랩퍼 */
-.login-wrapper {
+/* 전체 배경 (데스크탑에서 볼 때 회색 배경) */
+body {
+    background-color: #F5F6F8;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 0 20px; /* 모바일에서 양옆 여백 */
 }
 
-/* 로그인 카드 */
-.login-card {
-  background: #fff;
-  padding: 30px;
-  max-width: 400px;
-  border-radius: 24px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
-  width: 100%;
-  text-align: center;
+/* 2. 핸드폰 기반 화면 컨테이너 */
+.mobile-container {
+    width: 100%;
+    max-width: 400px; /* 모바일 너비 제한 */
+    height: 100vh;      /* 화면 꽉 차게 */
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05); /* 살짝 그림자 */
 }
 
-/* 로고 & 뒤로가기 버튼 */
-.logo-section{
-  position: relative;
-  margin-bottom: 2rem;
-}
-.logo-section>a{
-  position: absolute;
-  top: -2px;
-  left: 0;
-}
-.logo-section h1{
-  height: 30px;
-  text-align: center;
-}
-.logo-section h1 a img{
-  width: 90px;
-  vertical-align: text-top;
-  margin-top: 5px;
+/* 1. 뒤로가기 버튼 투명화 및 헤더 스타일 */
+.top-header {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    padding: 0 16px;
+    background-color: transparent; /* 헤더 배경 투명 */
 }
 
-/* 로그인 문구 */
-.top-nav h2{
-  font-size: 2rem;
-}
-/* 안내 문구 */
-.sub-text {
-  font-size: 0.8rem;
-  word-break: keep-all; /* 단어째 줄바꿈 */ 
-  margin: .8rem 0 1.8rem;
+.btn-back {
+    background: transparent; /* ⭐ 버튼 배경 투명 ⭐ */
+    border: none;            /* ⭐ 테두리 제거 ⭐ */
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* 입력창 그룹 */
+.btn-back img {
+    width: 24px;
+    height: 24px;
+}
+
+/* 헤더 중앙 타이틀 (선택사항: 필요 없으면 display: none) */
+.header-title {
+    display: none; /* 디자인 시안에는 상단 타이틀이 없어서 숨김 */
+}
+
+/* 메인 콘텐츠 영역 */
+.content-area {
+    flex: 1;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 타이틀 섹션 */
+.title-section {
+    text-align: center;
+    margin-bottom: 40px;
+    margin-top: 20px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #333;
+}
+.logo .highlight { color: #0099FF; }
+
+.page-title {
+    font-size: 24px;
+    color: #0099FF; /* 파란색 타이틀 */
+    margin-bottom: 12px;
+}
+
+.page-desc {
+    color: #888;
+    font-size: 14px;
+}
+
+/* 입력 폼 스타일 */
 .input-group {
-  margin-bottom: 15px;
-}
-.login-form {margin: 0;} 
-.input-group input {
-  width: 100%;
-  height: 50px;
-  padding: 15px;
-  border: 1px solid #eceff1;
-  border-radius: 12px;
-  background-color: var(--bg-gray);
-  box-sizing: border-box;
-  font-size: .9rem;
-  outline: none;
-  transition: border 0.2s;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.input-group input:focus {
-  border: 1.5px solid var(--primary-blue);
-}
-.input-group input::placeholder{
-  font-weight: normal;
-  font-size: .9rem;
-  color: #aaa;
+.input-wrapper {
+    position: relative;
+    width: 100%;
 }
 
-.btn-login-submit {
-  width: 100%;
-  height: 50px;
-  background-color: var(--primary-blue);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
+.input-wrapper input {
+    width: 100%;
+    padding: 16px;
+    padding-right: 40px; /* 아이콘 공간 확보 */
+    background-color: #F2F4F6; /* 연한 회색 배경 */
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    color: #333;
+    outline: none;
 }
 
-/* 비밀번호 찾기 문구 */
-.find-password{margin: 20px 0;}
-.find-password a{
-  text-decoration: none;
-  font-size: .8rem;
-  color: #999;
+.input-wrapper input::placeholder {
+    color: #B0B8C1;
 }
 
-/* 회원가입 링크 */
-.auth-links {
-  margin-top: 25px;
-  font-size: 0.8rem;
-  color: #999;
-}
-.auth-links a {
-  color: var(--primary-blue);
+.input-wrapper input:focus {
+    background-color: #E8F3FF; /* 포커스 시 아주 연한 파랑 */
 }
 
-.back-to-main {
-  margin-top: 20px;
-  font-size: 0.85rem;
+/* 눈 모양 아이콘 */
+.eye-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    cursor: pointer;
+    opacity: 0.5;
 }
 
-.back-to-main a {
-  color: var(--text-sub);
-  text-decoration: underline;
+/* 확인 버튼 */
+.btn-primary {
+    margin-top: 24px;
+    width: 100%;
+    padding: 18px;
+    background-color: #BCE0FD; /* 비활성 상태 연한 파랑 */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: not-allowed;
+    transition: background-color 0.3s;
 }
 
-/* 비밀번호 그룹 내 아이콘 배치 */
-.password-group {
-  position: relative;
-  display: flex;
-  align-items: center;
+/* 버튼 활성화 상태 (JS에서 클래스 추가 필요) */
+.btn-primary.active, 
+.btn-primary:not(:disabled) {
+    background-color: #90CFFF; /* 활성 상태 진한 파랑 (이미지 참고 색상) */
+    cursor: pointer;
 }
-.password-group input {
-  width: 100%;
-  padding-right: 45px; /* 아이콘 위치 */
-}
-
-#togglePassword {
-  position: absolute;
-  right: 15px;
-  cursor: pointer;
-  color: #999;
-  font-size: 18px;
-}
-/* 부모: 아이콘 배치의 울타리 역할 */
-.password-container {
-  position: relative;
-  width: 100%;
-}
-
-/* 입력창 우측에 아이콘이 들어갈 공간 비움 */
-.password-container input {
-  width: 100%;
-  padding: 12px 45px 12px 15px; /* 오른쪽 padding을 충분히 */
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-sizing: border-box;
-}
-
-/* 비밀번호 아이콘 입력창에 고정 */
-#togglePw {
-  position: absolute;
-  right: 15px; /* 오른쪽 끝에서 15px 안쪽으로 */
-  top: 50%; /* 세로 중앙 배치 시작 */
-  transform: translateY(-50%); /* 정확한 중앙 정렬 */
-  width: 20px; /* 아이콘 크기 조절 */
-  height: auto;
-  cursor: pointer;
-  z-index: 5; /* input보다 위에 보이게 */
-  opacity: 0.5; /* 기본 투명도 (선택) */
-}
-
-/* 구글 버튼 스타일 */
-.btn-google {
-  width: 100%;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: #f1f5f9;
-  padding: 14px;
-  border-radius: 12px;
-  font-size: .9rem;
-  margin-bottom: 20px;
-  cursor: pointer;
-  border: 1px solid #eceff1;
-  color: #666;
-}
-
-.btn-google img {
-  width: 18px;
-}
-
-/* 로그인 버튼 구분 */
-.divider-text {
-  display: flex; /* 가로 정렬 */
-  align-items: center;
-  width: 100%;
-  margin: 24px 0;
-  color: #999;
-  font-size: .9rem;
-}
-
-.divider-text::before,
-.divider-text::after {
-  content: "";
-  flex-grow: 1; /* 선이 가용한 공간을 모두 채움 */
-  height: 1px; /* 선의 높이 */ 
-  background: #e0e0e0;
-}
-
-/* 글자 양옆에 간격 */
-.divider-text::before {
-    margin-right: 15px;
-}
-.divider-text::after {
-    margin-left: 15px;
+.btn-primary:not(:disabled):hover {
+    background-color: #0099FF;
 }
