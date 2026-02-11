@@ -31,6 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const optionalAgree = document.getElementById('optionalCheck').checked;
         sessionStorage.setItem('locationTermAgree', optionalAgree);
         
-        window.location.href = "signup.html"; 
+        location.href = "../../pages/signup/signup.html";
     });
 });

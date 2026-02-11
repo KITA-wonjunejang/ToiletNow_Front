@@ -30,9 +30,6 @@ body {
 }
 
 /* Review List */
-.review-list {
-  padding: 0 16px 24px; /* 좌우 패딩 추가 */
-}
 
 /* Review Card Container - reviewList의 직접 자식인 카드들에 여백 적용 */
 #reviewList {
@@ -57,7 +54,6 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 12px;
 }
 
 .user-avatar {
@@ -244,6 +240,7 @@ padding: 0 16px 24px; /* 좌우 여백
 .review-form-card {
   background: white;
   border-radius: 16px;
+  margin-bottom: 3rem;
   padding: 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   border: 1px solid #e0e0e0;
@@ -253,10 +250,10 @@ padding: 0 16px 24px; /* 좌우 여백
 .star-rating-selector {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
   margin-bottom: 10px;
   background: #f8f9fa;
-  padding: 16px;
+  padding: .8rem;
   border-radius: 12px;
 }
 
@@ -280,7 +277,6 @@ padding: 0 16px 24px; /* 좌우 여백
 }
 
 .rating-label {
-  margin-left: 25px;
   font-size: .9rem;
   color: var(--text-gray);
   font-weight: 500;

@@ -49,16 +49,24 @@
                         <input type="text" id="uName" placeholder="이름" required>
                     </div>
 
-                    <div class="input-group">
-                        <input type="email" id="uEmail" name="uEmail" placeholder="이메일" required>
-                        <button type="button" id="checkEmailBtn" class="inner-btn">중복체크</button>
-                    </div>
+<div class="input-group">
+    <input type="email" id="uEmail" placeholder="이메일 (asdf@asdf.com)" required>
+    <button type="button" id="checkEmailBtn" class="inner-btn">중복체크</button>
+</div>
 
-                    <div class="input-group password-container">
-                        <input type="password" id="uPassword" placeholder="비밀번호" required>
-                        <img src="../../assets/images/eye_hide.png" alt="비밀번호 숨기기" id="togglePw">
-                    </div>
+<div class="input-group">
+    <input type="password" id="uPassword" placeholder="비밀번호 (문자+숫자+특수문자 조합)" required>
+    <img src="../../assets/images/eye_hide.png" class="toggle-eye" data-target="uPassword" alt="보기/숨기기">
+</div>
 
+<div class="input-group">
+    <input type="password" id="uPasswordConfirm" placeholder="비밀번호 확인" required>
+    <img src="../../assets/images/eye_hide.png" class="toggle-eye" data-target="uPasswordConfirm" alt="보기/숨기기">
+</div>
+<p id="pwMatchMsg" class="status-msg"></p>
+
+             
+                <p id="pwMatchMsg" class="status-msg"></p>
                     <div class="terms-area">
                         <label class="checkbox-container">
                             <input type="checkbox" id="agreeTerms" required>
