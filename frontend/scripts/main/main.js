@@ -10,15 +10,13 @@ let geocoder; // 주소-좌표 변환 객체를 생성합니다
 window.onload = async () => {
     
     renderMain(); // 메인페이지 렌더링
-    // selectFilters(); // 편의시설 필터
-    // getToiletByRegion(); // 지역명 필터
+    selectFilters(); // 편의시설 필터
+    getToiletByRegion(); // 지역명 필터
 
-    
-    
 };
 
 // 맵 관련 함수들은 여기서 실행
-kakao.maps.load(() => {
+kakao.maps.load(() => { //load함수는 전체 파일에서 딱 한 번만 불러오기!!
     
     initMap();
     
@@ -26,14 +24,11 @@ kakao.maps.load(() => {
     document.querySelector('#gpsBtn').addEventListener('click', async e => {
         currentLoc();
     });
-
 });
 
+// SDK 로드 완료 후 실행해야 함.로드 전에 접근하면 undefined 뜸.
+// 맵 생성
 const initMap = () => {
-  return new Promise((resolve) => {
-
-    kakao.maps.load(() => { // SDK load는 앱 전체에서 1번만
-
     const container = document.getElementById("mapContainer");
 
     const options = {
@@ -43,30 +38,64 @@ const initMap = () => {
 
     map = new kakao.maps.Map(container, options);
 
-      //SDK 로드 완료 후 실행해야 함.로드 전에 접근하면 undefined 뜸.
     geocoder = new kakao.maps.services.Geocoder();
-
-    resolve(map);
-    });
-
-  });
 };
 
-// 현재 위치 찍기
-const currentLoc = () => {
-  if (!map) return;
+// ------------------------위도 경도 값 얻는 함수------------------------
 
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition((position) => {
-
-      const lat = position.coords.latitude;
-      const lon = position.coords.longitude;
-
-      const locPosition = new kakao.maps.LatLng(lat, lon);
-
-      displayMarker(locPosition, "현재 위치");
+/*
+👉 위치 받아오는데 시간 걸림
+👉 “나중에 값 줄게”
+👉 await로 기다림
+*/
+// 현재 위치 위도 경도 값 반환하는 함수
+const currentLatLon = () => {
+    return new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                resolve([
+                    position.coords.latitude,
+                    position.coords.longitude
+                ]);
+            },
+            (error) => reject(error)
+        );
     });
-  }
+};
+
+// input 값 다 받고 어짜피 위치 없으면 json을 null로 리턴해줄거임. 그럼 alert창 띄우면됨
+
+// 주소-좌표 변환
+const regionLatLon = (region) => {
+    return new Promise((resolve, reject) => {
+        geocoder.addressSearch(region, (result, status) => {
+
+            if (status === kakao.maps.services.Status.OK) {
+                resolve([result[0].y, result[0].x]); // 위도, 경도
+            } else {
+                reject(status);
+            }
+
+        });
+    });
+};
+
+
+// -------------------------------------------------------------------
+
+// 현재 위치 찍기
+const currentLoc = async () => {
+    try {
+        // 값 받아올 때까지 기다려줘야함
+        const [lat, lon] = await currentLatLon();
+    
+        const locPosition = new kakao.maps.LatLng(lat, lon);
+    
+        displayMarker(locPosition, "현재 위치");
+
+    } catch (err) {
+        console.log("좌표 변환 실패", err);
+    }
 };
 
 // 마커 하나만 생성
@@ -84,7 +113,6 @@ const displayMarker = (locPosition, message) => {
 
   infowindow.open(map, marker);
 
-//   map.setCenter(locPosition);
   // 지도 중심을 부드럽게 이동시킵니다
   map.panTo(locPosition);
 };
@@ -105,39 +133,6 @@ const displayAllMarker = (positions) => {
             title : ele.tname // 마커의 타이틀, 마커에 마우스를 올리면 타이틀이 표시됩니다
         });
     });
-};
-
-
-// 지도 중심 이동 : 지역명으로 받기(재사용성 떨어짐)
-// const moveTo = (region) => {
-//     // 입력한 지역명으로 lat, lot값을 받아와서 지도 기준 점 세팅하기
-
-//     // 주소-좌표 변환 객체를 가져온다.
-//     // 주소로 좌표를 검색합니다
-//     Map.getGeo().addressSearch(region, function(result, status) {
-
-//         // 정상적으로 검색이 완료됐으면 
-//         if (status === kakao.maps.services.Status.OK) {
-//             var coords = new kakao.maps.LatLng(result[0].y, result[0].x);
-//             // 지도의 중심을 결과값으로 받은 위치로 이동시킵니다 (부드럽게 이동)
-//             // Map.getMap() : 화면에 표시되고 있는 지도 객체
-//             Map.getMap().panTo(coords);
-//         } 
-//     });    
-// };
-
-// 주소-좌표 변환
-const regionToPosition = (region) => {
-    // 주소로 좌표를 검색합니다
-    Map.getGeo().addressSearch(region, function(result, status) {
-
-        // 정상적으로 검색이 완료됐으면 
-        if (status === kakao.maps.services.Status.OK) {
-            return [result[0].y, result[0].x]; // 위도, 경도 반환
-            // const [lat, lot] = regionToPosition(region);
-            // console.log(lat);
-        } 
-    });   
 };
 
 // 지도 중심 이동 : 위도 경도 값 받아서
@@ -188,8 +183,8 @@ const getJsonFromUserLocation = async () => {
     // 현재 위치 위도 경도
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(async (position) => {
-            lat = position.coords.latitude;
-            lon = position.coords.longitude;
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
             const response = await fetch(`http://localhost:8081/api/toilet/?lat=${lat}&lon=${lon}`); // lat , lon 값 수정하면 거기 근처 정보를 가져와요
             const json = await response.json();
             console.log("현재위치 주변의 화장실 정보 ");
@@ -200,19 +195,21 @@ const getJsonFromUserLocation = async () => {
 };
 
 // 지역명 검색
-const getToiletByRegion = () => {
+const getToiletByRegion = async () => {
     // regionFilterInput에서 입력값 가져오기 -> 구, 동
     document.querySelector('#regionFilterInput').addEventListener('keyup', async (e) => {
         if(e.key == 'Enter') {
             regionInput = e.target.value;
+            console.log(regionInput);
 
             // 지역의 위도 경도 값을 반환해줌
-            const [lat, lot] = regionToPosition(regionInput);
-            // 지도 중심 이동
-            moveTo(lat, lot);
+            const [lat, lon] = await regionLatLon(regionInput);
+            console.log(lat, lon);
+        //     // 지도 중심 이동
+        //     moveTo(lat, lot);
 
-           // 해당 지역의 화장실 마커 찍기
-           setMarkerByRegion(regionInput);
+        //    // 해당 지역의 화장실 마커 찍기
+        //    setMarkerByRegion(regionInput);
         }
     });
 };
@@ -234,7 +231,6 @@ const selectFilters = async () => {
             const state = node.nextElementSibling.textContent.trim(); // 클릭한 버튼 명칭(ex. 별점, 안심) = 객체 key
             selectedFilterObj[state] = node.checked; // 체크 여부를 value값으로 넣어줌
         });
-        // console.log(selectedFilterObj);
 
         // 필터 버튼 조회하면서
         // 각 버튼의 값이 true이면 해당 json의 값이 "Y"인 것
@@ -250,24 +246,24 @@ const selectFilters = async () => {
         let lat, lon;
 
         if(regionInput!=null) {
-            //지역명으로 지도 기준점 이동
-            //지역명으로 마커 찍기
+        //     //지역명으로 지도 기준점 이동
+        //     //지역명으로 마커 찍기
         }else{
-            //현재 위치로 지도 기준점 이동-------------------------------------------------------------------------
+        //     //현재 위치로 지도 기준점 이동-------------------------------------------------------------------------
 
             let json = await getJsonFromUserLocation();
-            const filterMap = {
-                "안심": item => item.talarm === "Y" && item.tcctv === "Y",
-                "장애인용": item => item.tdisabled === "Y",
-                "기저귀 교환대": item => item.tbaby === "Y"
-            };
+        //     const filterMap = {
+        //         "안심": item => item.talarm === "Y" && item.tcctv === "Y",
+        //         "장애인용": item => item.tdisabled === "Y",
+        //         "기저귀 교환대": item => item.tbaby === "Y"
+        //     };
             
-            let allfiltered = json.filter(item =>
-                // every = AND
-                trueFilters.every(filter => filterMap[filter](item)) // json객체를 넘겨줌. 바로 조건검사할 수 있게
-            );
-            console.log(allfiltered); // allfiltered : 필터 조건에 맞는 json
-            //현재 위치로 마커 찍기
+        //     let allfiltered = json.filter(item =>
+        //         // every = AND
+        //         trueFilters.every(filter => filterMap[filter](item)) // json객체를 넘겨줌. 바로 조건검사할 수 있게
+        //     );
+        //     console.log(allfiltered); // allfiltered : 필터 조건에 맞는 json
+        //     //현재 위치로 마커 찍기
         }
     });
 };
