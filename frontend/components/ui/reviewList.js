@@ -271,10 +271,10 @@ function createToiletReviewCard(review, currentUserId = null, showActions = fals
           showActions && isOwner
             ? `
           <div class="review-emoji-actions">
-            <button class="review-emoji-btn edit-emoji-btn" onclick="window.handleEditReview(${review.id}, ${window.currentToiletId || 1}, ${currentUserId})" title="수정">
+            <button class="review-emoji-btn edit-emoji-btn" onclick="handleEditReview(${review.id}, ${review.toiletId}, ${currentUserId})" title="수정">
               ✏️
             </button>
-            <button class="review-emoji-btn delete-emoji-btn" onclick="window.handleDeleteReview(${review.id}, ${window.currentToiletId || 1}, ${currentUserId})" title="삭제">
+            <button class="review-emoji-btn delete-emoji-btn" onclick="handleDeleteReview(${review.id}, ${review.toiletId}, ${currentUserId})" title="삭제">
               🗑️
             </button>
           </div>
@@ -355,15 +355,3 @@ function showModal(type) {
     modal.show();
   });
 }
-
-// ============================================
-// 🌐 전역 함수 등록 (라우터에서 사용)
-// ============================================
-window.generateStars = generateStars;
-window.createReviewForm = createReviewForm;
-window.initStarRating = initStarRating;
-window.showModal = showModal;
-window.renderMyReviews = renderMyReviews;
-window.renderToiletReviews = renderToiletReviews;
-window.scrollToReview = scrollToReview;
-window.createEmptyReviewCard = createEmptyReviewCard;
