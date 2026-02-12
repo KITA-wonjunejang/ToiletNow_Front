@@ -294,7 +294,10 @@ const clearAll = () => {
 const isToiletOpen = (ttime, toptime) => {
     // ttime : 정시/상시
     // toptime : 구체적인 운영시간
-    console.log(ttime, toptime);
+    // 문자열로 변환시켜서 형식을 통일 시키기 위함
+    toptime = ttime!=null ? String(toptime) : toptime;
+    ttime = ttime!=null ? String(ttime) : ttime;
+    console.log(ttime, toptime, typeof(toptime));
 
     // 1. 현재 시간 구하기
     const now = new Date(); //Wed Feb 11 2026 14:55:32 GMT+0900 (한국 표준시)
@@ -314,8 +317,7 @@ const isToiletOpen = (ttime, toptime) => {
 
         try {
             // 3-1. 시간 형식을 ~로 통일
-            toptime = toptime.replace(/-|`||[``]/, '~').replace(/시|[시간]/g, ''); // ~로 통일하고 '시' 제거
-            console.log('가공 후 : ' + toptime);
+            toptime = toptime.replace(/-|`|[``]/, '~').replace(/시|[시간]/g, ''); // ~로 통일하고 '시' 제거
             // 3-2. 시작시간 종료시간 분리
             const [startStr, endStr] = toptime.split(/∼|~/); // ~가 특수문자인 경우도 있음;;
 
