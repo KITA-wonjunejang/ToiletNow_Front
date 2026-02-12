@@ -17,6 +17,8 @@
     <!-- CSS -->
     <link rel="stylesheet" href="../../styles/review.css" />
     <link rel="stylesheet" href="../../styles/modal-boot.css" />
+    <link rel="stylesheet" href="../../styles/header.css" />
+    <link rel="stylesheet" href="../../styles/base.css">
 
     <style>
       /* 에러 모달 버튼 스타일 */
@@ -37,6 +39,28 @@
   <body>
     <!-- 마이페이지: 후기 -->
     <div id="myReviewPage" class="page">
+      <!-- 로고, 뒤로가기 -->
+      <!-- 헤더 -->
+      <div class="container">
+          <header class="mt-4">
+              <div class="d-flex space-between">
+
+                  <a href="javascript:history.back()" class="logo-line">
+                      <img src="../../assets/images/arrow_back.png" alt="뒤로가기">
+                  </a>
+
+                  <!-- 사이트에선 로고가 제일 중요하므로 h1으로 넣음 -->
+                  <h1 class="logo-line">
+                      <a id="homeBtn" href="/index.html">
+                      <img src="../../assets/images/logo2.png" alt="home" />
+                      </a>
+                  </h1>
+
+              <div class="logo-line"></div>
+              </div>
+          </header>
+      </div>
+
       <!-- 페이지명 -->
       <div class="page-title"><span id="userName"></span>님의 후기 내역</div>
 
