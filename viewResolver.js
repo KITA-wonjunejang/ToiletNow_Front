@@ -151,13 +151,13 @@ document.querySelector("#mypage").addEventListener("click", (e) => {
                                 </a>
                               </div>
                             
-                              <div class="d-flex mt-3"
+                              <div onclick="handleLogout()" class="d-flex mt-3"
                                 style="
                                   justify-content: center;
                                   align-items: center;
                                   margin-top: auto; "
                               >
-                                <a href="#"
+                                <a
                                   style="
                                     text-decoration: none;
                                     width: 40%;

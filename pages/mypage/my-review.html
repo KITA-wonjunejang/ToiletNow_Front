@@ -38,31 +38,27 @@
 
   <body>
     <!-- 마이페이지: 후기 -->
-    <div id="myReviewPage" class="page">
+    <div id="myReviewPage" class="page container">
       <!-- 로고, 뒤로가기 -->
       <!-- 헤더 -->
-      <div class="container">
-          <header class="mt-4">
-              <div class="d-flex space-between">
+      <header class="mt-4 mb-4">
+        <div class="d-flex space-between">
+            <a href="javascript:history.back()" class="logo-line">
+                <img src="../../assets/images/arrow_back.png" alt="뒤로가기">
+            </a>
 
-                  <a href="javascript:history.back()" class="logo-line">
-                      <img src="../../assets/images/arrow_back.png" alt="뒤로가기">
-                  </a>
-
-                  <!-- 사이트에선 로고가 제일 중요하므로 h1으로 넣음 -->
-                  <h1 class="logo-line">
-                      <a id="homeBtn" href="/index.html">
-                      <img src="../../assets/images/logo2.png" alt="home" />
-                      </a>
-                  </h1>
-
-              <div class="logo-line"></div>
-              </div>
-          </header>
-      </div>
+            <!-- 사이트에선 로고가 제일 중요하므로 h1으로 넣음 -->
+            <h1 class="logo-line">
+                <a id="homeBtn" href="/index.html">
+                <img src="../../assets/images/logo2.png" alt="home" />
+                </a>
+            </h1>
+          <div class="logo-line"></div>
+        </div>
+      </header>
 
       <!-- 페이지명 -->
-      <div class="page-title"><span id="userName"></span>님의 후기 내역</div>
+      <div class="page-title mb-3"><span id="userName"></span>님의 후기 내역</div>
 
       <!-- 리뷰목록 -->
       <div class="review-list" id="reviewList">
