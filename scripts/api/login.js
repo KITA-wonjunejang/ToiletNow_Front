@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const upassword = passwordInput.value;
 
             try {
-                const response = await fetch("http://localhost:8081/api/common/login", {
+                const response = await fetch("http://127.0.0.1:8081/api/common/login", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
 
