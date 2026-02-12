@@ -497,7 +497,7 @@ const detailSlide = (toilet) => {
   }
 
   return `
-      <div class="container" style="padding: 0; position: relative;">
+    <div style="padding: 0; position: relative;">
     <!-- 슬라이드 화면 영역 -->
     <div class="detail-container mx-auto shadow-sm" id="detailSlide" style="
           border-radius: 20px 20px 0 0;
@@ -575,7 +575,7 @@ const detailSlide = (toilet) => {
           <div id="toiletReviewList" class="review-list"></div>
         </div>
         <div class="d-flex justify-content-center">
-          <a href="https://map.kakao.com/link/map/${toilet.tname},${toilet.tlat},${toilet.tlot}" class="btn btn-find-road fw-bold" style="border-radius: 15px; width: 100%; height: 60px">
+          <a href="https://map.kakao.com/link/map/${toilet.tname},${toilet.tlat},${toilet.tlot}" target="_blanck" class="btn btn-find-road fw-bold" style="border-radius: 15px; width: 100%; height: 60px">
             길찾기
           </a>
         </div>
