@@ -7,10 +7,10 @@ let bounds; // 지도를 재설정할 범위정보
 let markers = []; // 마커를 저장하는 배열
 let infowindows = []; // 인포윈도우 저장하는 배열
 const selectedFilterObj = {
-  별점: false,
+  "별점": false,
   "기저귀 교환대": false,
-  안심: false,
-  장애인용: false,
+  "안심": false,
+  "장애인용": false,
 };
 // let hasCurrMarker = false;
 let currentMarker = null; // 사용자 위치 마커
@@ -64,8 +64,8 @@ window.onload = async () => {
     // 선택한 필터만
     const trueFilters = Object.keys(selectedFilterObj).filter((key) => selectedFilterObj[key]);
 
-     // ✅ 필터 없으면 바로 종료 (제일 먼저!)
-    if (trueFilters.length === 0) return;
+    // ✅ 필터 없으면 바로 종료 (제일 먼저!)
+    if (trueFilters.length == 0) return;
 
     try {
       let lat, lon;
@@ -85,7 +85,7 @@ window.onload = async () => {
       const filterMap = {
        "안심": (item) => item.talarm === "Y" && item.tcctv === "Y",
         "장애인용": (item) => item.tdisabled === "Y",
-        "기저귀 교환대": (item) => item.tbaby === "Y",
+        "기저귀 교환대": (item) => item.tdiaper === "Y",
       };
 
       // ⭐ 실제 필터는 별점 제외
@@ -94,6 +94,8 @@ window.onload = async () => {
       let allfiltered = json.filter((item) =>
         activeFilters.every((filter) => filterMap[filter](item)),
       );
+
+      console.log(json);
 
       // allfiltered : 필터링 거친 json들
       if (allfiltered.length > 0) {
@@ -382,14 +384,25 @@ const displayAllMarker = async (json, hasRateFilter) => {
             });
 
             // 클릭 이벤트
-            kakao.maps.event.addListener(marker, 'click', function () {
-              // console.log('a');
-              // 해당 지도의 (j.tid) 상세페이지 표시
-              const canvasContent = document.querySelector("#canvasContent");
-              canvasContent.innerHTML = detailSlide(j);
-              const myOffcanvas = document.getElementById('toiletDetailCanvas');
+            kakao.maps.event.addListener(marker, "click", function () {
+              document.querySelector("#canvasContent").innerHTML = detailSlide(j);
+              // console.log("클릭클릭");
+              const myOffcanvas = document.getElementById("toiletDetailCanvas");
               const bsOffcanvas = new bootstrap.Offcanvas(myOffcanvas);
               bsOffcanvas.show();
+
+              myOffcanvas.addEventListener(
+                "shown.bs.offcanvas",
+                async function () {
+                  // 로그인 정보 가져오기
+                  const userInfo = getLoginInfo();
+                  const currentUserId = userInfo ? userInfo.userId : null;
+
+                  // 리뷰 시스템 초기화
+                  await initToiletReviewPage(j.tid, currentUserId);
+                },
+                { once: true },
+              ); // once: true로 이벤트 한 번만 실행
             });
 
             // 배열에 저장
@@ -433,7 +446,15 @@ const displayAllMarker = async (json, hasRateFilter) => {
 };
 
 // 마커 클릭시 상세정보 보기
+// 마커 클릭시 상세정보 보기
 const detailSlide = (toilet) => {
+
+  // ttime => 상시,  / toptime => 시간
+  console.log(toilet);
+  const time = isToiletOpen(toilet.ttime, toilet.toptime) ? toilet.ttime == "상시"
+    ? toilet.ttime : toilet.toptime
+    : "개방 안함";
+
   let str = "";
   if (toilet.tdiaper == "Y") {
     str += `<div id="facilityBaby" class="facility-item d-flex align-items-center p-3"
@@ -484,7 +505,7 @@ const detailSlide = (toilet) => {
   }
 
   return `
-      <div class="container" style="padding: 0; position: relative; height: 100vh; overflow: hidden">
+      <div class="container" style="padding: 0; position: relative;">
     <!-- 슬라이드 화면 영역 -->
     <div class="detail-container mx-auto shadow-sm" id="detailSlide" style="
           border-radius: 20px 20px 0 0;
@@ -506,7 +527,7 @@ const detailSlide = (toilet) => {
         <!-- 화장실 명, 내 위치에서의 거리 -->
         <div class="mb-4">
           <h2 id="toiletName" class="fw-bold" style="margin-bottom: 10px">
-            정보 없음
+            ${toilet.tname}
           </h2>
 
           <div class="distance-row">
@@ -531,7 +552,7 @@ const detailSlide = (toilet) => {
           <div class="open-info">
             <p class="fw-bold" style="font-size: 0.8em; color: #999">운영 시간</p>
 
-            <p id="openingHours" class="fw-bold" style="font-size: 1.1em">${"테스트 필요"}</p>
+            <p id="openingHours" class="fw-bold" style="font-size: 1.1em">${time}</p>
 
             <!-- 개방 상태 -->
             <p id="toiletStatus" class="fw-bold" style="font-size: 0.8em"></p>
@@ -561,23 +582,18 @@ const detailSlide = (toilet) => {
           <!-- 리뷰 목록 영역 -->
           <div id="toiletReviewList" class="review-list"></div>
         </div>
-
-        <!-- 길찾기 버튼 
-          <div class="d-flex justify-content-center">
-            <button class="btn py-3 fw-bold" style="border-radius: 15px; width: 100%; height: 60px">
-              길찾기
-            </button>
-          </div>-->
+        <div class="d-flex justify-content-center">
+          <a href="https://map.kakao.com/link/map/${toilet.tname},${toilet.tlat},${toilet.tlot}" class="btn btn-find-road fw-bold" style="border-radius: 15px; width: 100%; height: 60px">
+            길찾기
+          </a>
+        </div>
       </div>
       <!-- 화장실 정보 끝 -->
     </div>
     <!-- 슬라이드 화면 영역 끝 -->
+    </div> 
 
-    <!-- 길찾기 버튼 고정 -->
-    <div class="fixed-bottom-action">
-      <button class="btn btn-find-road fw-bold">길찾기</button>
-    </div>
-  </div>
+ 
 
       <!-- 리뷰 등록 모달 -->
   <div class="modal fade" id="createReviewModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="false" >
@@ -682,6 +698,5 @@ const detailSlide = (toilet) => {
       </div>
     </div>
   </div>
-
- `;
+`;
 };
