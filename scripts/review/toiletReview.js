@@ -37,6 +37,33 @@ async function initToiletReviewPage(toiletId, currentUserId = null) {
   }
 }
 
+// detail-slide.html 페이지 초기화 (DOMContentLoaded 이벤트)
+if (typeof window !== "undefined") {
+  document.addEventListener("DOMContentLoaded", async () => {
+    // detail-slide.html인 경우에만 실행
+    if (document.getElementById("reviewContainer")) {
+      // URL에서 화장실 ID 가져오기
+      const urlParams = new URLSearchParams(window.location.search);
+      const TOILET_ID = parseInt(urlParams.get("toiletId")) || 192;
+
+      // 로컬 스토리지에서 로그인 정보 가져오기
+      const userInfo = getLoginInfo();
+      const currentUserId = userInfo ? userInfo.userId : null;
+
+      if (typeof initToiletReviewPage === "function") {
+        await initToiletReviewPage(TOILET_ID, currentUserId);
+      }
+
+      // URL 해시가 있으면 해당 리뷰로 스크롤
+      if (window.location.hash && typeof scrollToReview === "function") {
+        setTimeout(() => {
+          scrollToReview();
+        }, 500);
+      }
+    }
+  });
+}
+
 // 리뷰 제출 처리 (등록 모달 추가)
 async function handleSubmitReview(toiletId, currentUserId, getRating) {
   try {
@@ -127,12 +154,20 @@ async function handleEditReview(reviewId, toiletId, currentUserId) {
     );
     renderToiletReviews(reviews, "toiletReviewList", userId, true);
 
-    // 폼 영역으로 스크롤 이동
+    // reviewContainer로 스크롤 및 포커스 이동
     setTimeout(() => {
-      window.scrollTo({
-        top: 0,
+      container.scrollIntoView({
         behavior: "smooth",
+        block: "start",
       });
+
+      // textarea에 포커스
+      const textarea = document.getElementById("reviewTextarea");
+      if (textarea) {
+        setTimeout(() => {
+          textarea.focus();
+        }, 300);
+      }
     }, 100);
 
     // 제출 버튼 이벤트

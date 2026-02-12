@@ -206,7 +206,8 @@ function createMyReviewCard(review, currentUserId = null) {
     </div>
   `;
 
-  return `<a href="javascript:void(0)" onclick="showPage('toiletReview', {toiletId: '${review.toiletId}'})" class="review-card-link">${cardContent}</a>`;
+  // 상세페이지로 이동하면서 해당 리뷰 위치로 스크롤
+  return `<a href="../main/detail-slide.html?toiletId=${review.toiletId}#review-${review.id}" class="review-card-link">${cardContent}</a>`;
 }
 
 // ============================================
@@ -254,7 +255,7 @@ function createToiletReviewCard(review, currentUserId = null, showActions = fals
   const isOwner = currentUserId && review.userId == currentUserId;
 
   return `
-    <div class="review-card ${isOwner ? "my-review" : ""}" data-review-id="${review.id}">
+    <div class="review-card ${isOwner ? "my-review" : ""}" id="review-${review.id}" data-review-id="${review.id}">
       <div class="review-header">
         <div class="user-avatar">
           <i class="bi bi-person"></i>
