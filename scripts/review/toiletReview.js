@@ -1,10 +1,10 @@
 // 화장실 리뷰 페이지 초기화
+// 화장실 리뷰 페이지 초기화
 async function initToiletReviewPage(toiletId, currentUserId = null) {
   try {
     const tid = Number(toiletId) || 1;
     console.log("🔍 toiletId 변환:", toiletId, "→", tid);
 
-    // currentUserId가 없으면 로컬 스토리지에서 가져오기
     let userId = currentUserId;
     if (!userId) {
       const userInfo = getLoginInfo();
@@ -17,21 +17,35 @@ async function initToiletReviewPage(toiletId, currentUserId = null) {
       return;
     }
 
-    // 1️⃣ 폼 + 리스트 컨테이너를 같이 만든다 (핵심)
     container.innerHTML = `
       ${createReviewForm("create")}
       <div id="toiletReviewList" class="review-list"></div>
     `;
 
-    // 2️⃣ 이벤트 바인딩
     const getRating = initStarRating(5);
     document.querySelector(".review-submit-btn").addEventListener("click", async () => {
       await handleSubmitReview(toiletId, userId, getRating);
     });
 
-    // 3️⃣ API 호출 후 화장실 리뷰 전용 렌더링
     const reviews = await fetchReviewsByToiletId(tid);
     renderToiletReviews(reviews || [], "toiletReviewList", userId, true);
+
+    // ⭐ 내 리뷰 자동 하이라이트 (기존 scrollToReview 함수 활용)
+    if (userId) {
+      setTimeout(() => {
+        const myReviewElement = document.querySelector(".review-card.my-review");
+        if (myReviewElement) {
+          myReviewElement.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+          myReviewElement.classList.add("highlight");
+          setTimeout(() => {
+            myReviewElement.classList.remove("highlight");
+          }, 2000);
+        }
+      }, 300);
+    }
   } catch (error) {
     console.error("🚨 실패:", error);
   }
