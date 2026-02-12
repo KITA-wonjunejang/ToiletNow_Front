@@ -12,7 +12,8 @@ const selectedFilterObj = {
   안심: false,
   장애인용: false,
 };
-let hasCurrMarker = false;
+// let hasCurrMarker = false;
+let currentMarker = null; // 사용자 위치 마커
 // async : 순서를 지켜야할 때
 
 window.onload = async () => {
@@ -60,15 +61,17 @@ window.onload = async () => {
       selectedFilterObj[state] = node.checked; // 체크 여부를 value값으로 넣어줌
     });
 
-    // 필터 버튼 조회하면서
-    // 각 버튼의 값이 true이면 해당 json의 값이 "Y"인 것
     // 선택한 필터만
     const trueFilters = Object.keys(selectedFilterObj).filter((key) => selectedFilterObj[key]);
 
-    // 지역 검색했으면 지역명으로 지도 출력
-    // 안했으면 현재 위치 기준으로 지도 출력
+     // ✅ 필터 없으면 바로 종료 (제일 먼저!)
+    if (trueFilters.length === 0) return;
+
     try {
       let lat, lon;
+
+      // 지역 검색했으면 지역명으로 지도 출력
+      // 안했으면 현재 위치 기준으로 지도 출력
       if (regionInput != null) {
         // 해당 위치의 json 값 받아오기
         [lat, lon] = await regionLatLon(regionInput);
@@ -80,8 +83,8 @@ window.onload = async () => {
 
       // 필터링
       const filterMap = {
-        안심: (item) => item.talarm === "Y" && item.tcctv === "Y",
-        장애인용: (item) => item.tdisabled === "Y",
+       "안심": (item) => item.talarm === "Y" && item.tcctv === "Y",
+        "장애인용": (item) => item.tdisabled === "Y",
         "기저귀 교환대": (item) => item.tbaby === "Y",
       };
 
@@ -93,7 +96,6 @@ window.onload = async () => {
       );
 
       // allfiltered : 필터링 거친 json들
-
       if (allfiltered.length > 0) {
         displayAllMarker(
           allfiltered,
@@ -109,6 +111,7 @@ window.onload = async () => {
       console.log("정보를 불러올 수 없습니다.", err);
     }
   }); //필터 버튼 클릭
+  
 };
 
 // 맵 관련 함수들은 여기서 실행
@@ -127,9 +130,11 @@ kakao.maps.load(() => {
       node.checked = false; // 모두 다 체크 해제되게
     });
 
-    await markToiletJsonByUserLoc();
-    currentLoc();
+    await currentLoc(); // 사용자의 현재 위치 마커
+    await markToiletJsonByUserLoc(); // 사용자 위치 주변 화장실 마커들 찍기
   });
+
+  // 현재 위치랑 맵에서 이동한 위치랑 다르면
 });
 
 // SDK 로드 완료 후 실행해야 함.로드 전에 접근하면 undefined 뜸.
@@ -244,8 +249,12 @@ const displayMarker = (locPosition) => {
 
   // 마커 이미지를 생성합니다
   var markerImage = new kakao.maps.MarkerImage(imageSrc, imageSize);
-
-  const marker = new kakao.maps.Marker({
+  
+  if(currentMarker!=null) {
+    currentMarker.setMap(null);
+  }
+  
+  currentMarker = new kakao.maps.Marker({
     map: map,
     position: locPosition,
     image: markerImage,
@@ -260,7 +269,6 @@ const displayMarker = (locPosition) => {
     // 지도 중심을 부드럽게 이동시킵니다
     // 만약 이동할 거리가 지도 화면보다 크면 부드러운 효과 없이 이동합니다
     map.panTo(locPosition);
-    hasCurrMarker = true;
 };
 
 // 마커 제거하는 함수
