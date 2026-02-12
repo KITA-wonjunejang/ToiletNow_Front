@@ -35,16 +35,12 @@ body {
   color: var(--text-dark);
   font-size: 22px;
   font-weight: 700;
-  padding: 20px 16px 24px;
 }
 
 
 /* Review List */
 
 /* Review Card Container - reviewList의 직접 자식인 카드들에 여백 적용 */
-#reviewList {
-  padding: 0 16px; /* 좌우 패딩 16px */
-}
 
 /* Review Card */
 .review-card {
