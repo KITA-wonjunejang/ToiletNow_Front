@@ -12,7 +12,7 @@ const selectedFilterObj = {
     '안심': false,
     '장애인용': false
 };
-
+let hasCurrMarker = false;
 // async : 순서를 지켜야할 때
 
 window.onload = async () => {
@@ -70,6 +70,13 @@ window.onload = async () => {
         // 선택한 필터만
         const trueFilters = Object.keys(selectedFilterObj)
             .filter(key => selectedFilterObj[key]);
+
+        // 선택된 필터가 없다면! 굳이 다시 렌더링할 필요가 없음.
+        if (trueFilters.length === 0) {
+            // e.preventDefault();   // 기본 동작 막기 (a태그 등)
+            // e.stopPropagation();  // 이벤트 전파 막기 (선택)
+            return;
+        }
 
         // 지역 검색했으면 지역명으로 지도 출력
         // 안했으면 현재 위치 기준으로 지도 출력
@@ -136,8 +143,11 @@ kakao.maps.load(() => { //load함수는 전체 파일에서 딱 한 번만 불�
             node.checked = false; // 모두 다 체크 해제되게
         });
 
-        await markToiletJsonByUserLoc();
-        currentLoc();
+        if(!hasCurrMarker) {
+            await markToiletJsonByUserLoc();
+            currentLoc();
+        }
+
 
     });
 });
@@ -278,6 +288,7 @@ const displayMarker = (locPosition) => {
     // 지도 중심을 부드럽게 이동시킵니다
     // 만약 이동할 거리가 지도 화면보다 크면 부드러운 효과 없이 이동합니다
     map.panTo(locPosition);
+    hasCurrMarker = true;
 };
 
 // 마커 제거하는 함수
@@ -400,7 +411,7 @@ const displayAllMarker = async (json, hasRateFilter) => {
 
             // 별점 정보
             const reviewInfo = await averageFetch(j.tid);
-            const avgRate = reviewInfo.data.averageRating;
+            const avgRate = reviewInfo.data.averageRating.toFixed(1);
 
             // 별점 말풍선
             let content = `
