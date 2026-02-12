@@ -42,6 +42,9 @@
     <script src="../../scripts/api/reviewApi.js"></script>
     <script src="../../components/ui/reviewList.js"></script>
     <script src="../../scripts/review/toiletReview.js"></script>
+
+    <!-- 화장실 정보 api -->  
+    <script defer tpye="module" src="../../scripts/api/detailSlideApi.js"></script>
   </head>
 
   <body>
@@ -75,17 +78,20 @@
           <!-- 화장실 명, 내 위치에서의 거리 -->
           <div class="mb-4">
             <h2 id="toiletName" class="fw-bold" style="margin-bottom: 10px">
-              센트럴 파크 공중화장실
+              정보 없음
             </h2>
 
-            <p
-              id="distance"
-              class="fw-bold d-flex align-items-center"
-              style="font-size: 0.9rem; margin: 0; color: #999"
-            >
-              <img src="../../assets/images/map.png" alt="지도 아이콘" style="margin-right: 10px" />
-              내 위치 120m
-            </p>
+            <div class="distance-row">
+                <img src="../../assets/images/map.png" alt="지도 아이콘" style="margin-right: 10px" />
+                <p
+                  id="distance"
+                  class="fw-bold d-flex align-items-center"
+                  style="font-size: 0.9rem; margin: 0; color: #999"
+                >
+                  
+                  내 위치 120m
+                </p>
+            </div>
           </div>
           <!-- 화장실 운영 시간 -->
           <div
@@ -104,7 +110,7 @@
             <div class="open-info">
               <p class="fw-bold" style="font-size: 0.8em; color: #999">운영 시간</p>
 
-              <p id="openingHours" class="fw-bold" style="font-size: 1.1em">08:00 AM ~ 10:00 PM</p>
+              <p id="openingHours" class="fw-bold" style="font-size: 1.1em">정보 없음</p>
 
               <!-- 개방 상태 -->
               <p id="toiletStatus" class="fw-bold" style="font-size: 0.8em"></p>
@@ -178,6 +184,16 @@
 
               <p class="fw-bold" style="font-size: 0.95rem">비상벨</p>
             </div>
+
+            <!-- 편의시설 정보 없음 -->
+            <div id="facilityNone"
+                class="facility-item d-flex align-items-center p-3"
+                style="border-radius: 12px; margin-bottom: 0.65em"
+              >
+                <p class="fw-bold" style="font-size: 0.95rem; width: 100%; text-align: center;">
+                  편의 시설이 존재하지 않습니다.
+                </p>
+              </div>
           </div>
           <!-- 화장실 편의시설 정보 끝 -->
 
@@ -380,7 +396,5 @@
       });
     </script>
 
-    <!-- 화장실 정보 api -->
-    <script src="../../scripts/api/detailSlideApi.js"></script>
   </body>
 </html>
