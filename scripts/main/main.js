@@ -497,7 +497,7 @@ const detailSlide = (toilet) => {
   }
 
   return `
-    <div class="container" style="padding: 0; position: relative;">
+    <div style="padding: 0; position: relative;">
     <!-- 슬라이드 화면 영역 -->
     <div class="detail-container mx-auto shadow-sm" id="detailSlide" style="
           border-radius: 20px 20px 0 0;

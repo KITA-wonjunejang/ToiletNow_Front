@@ -60,6 +60,7 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+  margin-bottom: 15px;
 }
 
 .user-avatar {
@@ -79,7 +80,8 @@ body {
 .user-info {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  /* gap: 12px; */
 }
 /* 사용자명
 .user-name-row {
