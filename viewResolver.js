@@ -65,23 +65,131 @@ document.querySelector("#mypage").addEventListener("click", (e) => {
 
   const mypageView = document.querySelector("#beforeLoginContainer");
   const user = JSON.parse(localStorage.getItem("user"));
-
   if (user == null) {
-    mypageView.innerHTML = `
-      <div class="container-fluid d-flex p-0 space-between">
-        <a href="./pages/login/login.html" class="btn btn-primary btn-lg rounded-4 p-3 my-5 w-75 me-3">로그인</a>
-        <a href="./pages/signup/signup.html" class="btn btn-secondary btn-lg rounded-4 p-3 my-5 w-75 ">회원가입</a>
-      </div>`;
-  } else if (user.ussocial == "Y") {
+    mypageView.innerHTML = `<div class="d-flex" style="justify-content: space-between;">
+                              <a href="./pages/login/login.html"" class="btn btn-lg rounded-4"
+                                style="
+                                  background: #0088FF; 
+                                  width: 47%; 
+                                  padding: 1rem; 
+                                  color: #fff;
+                                  font-weight: bold; 
+                                  text-decoration: none; 
+                                  font-size: 1rem; 
+                                  display: flex; 
+                                  align-items: center; 
+                                  justify-content: center;"
+                              >
+                                로그인
+                              </a>
+
+                              <a href="./pages/signup/signup.html" class="btn btn-lg rounded-4"
+                                style="
+                                background: #999; 
+                                width: 47%; 
+                                padding: 1rem; 
+                                color: #fff;
+                                font-weight: bold; 
+                                text-decoration: none; 
+                                font-size: 1rem; 
+                                display: flex; 
+                                align-items: center; 
+                                justify-content: center;"
+                              >
+                                회원가입
+                              </a>
+                            </div>`;
+  } else if (user != null && user.ussocial == "Y") {
     window.location.href = "./pages/mypage/socialpage.html";
-  } else if (user.ussocial == "N") {
-    // 2. onclick="handleLogout(event)"로 변경 (event 인자 전달)
-    mypageView.innerHTML = `
-      <div class="container-fluid d-flex p-0 space-between">
-        <a href="./pages/mypage/my-review.html" class="btn btn-secondary btn-lg rounded-4 p-3 my-5 w-75 ">리뷰보기</a>
-        <button onclick="handleLogout(event)" class="btn btn-secondary btn-lg rounded-4 p-3 my-5 w-75">로그아웃</button>
-        <a href="./pages/login/changePassword.html" class="btn btn-secondary btn-lg rounded-4 p-3 my-5 w-75 ">비번 재설정</a>
-        <a onclick="deleteUser(event)" class="btn btn-secondary btn-lg rounded-4 p-3 my-5 w-75 ">회원 탈퇴</a>
-      </div>`;
+  } else if (user != null && user.ussocial == "N") {
+      // 모든 요소를 감싸는 div 추가함
+      mypageView.innerHTML = `
+                            <div class="d-flex flex-column h-100">
+
+                              <div class="text-center" style="margin-bottom: 2rem;">
+                                <h3 style="color: #0088FF; font-weight: bold; margin-bottom: 5px;">
+                                  ${user.usname || '사용자'}님, 환영합니다!
+                                </h3>
+                                <p style="color: #999; font-size: 0.9rem; margin: 0;">
+                                  ${user.usemail ||'email@email.com'}
+                                </p>
+                              </div>
+
+                              <div class="d-flex flex-column"
+                                style="justify-content: space-between; gap: 0.6rem"
+                              >
+                                <a href="./mypage/my-review.html" class="btn btn-lg rounded-4"
+                                  style="
+                                    background: #0088FF; 
+                                    width: 100%; 
+                                    padding: .9rem; 
+                                    color: #fff;
+                                    font-weight: bold; 
+                                    text-decoration: none; 
+                                    font-size: 1rem; 
+                                    display: flex; 
+                                    align-items: center; 
+                                    justify-content: center;"
+                                >
+                                  리뷰보기
+                                </a>
+
+                                <a href="./mypage/my-review.html" class="btn btn-lg rounded-4"
+                                  style="
+                                    background: #999; 
+                                    width: 100%; 
+                                    padding: .9rem; 
+                                    color: #fff;
+                                    font-weight: bold; 
+                                    text-decoration: none; 
+                                    font-size: 1rem; 
+                                    display: flex; 
+                                    align-items: center; 
+                                    justify-content: center;"
+                                >
+                                  비밀번호 변경하기
+                                </a>
+                              </div>
+                            
+                              <div class="d-flex"
+                                style="
+                                  justify-content: center;
+                                  align-items: center;
+                                  margin-top: auto; "
+                              >
+                                <a href="#"
+                                  style="
+                                    text-decoration: none;
+                                    width: 40%;
+                                    text-align: center;
+                                    font-size: .8rem;
+                                    color: #999;
+                                    display: block;
+                                    cursor: pointer;"
+                                >
+                                  로그아웃
+                                </a>
+
+                                <span style=" color: #ccc; font-size: .8rem;">
+                                  |
+                                </span>
+
+                                <a href="#"
+                                  style=";
+                                    text-decoration: none;
+                                    width: 40%;
+                                    text-align: center;
+                                    font-size: .8rem;
+                                    color: #FF3B30;
+                                    display: block;
+                                    cursor: pointer;"
+                                >
+                                  회원탈퇴하기
+                                </a>
+
+                              </div>
+
+                            </div>`;
+                            // 비밀번호 변경하기는 리뷰보기를 그대로 복붙해서 a 필요 없으면 태그 바꿔야 됨
   }
 });

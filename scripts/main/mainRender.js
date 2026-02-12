@@ -8,9 +8,12 @@ export default function renderMain() {
         // 부트스트랩의 display 클래스명을 바꿔줌
         document.querySelector('#menuSideBar').classList.toggle('isOpen');
     });
-    //닫기
-    document.querySelector('#closeBtn').addEventListener('click', e => {
-        document.querySelector('#menuSideBar').classList.remove('isOpen');
+    const closeBtns = document.querySelectorAll('#closeBtn, #homeBtn');
+
+    closeBtns.forEach(el => {
+        el.addEventListener('click', () => {
+            document.querySelector('#menuSideBar').classList.remove('isOpen');
+        });
     });
     //로그인전후
     if(isLogin) {

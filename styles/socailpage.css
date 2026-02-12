@@ -81,6 +81,10 @@ body {
 }
 
 /* ========== 로그인 후 화면 ========== */
+.top-nav {
+    width: 100%;
+}
+
 .user-section {
     display: flex;
     flex-direction: column;
