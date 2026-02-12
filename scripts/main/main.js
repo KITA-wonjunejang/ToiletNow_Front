@@ -60,7 +60,6 @@ window.onload = async () => {
       const state = node.nextElementSibling.textContent.trim(); // 클릭한 버튼 명칭(ex. 별점, 안심) = 객체 key
       selectedFilterObj[state] = node.checked; // 체크 여부를 value값으로 넣어줌
     });
-
     // 선택한 필터만
     const trueFilters = Object.keys(selectedFilterObj).filter((key) => selectedFilterObj[key]);
 
@@ -211,13 +210,6 @@ const markToiletJsonByUserLoc = async () => {
   } catch (err) {
     console.log("현재 위치의 화장실 정보를 불러오지 못했습니다.", err, json);
   }
-};
-
-//-------------------------------------------------------------------
-
-// 버그 수정용
-const bug = (str) => {
-  console.log(str);
 };
 
 // -------------------------------------------------------------------
@@ -550,7 +542,7 @@ const detailSlide = (toilet) => {
 
           <!-- 개방 정보 -->
           <div class="open-info">
-            <p class="fw-bold" style="font-size: 0.8em; color: #999">운영 시간</p>
+            <p class="fw-bold" style="font-size: 0.8em; color: #999">개방 시간</p>
 
             <p id="openingHours" class="fw-bold" style="font-size: 1.1em">${time}</p>
 
