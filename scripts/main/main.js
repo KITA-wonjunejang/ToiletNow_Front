@@ -12,7 +12,7 @@ const selectedFilterObj = {
   안심: false,
   장애인용: false,
 };
-
+let hasCurrMarker = false;
 // async : 순서를 지켜야할 때
 
 window.onload = async () => {
@@ -257,9 +257,10 @@ const displayMarker = (locPosition) => {
 
   //   infowindow.open(map, marker);
 
-  // 지도 중심을 부드럽게 이동시킵니다
-  // 만약 이동할 거리가 지도 화면보다 크면 부드러운 효과 없이 이동합니다
-  map.panTo(locPosition);
+    // 지도 중심을 부드럽게 이동시킵니다
+    // 만약 이동할 거리가 지도 화면보다 크면 부드러운 효과 없이 이동합니다
+    map.panTo(locPosition);
+    hasCurrMarker = true;
 };
 
 // 마커 제거하는 함수
@@ -341,66 +342,52 @@ const averageFetch = async (tid) => {
 // 마커 여러개 (1km 반경 화장실 출력)
 // hasRateFilter : boolean값.
 const displayAllMarker = async (json, hasRateFilter) => {
-  // 기존 마커 제거
-  clearAll();
 
-  // bounds 초기화
-  // bounds = new kakao.maps.LatLngBounds();
+    // 기존 마커 제거
+    clearAll();
 
-  try {
-    for (const j of json) {
-      // 마커 이미지의 이미지 크기 입니다
-      var imageSize = new kakao.maps.Size(40, 40);
+    // bounds 초기화
+    // bounds = new kakao.maps.LatLngBounds();
 
-      // 마커 이미지를 생성합니다
-      var markerImage = new kakao.maps.MarkerImage(
-        // 개방 여부에 따라 다르게 렌더링
-        isToiletOpen(j.ttime, j.toptime)
-          ? "../../assets/images/openMarker.png"
-          : "../../assets/images/closeMarker.png",
-        imageSize,
-      );
+    try {
+        for (const j of json) {
 
-      // 마커를 생성합니다
-      const marker = new kakao.maps.Marker({
-        map: map, // 마커를 표시할 지도
-        position: new kakao.maps.LatLng(j.tlat, j.tlot), // 마커를 표시할 위치
-        title: j.tname, // 마커의 타이틀, 마커에 마우스를 올리면 타이틀이 표시됩니다
-        image: markerImage, // 마커 이미지
-        clickable: true, // 클릭이벤트 설정
-      });
+            // 마커 이미지의 이미지 크기 입니다
+            var imageSize = new kakao.maps.Size(40, 40);
 
-      // 클릭 이벤트
-      kakao.maps.event.addListener(marker, "click", function () {
-        document.querySelector("#canvasContent").innerHTML = detailSlide(j);
-        // console.log("클릭클릭");
-        const myOffcanvas = document.getElementById("toiletDetailCanvas");
-        const bsOffcanvas = new bootstrap.Offcanvas(myOffcanvas);
-        bsOffcanvas.show();
+            // 마커 이미지를 생성합니다    
+            var markerImage = new kakao.maps.MarkerImage(
+                // 개방 여부에 따라 다르게 렌더링
+                isToiletOpen(j.ttime, j.toptime)
+                    ? "../../assets/images/openMarker.png"
+                    : "../../assets/images/closeMarker.png",
+                imageSize
+            );
 
-        myOffcanvas.addEventListener(
-          "shown.bs.offcanvas",
-          async function () {
-            // 로그인 정보 가져오기
-            const userInfo = getLoginInfo();
-            const currentUserId = userInfo ? userInfo.userId : null;
+            // 마커를 생성합니다
+            const marker = new kakao.maps.Marker({
+                map: map, // 마커를 표시할 지도
+                position: new kakao.maps.LatLng(j.tlat, j.tlot), // 마커를 표시할 위치
+                title: j.tname,// 마커의 타이틀, 마커에 마우스를 올리면 타이틀이 표시됩니다
+                image: markerImage, // 마커 이미지 
+                clickable: true // 클릭이벤트 설정
+            });
 
-            // 리뷰 시스템 초기화
-            await initToiletReviewPage(j.tid, currentUserId);
-          },
-          { once: true },
-        ); // once: true로 이벤트 한 번만 실행
-      });
+            // 클릭 이벤트
+            kakao.maps.event.addListener(marker, 'click', function () {
+                // console.log('a');
+                // 해당 지도의 (j.tid) 상세페이지 표시
+            });
 
-      // 배열에 저장
-      markers.push(marker);
+            // 배열에 저장
+            markers.push(marker);
 
-      // 별점 정보
-      const reviewInfo = await averageFetch(j.tid);
-      const avgRate = reviewInfo.data.averageRating;
+            // 별점 정보
+            const reviewInfo = await averageFetch(j.tid);
+            const avgRate = reviewInfo.data.averageRating.toFixed(1);
 
-      // 별점 말풍선
-      let content = `
+            // 별점 말풍선
+            let content = `
                 <div class='starOverlay'>
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
                         <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>

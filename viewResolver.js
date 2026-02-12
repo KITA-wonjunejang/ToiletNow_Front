@@ -174,7 +174,7 @@ document.querySelector("#mypage").addEventListener("click", (e) => {
                                   |
                                 </span>
 
-                                <a href="#"
+                                <a onclick="deleteUser()"
                                   style=";
                                     text-decoration: none;
                                     width: 40%;
