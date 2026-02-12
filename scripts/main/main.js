@@ -383,8 +383,13 @@ const displayAllMarker = async (json, hasRateFilter) => {
 
             // 클릭 이벤트
             kakao.maps.event.addListener(marker, 'click', function () {
-                // console.log('a');
-                // 해당 지도의 (j.tid) 상세페이지 표시
+              // console.log('a');
+              // 해당 지도의 (j.tid) 상세페이지 표시
+              const canvasContent = document.querySelector("#canvasContent");
+              canvasContent.innerHTML = detailSlide(j);
+              const myOffcanvas = document.getElementById('toiletDetailCanvas');
+              const bsOffcanvas = new bootstrap.Offcanvas(myOffcanvas);
+              bsOffcanvas.show();
             });
 
             // 배열에 저장
