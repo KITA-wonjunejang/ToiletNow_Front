@@ -20,6 +20,15 @@ body {
   min-height: 100vh;
 }
 
+#myReviewPage {
+  background-color: #fff;
+}
+
+/* 뒤로가기 버튼 */
+.top-nav {
+    width: 100%;
+}
+
 /* Page Title */
 .page-title {
   text-align: center;
@@ -28,6 +37,7 @@ body {
   font-weight: 700;
   padding: 20px 16px 24px;
 }
+
 
 /* Review List */
 

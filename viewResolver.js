@@ -118,7 +118,7 @@ document.querySelector("#mypage").addEventListener("click", (e) => {
                               <div class="d-flex flex-column"
                                 style="justify-content: space-between; gap: 0.6rem"
                               >
-                                <a href="./mypage/my-review.html" class="btn btn-lg rounded-4"
+                                <a href="./pages/mypage/my-review.html" class="btn btn-lg rounded-4"
                                   style="
                                     background: #0088FF; 
                                     width: 100%; 
@@ -134,7 +134,7 @@ document.querySelector("#mypage").addEventListener("click", (e) => {
                                   리뷰보기
                                 </a>
 
-                                <a href="./mypage/my-review.html" class="btn btn-lg rounded-4"
+                                <a href="./pages/login/changePassword.html" class="btn btn-lg rounded-4"
                                   style="
                                     background: #999; 
                                     width: 100%; 
@@ -151,7 +151,7 @@ document.querySelector("#mypage").addEventListener("click", (e) => {
                                 </a>
                               </div>
                             
-                              <div class="d-flex"
+                              <div class="d-flex mt-3"
                                 style="
                                   justify-content: center;
                                   align-items: center;

@@ -1,0 +1,24 @@
+/* 토글, 로고 배치 */
+h1{
+    /* 로고가 가운데에 오게 정렬 */
+    text-align: center;
+}
+button.logo-line{
+    /* 버튼이 왼쪽 끝에 가게 정렬 */
+    text-align: left;
+}
+.logo-line{
+    width: 34%;
+    /*
+        logo-line 클래스를 가지고 있는 태그에 너비를 줘서
+        내용물이 들어있지 않은 div도 space-between이 적용되게
+    */
+}
+h1 a img{
+    width: 80%; /* 너비에 따라 크기 조절 */
+    max-width: 150px;
+    /* 
+        로고 이미지가 너무 커져서 깨지는걸 방지
+        로고는 큰 걸 줄이는 쪽이 덜 깨져서 보통 좀 크게 저장해서 줄여서 사용함
+    */
+}

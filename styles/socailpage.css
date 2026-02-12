@@ -25,6 +25,11 @@ body {
     text-align: center;
 }
 
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
 /* ========== 로그인 전 화면 ========== */
 .login-section {
     display: flex;

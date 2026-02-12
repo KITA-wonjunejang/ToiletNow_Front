@@ -11,6 +11,17 @@
 
 <body>
   <div class="container">
+    <!-- 로고, 뒤로가기 -->
+      <div class="top-nav">
+          <div class="logo-section">
+              <a href="javascript:history.back()"><img src="../../assets/images/arrow_back.png" alt="뒤로가기"></a>
+
+              <h1>
+                  <a href="/index.html"><img src="../../assets/images/logo2.png" alt="logo"></a>
+              </h1>
+          </div>
+      </div> <!-- 탑 네비 끝 -->
+
     <!-- 로그인 전 화면 -->
     <div id="loginSection" class="login-section hidden">
       <div class="login-box">
@@ -28,18 +39,6 @@
 
     <!-- 로그인 후 화면 -->
     <div id="userSection" class="user-section">
-
-      <!-- 로고, 뒤로가기 -->
-      <div class="top-nav">
-          <div class="logo-section">
-              <a href="javascript:history.back()"><img src="../../assets/images/arrow_back.png" alt="뒤로가기"></a>
-
-              <h1>
-                  <a href="/index.html"><img src="../../assets/images/logo2.png" alt="logo"></a>
-              </h1>
-          </div>
-      </div> <!-- 탑 네비 끝 -->
-
       <!-- 환영 인사 -->
       <h1 id="welcomeMessage" class="welcome-message"></h1>
       <p id="userEmail" class="user-email"></p>
@@ -56,7 +55,7 @@
       <div class="button-group">
         <!-- 후기 확인 버튼 -->
         <button id="reviewBtn" class="btn btn-review">
-          작성한 후기 확인하기
+          <a href="/pages/mypage/my-review.html">작성한 후기 확인하기</a>
         </button>
         
         <!-- <button id="resetPwBtn" class="btn btn-reset-pw" onclick="location.href='../login/reset-password.html'">
