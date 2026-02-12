@@ -131,7 +131,7 @@ cursor: pointer;
 }
 
 #menuSideBar {
-transform: translateX(-101%); /* 왼쪽 밖 */
+transform: translateX(-100vw); /* 왼쪽 밖 */
 transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 z-index: 1050;
 background-color: white;
