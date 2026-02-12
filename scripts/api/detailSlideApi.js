@@ -58,7 +58,6 @@ function handleNoData() {
         noneEl.classList.add('d-flex');
         // 요청하신 대로 내부 텍스트를 "정보 없음"으로 변경
         const noneText = noneEl.querySelector('p');
-        if (noneText) noneText.innerText = "정보 없음";
     }
 }
 
