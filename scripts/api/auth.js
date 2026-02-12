@@ -239,3 +239,5 @@ unlinkAccountBtn?.addEventListener('click', async () => {
         console.error('❌ 탈퇴 오류:', error);
     }
 });
+
+console.log("zz");

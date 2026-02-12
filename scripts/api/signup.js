@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (ok && json?.success) {
         alert("회원가입 성공!");
         //  메인페이지로 이동  
-        window.location.href = "../main/main.html";
+        window.location.href = "/index.html";
       } else {
         alert(json?.message || "회원가입에 실패했습니다.");
         console.warn("⚠️ 서버 응답 원문:", raw);
