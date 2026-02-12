@@ -38,3 +38,36 @@ async function initMyReviewPage(userId = null) {
     await showErrorModal("리뷰를 불러오는데 실패했습니다.");
   }
 }
+
+// my-review.html 페이지 초기화 (DOMContentLoaded 이벤트)
+if (typeof window !== "undefined") {
+  document.addEventListener("DOMContentLoaded", async () => {
+    // my-review.html인 경우에만 실행
+    if (document.getElementById("myReviewPage")) {
+      // 로컬 스토리지에서 로그인 정보 가져오기
+      const userInfo = getLoginInfo();
+
+      if (!userInfo) {
+        await showErrorModal("로그인이 필요합니다.");
+        // 로그인 페이지로 리다이렉트 (경로는 실제 환경에 맞게 수정)
+        // window.location.href = '/login.html';
+        return;
+      }
+
+      // 사용자 이름 설정
+      const userNameElement = document.getElementById("userName");
+      if (userNameElement) {
+        userNameElement.textContent = userInfo.uname || userInfo.unickname || "사용자";
+      }
+
+      try {
+        // 사용자 리뷰 목록 가져오기
+        const reviews = await fetchReviewsByUserId(userInfo.userId);
+        renderMyReviews(reviews, "reviewList", userInfo.userId);
+      } catch (error) {
+        console.error("리뷰 목록 불러오기 실패:", error);
+        await showErrorModal("리뷰를 불러오는데 실패했습니다.");
+      }
+    }
+  });
+}
