@@ -11,8 +11,8 @@
 
 body {background-color: var(--bg-color);}
 
-/* 로그인 박스(랩퍼 역할) */
-.login-container {
+/* 리셋 박스(랩퍼 역할) */
+.reset-container {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -22,52 +22,71 @@ body {background-color: var(--bg-color);}
 
 /* 로그인 박스 내용물 */
 .auth-box {
-    background: var(--white);
-    max-width: 400px;
-    padding: 30px;
-    border-radius: 24px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-    text-align: center;
-}
-.auth-box h1{
-    margin-bottom: 2rem;
-    height: 30px;
-    text-align: center;
-}
-.auth-box h1 a img{
-  width: 90px;
-  vertical-align: text-top;
-}
-.auth-box h2{
-    font-size: 2rem;
-    color: var(--primary-color);
+  background: #fff;
+  padding: 30px;
+  max-width: 420px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  text-align: center;
 }
 
-.info-text {
+/* 로고 & 뒤로가기 버튼 */
+.logo-section{
+  position: relative;
+  margin-bottom: 2rem;
+}
+.logo-section>a{
+  position: absolute;
+  top: -2px;
+  left: 0;
+}
+.logo-section h1{
+  height: 30px;
+  text-align: center;
+}
+.logo-section h1 a img{
+  width: 90px;
+  vertical-align: text-top;
+  margin-top: 5px;
+}
+
+/* 페이지 제목 */
+h2{
+  color: #0088FF;  
+  font-size: 2rem;
+}
+.page-desc {
     font-size: 0.8rem;
     word-break: keep-all;
     color: #999;
     margin: .8rem 0 1.8rem;
 }
 
-#resetForm input[type="email"] {
-    width: 100%;
-    height: 50px;
-    padding: 15px;
-    margin-bottom: 15px;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    font-size: .8rem;
-    box-sizing: border-box;
-    transition: border-color 0.3s ease;
+/* 입력창 */
+.input-wrapper {
+  margin-bottom: 15px;
+}
+.input-wrapper input {
+  width: 100%;
+  height: 50px;
+  padding: 15px;
+  border: 1px solid #eceff1;
+  border-radius: 12px;
+  background-color: #f5f7fa;
+  box-sizing: border-box;
+  font-size: .9rem;
+  outline: none;
+  transition: border 0.2s;
 }
 
-#resetForm input[type="email"]:focus {
-    outline: none;
-    border-color: var(--primary-color);
+.input-wrapper input:focus {
+  border: 1.5px solid var(--primary-color);
 }
-#resetForm input::placeholder{
-  font-size: .8rem;
+.input-wrapper input::placeholder{
+  font-weight: normal;
+  font-size: .9rem;
   color: #aaa;
 }
 
@@ -83,34 +102,38 @@ body {background-color: var(--bg-color);}
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s ease;
+    margin-top: 40px;
 }
-
-.btn-primary:hover {
+.btn-primary:active {
     background-color: #1976D2;
 }
 
-/* 로그인 화면으로 돌아가기 */
-.auth-footer {
+
+
+/* 비밀번호 그룹 내 아이콘 배치 */
+.password-container {
     position: relative;
-    margin-top: 20px;
-    padding-top: 20px;
+    width: 100%;
 }
-.auth-footer::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 1px; /* 선의 높이 */
-    width: 100%; /* 너비만큼 선의 길이*/
-    background: #e0e0e0;
+
+/* 입력창 우측에 아이콘이 들어갈 공간 비움 */
+.password-container input {
+  width: 100%;
+  padding: 12px 45px 12px 15px; /* 오른쪽 padding을 충분히 */
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-sizing: border-box;
 }
-.auth-footer a {
-    color: #999;
-    text-decoration: none;
-    font-size: 14px;
-    transition: color 0.2s;
-}
-.auth-footer a:hover {
-    color: var(--primary-color);
-    text-decoration: underline;
+
+/* 비밀번호 아이콘 입력창에 고정 */
+.eye-icon {
+  position: absolute;
+  right: 15px; /* 오른쪽 끝에서 15px 안쪽으로 */
+  top: 50%; /* 세로 중앙 배치 시작 */
+  transform: translateY(-50%); /* 정확한 중앙 정렬 */
+  width: 20px; /* 아이콘 크기 조절 */
+  height: auto;
+  cursor: pointer;
+  z-index: 5; /* input보다 위에 보이게 */
+  opacity: 0.5; /* 기본 투명도 (선택) */
 }
