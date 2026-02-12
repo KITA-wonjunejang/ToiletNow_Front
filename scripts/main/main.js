@@ -125,8 +125,6 @@ kakao.maps.load(() => { //load함수는 전체 파일에서 딱 한 번만 불�
 
     initMap();
 
-    let flag = true;
-
     //gpsBtn 누르면 현재 위치 지도에 표시해주기
     document.querySelector('#gpsBtn').addEventListener('click', async e => {
 
@@ -161,7 +159,7 @@ const initMap = async () => {
     await markToiletJsonByUserLoc();
 
     geocoder = new kakao.maps.services.Geocoder();
-    bounds = new kakao.maps.LatLngBounds();
+    // bounds = new kakao.maps.LatLngBounds();
 };
 
 // ------------------------위도 경도 값 얻는 함수------------------------
@@ -213,12 +211,22 @@ const getToiletJson = async (lat, lon) => {
 
 // 현재 위치 기준 화장실 마킹하기
 const markToiletJsonByUserLoc = async () => {
-    // 값 받아올 때까지 기다려줘야함
-    const [lat, lon] = await currentLatLon();
-    const response = await fetch(`http://localhost:8081/api/toilet/?lat=${lat}&lon=${lon}`); // lat , lon 값 수정하면 거기 근처 정보를 가져와요
-    const json = await response.json();
+    try {
+        // 값 받아올 때까지 기다려줘야함
+        const [lat, lon] = await currentLatLon();
+        const response = await fetch(`http://localhost:8081/api/toilet/?lat=${lat}&lon=${lon}`); // lat , lon 값 수정하면 거기 근처 정보를 가져와요
+        const json = await response.json();
+        displayAllMarker(json, false);
+    }catch (err) {
+        console.log('현재 위치의 화장실 정보를 불러오지 못했습니다.', err, json);
+    }
+};
 
-    displayAllMarker(json, false);
+//-------------------------------------------------------------------
+
+// 버그 수정용
+const bug = (str) => {
+    console.log(str);
 };
 
 // -------------------------------------------------------------------
@@ -306,8 +314,8 @@ const isToiletOpen = (ttime, toptime) => {
 
         try {
             // 3-1. 시간 형식을 ~로 통일
-            toptime = toptime.replace(/-|`/, '~').replace(/시|[시간]/g, ''); // ~로 통일하고 '시' 제거
-
+            toptime = toptime.replace(/-|`||[``]/, '~').replace(/시|[시간]/g, ''); // ~로 통일하고 '시' 제거
+            console.log('가공 후 : ' + toptime);
             // 3-2. 시작시간 종료시간 분리
             const [startStr, endStr] = toptime.split(/∼|~/); // ~가 특수문자인 경우도 있음;;
 
