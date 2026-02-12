@@ -4,6 +4,7 @@
   box-sizing: content-box; /*부트스트랩 box, container 사이즈를 통일시킴*/
   box-sizing: border-box;
   font-weight: 500;
+  word-break: keep-all; /* 한글 줄바꿈 예쁘게 */
 }
 
 .container {
@@ -13,7 +14,7 @@
 }
 
 :root {
-  --blue: #0d6efd;
+  --blue: #0088ff;
 }
 
 body {
@@ -22,7 +23,7 @@ body {
 
 /* 브라우저에서 디폴트로 제공하는 스타일을 제거하여 
 스타일 통일 */
-button {
+input, button {
   appearance: none;          /* 브라우저 기본 스타일 제거 */
   -webkit-appearance: none;
   -moz-appearance: none;
