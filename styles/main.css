@@ -69,6 +69,10 @@ box-shadow: 2px 2px 4px #ccc;
     background-color: #f2f2f2;
 }
 
+#searchByFilter {
+    font-weight: bold;
+}
+
 #regionFilterInput {
 font-size: 1rem;
 padding: 12px 25px;
@@ -91,7 +95,6 @@ padding: 6.5px 10px;
 }
 .btn-primary{
 background: #0088FF;
-font-weight: bold;
 }
 
 /* 별점버튼(button.svgStar)을 클릭했을 때 아이콘(svg) 변경 */

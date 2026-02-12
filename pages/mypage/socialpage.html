@@ -5,13 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>공중화장실 찾기 - 로그인</title>
+  <link rel="stylesheet" href="../../styles/login.css">
   <link rel="stylesheet" href="../../styles/socailpage.css">
 </head>
 
 <body>
   <div class="container">
     <!-- 로그인 전 화면 -->
-    <div id="loginSection" class="login-section">
+    <div id="loginSection" class="login-section hidden">
       <div class="login-box">
         <h1 class="welcome-title">🚻 공중화장실 찾기</h1>
         <p class="description">
@@ -26,7 +27,19 @@
     </div>
 
     <!-- 로그인 후 화면 -->
-    <div id="userSection" class="user-section hidden">
+    <div id="userSection" class="user-section">
+
+      <!-- 로고, 뒤로가기 -->
+      <div class="top-nav">
+          <div class="logo-section">
+              <a href="javascript:history.back()"><img src="../../assets/images/arrow_back.png" alt="뒤로가기"></a>
+
+              <h1>
+                  <a href="/index.html"><img src="../../assets/images/logo2.png" alt="logo"></a>
+              </h1>
+          </div>
+      </div> <!-- 탑 네비 끝 -->
+
       <!-- 환영 인사 -->
       <h1 id="welcomeMessage" class="welcome-message"></h1>
       <p id="userEmail" class="user-email"></p>
@@ -46,9 +59,9 @@
           작성한 후기 확인하기
         </button>
         
-        <button id="resetPwBtn" class="btn btn-reset-pw" onclick="location.href='../login/reset-password.html'">
+        <!-- <button id="resetPwBtn" class="btn btn-reset-pw" onclick="location.href='../login/reset-password.html'">
       비밀번호 변경하기
-      </button>
+      </button> -->
       
       <!-- 연동해제 버튼 -->
         <button id="unlinkAccountBtn" class="btn btn-unlink">

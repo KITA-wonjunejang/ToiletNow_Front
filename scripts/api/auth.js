@@ -80,8 +80,8 @@ onAuthStateChanged(auth, async (user) => {
 
         // UI 업데이트
         if (loginSection && userSection) {
-            loginSection.classList.add('hidden');
-            userSection.classList.remove('hidden');
+            // loginSection.classList.add('hidden');
+            // userSection.classList.remove('hidden');
         }
 
         if (welcomeMessage) welcomeMessage.textContent = `환영합니다, ${user.displayName}님`;
@@ -92,8 +92,8 @@ onAuthStateChanged(auth, async (user) => {
         console.log('🔓 로그아웃 상태');
 
         if (loginSection && userSection) {
-            loginSection.classList.remove('hidden');
-            userSection.classList.add('hidden');
+            // loginSection.classList.remove('hidden');
+            // userSection.classList.add('hidden');
         }
 
     }
@@ -234,6 +234,9 @@ unlinkAccountBtn?.addEventListener('click', async () => {
         } else {
             alert(result.message || '탈퇴 실패');
         }
+
+        // 메인화면으로 이동
+        window.location.href='/index.html';
 
     } catch (error) {
         console.error('❌ 탈퇴 오류:', error);
