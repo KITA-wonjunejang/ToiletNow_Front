@@ -16,9 +16,100 @@ const selectedFilterObj = {
 let currentMarker = null; // 사용자 위치 마커
 // async : 순서를 지켜야할 때
 
+// 🔗 sessionStorage에서 대기중인 화장실 확인
+async function checkPendingToilet() {
+  console.log("🔍 checkPendingToilet 실행됨");
+
+  const pending = sessionStorage.getItem("pendingToilet");
+
+  if (!pending) {
+    console.log("ℹ️ 대기중인 화장실 없음");
+    return;
+  }
+
+  const { toiletId, reviewId } = JSON.parse(pending);
+  console.log("✅ 대기중인 화장실 감지:", { toiletId, reviewId });
+
+  // sessionStorage 클리어
+  sessionStorage.removeItem("pendingToilet");
+
+  try {
+    const response = await fetch(`http://localhost:8081/api/toilet/?lat=${tlat}&lon=${tlon}`);
+    const toilets = await response.json();
+
+    const toilet = toilets.find((t) => t.tid == toiletId);
+    if (!toilet) return;
+
+    if (!toilet) {
+      console.error("❌ 화장실을 찾을 수 없습니다:", toiletId);
+      alert("화장실 정보를 찾을 수 없습니다.");
+      return;
+    }
+
+    console.log("✅ 화장실 찾음:", toilet.tname);
+
+    // DOM이 완전히 로드될 때까지 대기
+    const canvasContent = document.querySelector("#canvasContent");
+    console.log("📦 canvasContent:", canvasContent ? "존재" : "없음");
+
+    if (!canvasContent) {
+      console.error("❌ canvasContent를 찾을 수 없습니다");
+      alert("오프캔버스 요소를 찾을 수 없습니다.");
+      return;
+    }
+
+    console.log("🔄 오프캔버스 생성 중...");
+    canvasContent.innerHTML = detailSlide(toilet);
+
+    const myOffcanvas = document.getElementById("toiletDetailCanvas");
+    console.log("📦 myOffcanvas:", myOffcanvas ? "존재" : "없음");
+
+    if (!myOffcanvas) {
+      console.error("❌ toiletDetailCanvas를 찾을 수 없습니다");
+      alert("오프캔버스를 찾을 수 없습니다.");
+      return;
+    }
+
+    console.log("🔄 오프캔버스 열기 시작...");
+    const bsOffcanvas = new bootstrap.Offcanvas(myOffcanvas);
+    bsOffcanvas.show();
+    console.log("✅ show() 호출 완료");
+
+    myOffcanvas.addEventListener(
+      "shown.bs.offcanvas",
+      async function () {
+        console.log("✅ 오프캔버스 열림 완료");
+
+        const userInfo = getLoginInfo();
+        const currentUserId = userInfo ? userInfo.userId : null;
+        console.log("👤 사용자 ID:", currentUserId);
+
+        console.log("🔄 리뷰 초기화 중...");
+        await initToiletReviewPage(toiletId, currentUserId);
+        console.log("✅ 리뷰 초기화 완료");
+
+        setTimeout(() => {
+          const targetReview = document.getElementById(`review-${reviewId}`);
+          console.log("📍 대상 리뷰:", targetReview ? "찾음" : "못찾음");
+
+          if (targetReview) {
+            console.log("🎯 스크롤 시작");
+            targetReview.scrollIntoView({ behavior: "smooth", block: "center" });
+            targetReview.classList.add("highlight");
+            setTimeout(() => targetReview.classList.remove("highlight"), 2000);
+          }
+        }, 500);
+      },
+      { once: true },
+    );
+  } catch (error) {
+    console.error("❌ 에러:", error);
+    alert("오류가 발생했습니다: " + error.message);
+  }
+}
+
 window.onload = async () => {
   renderMain(); // 메인페이지 렌더링
-
   // 지역명 검색 필터
   // regionFilterInput에서 입력값 가져오기 -> 구, 동
   document.querySelector("#regionFilterInput").addEventListener("keyup", async (e) => {
@@ -120,6 +211,7 @@ kakao.maps.load(() => {
   //load함수는 전체 파일에서 딱 한 번만 불러오기!!
 
   initMap();
+  checkPendingToilet();
 
   //gpsBtn 누르면 현재 위치 지도에 표시해주기
   document.querySelector("#gpsBtn").addEventListener("click", async (e) => {

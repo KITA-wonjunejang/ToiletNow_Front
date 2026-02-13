@@ -178,7 +178,35 @@ function renderMyReviews(apiReviews, containerId = "reviewList", currentUserId =
     .map((review) => createMyReviewCard(review, currentUserId))
     .join("");
 
+  // 클릭 이벤트 추가
+  addReviewCardClickEvents();
+
   console.log("✅ MyReview 렌더링 완료:", reviewsForDisplay.length, "개");
+}
+
+// ============================================
+// 👤 사용자 이름 표시 (my-review 페이지용)
+// ============================================
+function displayUserName() {
+  const userNameElement = document.getElementById("userName");
+  if (!userNameElement) return;
+
+  // localStorage에서 loginInfo 가져오기
+  const loginInfo = localStorage.getItem("loginInfo");
+  let displayName = "사용자";
+
+  if (loginInfo) {
+    try {
+      const userData = JSON.parse(loginInfo);
+      displayName = userData.userName || userData.uname || userData.unickname || "사용자";
+      console.log("👤 사용자 정보 (localStorage):", userData);
+    } catch (e) {
+      console.error("사용자 정보 파싱 실패:", e);
+    }
+  }
+
+  userNameElement.textContent = displayName;
+  console.log("✅ 사용자 이름 설정:", displayName);
 }
 
 function createMyReviewCard(review, currentUserId = null) {
@@ -187,7 +215,7 @@ function createMyReviewCard(review, currentUserId = null) {
   const cardId = `review-${review.id}`;
 
   const cardContent = `
-    <div class="review-card ${myReviewClass}" id="${cardId}" data-review-id="${review.id}">
+    <div class="review-card ${myReviewClass}" id="${cardId}" data-review-id="${review.id}" data-toilet-id="${review.toiletId}">
       <div class="review-header">
         <div class="user-avatar">
           <i class="bi bi-person"></i>
@@ -206,8 +234,36 @@ function createMyReviewCard(review, currentUserId = null) {
     </div>
   `;
 
-  // 상세페이지로 이동하면서 해당 리뷰 위치로 스크롤
-  return `<a href="../main/detail-slide.html?toiletId=${review.toiletId}#review-${review.id}" class="review-card-link">${cardContent}</a>`;
+  return `<div class="review-card-link" style="cursor: pointer;">${cardContent}</div>`;
+}
+
+function addReviewCardClickEvents() {
+  document.querySelectorAll(".review-card-link").forEach((link) => {
+    link.addEventListener("click", async function (e) {
+      e.preventDefault();
+      const reviewCard = this.querySelector(".review-card");
+      const toiletId = reviewCard.dataset.toiletId;
+      const reviewId = reviewCard.dataset.reviewId;
+
+      console.log("🔄 클릭한 리뷰:", { toiletId, reviewId });
+
+      // sessionStorage에 저장
+      sessionStorage.setItem(
+        "pendingToilet",
+        JSON.stringify({
+          toiletId: toiletId,
+          reviewId: reviewId,
+          tlat: tlat,
+          tlon: tlon,
+        }),
+      );
+
+      console.log("✅ sessionStorage에 저장 완료");
+
+      // index.html로 이동
+      window.location.href = `../../index.html`;
+    });
+  });
 }
 
 // ============================================

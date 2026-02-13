@@ -26,7 +26,7 @@ body {
 
 /* 뒤로가기 버튼 */
 .top-nav {
-    width: 100%;
+  width: 100%;
 }
 
 /* Page Title */
@@ -37,6 +37,11 @@ body {
   font-weight: 700;
 }
 
+.page-title #userName {
+  font-weight: bold; /* 또는 부모가 700이면 700 */
+  font-family: inherit;
+  display: inline-block;
+}
 
 /* Review List */
 
@@ -71,7 +76,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #A8B6C9;
+  color: #a8b6c9;
   font-size: 20px;
   flex-shrink: 0;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
@@ -119,7 +124,7 @@ body {
 }
 
 .review-content {
-  font-size: .9rem;
+  font-size: 0.9rem;
   color: var(--text-dark);
   line-height: 1.5;
   padding-left: 52px;
@@ -240,7 +245,7 @@ body {
   }
 }
 /* Review Form Wrapper */
-  /*.review-form-wrapper {
+/*.review-form-wrapper {
 padding: 0 16px 24px; /* 좌우 여백 
 }*/
 
@@ -261,7 +266,7 @@ padding: 0 16px 24px; /* 좌우 여백
   justify-content: space-between;
   margin-bottom: 10px;
   background: #f8f9fa;
-  padding: .8rem;
+  padding: 0.8rem;
   border-radius: 12px;
 }
 
@@ -285,7 +290,7 @@ padding: 0 16px 24px; /* 좌우 여백
 }
 
 .rating-label {
-  font-size: .9rem;
+  font-size: 0.9rem;
   color: var(--text-gray);
   font-weight: 500;
 }
@@ -302,7 +307,7 @@ padding: 0 16px 24px; /* 좌우 여백
   padding: 12px;
   border: 1px solid #e0e0e0;
   border-radius: 12px;
-  font-size: .9rem;
+  font-size: 0.9rem;
   font-family: inherit;
   resize: vertical;
   background: white;
@@ -310,7 +315,7 @@ padding: 0 16px 24px; /* 좌우 여백
 }
 
 .review-textarea::placeholder {
-  font-size: .9rem;
+  font-size: 0.9rem;
   color: #aaa;
 }
 

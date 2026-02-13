@@ -57,7 +57,22 @@ if (typeof window !== "undefined") {
       // 사용자 이름 설정
       const userNameElement = document.getElementById("userName");
       if (userNameElement) {
-        userNameElement.textContent = userInfo.uname || userInfo.unickname || "사용자";
+        // localStorage의 user 키에서 사용자 이름 찾기
+        const userData = localStorage.getItem("user");
+        let displayName = "사용자";
+
+        if (userData) {
+          try {
+            const user = JSON.parse(userData);
+            displayName = user.uname || user.unickname || user.uemail || "사용자";
+            console.log("👤 사용자 정보:", user);
+            console.log("✅ 표시 이름:", displayName);
+          } catch (e) {
+            console.error("user 데이터 파싱 실패:", e);
+          }
+        }
+
+        userNameElement.textContent = displayName;
       }
 
       try {
