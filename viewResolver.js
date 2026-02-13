@@ -1,63 +1,80 @@
+// 전역 변수로 모달 객체 선언 (페이지 로드 시 초기화 필요)
+let logoutConfirmModal, logoutSuccessModal;
+let deleteConfirmModal, deleteSuccessModal;
 
+document.addEventListener("DOMContentLoaded", () => {
+  // HTML에 작성된 ID를 기준으로 모달 객체 생성
+  logoutConfirmModal = new bootstrap.Modal(document.getElementById('logoutConfirmModal'));
+  logoutSuccessModal = new bootstrap.Modal(document.getElementById('logoutSuccessModal'));
+  deleteConfirmModal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+  deleteSuccessModal = new bootstrap.Modal(document.getElementById('deleteSuccessModal'));
 
+  // 완료 모달 닫힐 때 이동 설정
+  document.getElementById('logoutSuccessModal').addEventListener('hidden.bs.modal', () => location.href = "index.html");
+  document.getElementById('deleteSuccessModal').addEventListener('hidden.bs.modal', () => location.href = "index.html");
+});
 
-// 1. 함수를 window에 등록하여 HTML에서 접근 가능하게 함
+// 1. 로그아웃 함수
 window.handleLogout = function (event) {
-  // 인라인 onclick에서 event를 넘겨주지 않아도 브라우저의 window.event를 참조할 수 있게 처리
   const e = event || window.event;
   if (e) e.preventDefault();
 
-  if (!confirm("로그아웃 하시겠습니까?")) return;
+  // 브라우저 confirm 대신 커스텀 확인 모달 띄우기
+  logoutConfirmModal.show();
 
-  fetch("http://127.0.0.1:8081/api/common/logout", {
-    method: "POST",
-  })
-    .then(res => res.json())
-    .then(data => {
-      // 서버에서 success: true를 주거나, 정상 응답이면 로컬 정보 삭제
-      localStorage.removeItem("user");
-      console.log("로컬 스토리지 삭제 완료");
-      alert("로그아웃 되었습니다.");
-      window.location.href = "index.html";
+  // 모달 안의 '네' 버튼 클릭 이벤트 (한 번만 실행되도록 처리)
+  document.getElementById('btnConfirmLogout').onclick = function () {
+    logoutConfirmModal.hide();
+
+    fetch("http://127.0.0.1:8081/api/common/logout", {
+      method: "POST",
+      credentials: "include" // 세션 처리를 위해 추가 권장
     })
-    .catch(err => {
-      console.error(err);
-      // 서버 에러가 나더라도 클라이언트 로컬 스토리지는 지워주는 것이 사용자 경험에 좋습니다.
-      localStorage.removeItem("user");
-      window.location.href = "index.html";
-    });
+      .then(() => {
+        localStorage.removeItem("user");
+        logoutSuccessModal.show(); // 성공 완료 모달
+        location.href = "/index.html";
+      })
+      .catch(err => {
+        console.error(err);
+        localStorage.removeItem("user");
+      });
+  };
+
 };
 
+// 2. 회원탈퇴 함수
 window.deleteUser = function (event) {
-  // 인라인 onclick에서 event를 넘겨주지 않아도 브라우저의 window.event를 참조할 수 있게 처리
   const e = event || window.event;
   if (e) e.preventDefault();
 
-  if (!confirm("회원 탈퇴를 하시겠습니까?")) return;
+  // 커스텀 확인 모달 띄우기
+  deleteConfirmModal.show();
 
-  fetch("http://127.0.0.1:8081/api/common/delete-user", {
-    method: "DELETE",
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    credentials: 'include',
+  document.getElementById('btnConfirmDelete').onclick = function () {
+    deleteConfirmModal.hide();
 
-  })
-    .then(res => res.json())
-    .then(data => {
-      // 서버에서 success: true를 주거나, 정상 응답이면 로컬 정보 삭제
-      localStorage.removeItem("user");
-      console.log("로컬 스토리지 삭제 완료");
-      alert("회원탈퇴가 되었습니다.");
-      window.location.href = "index.html";
+    fetch("http://127.0.0.1:8081/api/common/delete-user", {
+      method: "DELETE",
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
     })
-    .catch(err => {
-      console.error(err);
-      // 서버 에러가 나더라도 클라이언트 로컬 스토리지는 지워주는 것이 사용자 경험에 좋습니다.
-      localStorage.removeItem("user");
-      window.location.href = "index.html";
-    });
+      .then(res => {
+        if (res.ok) {
+          localStorage.removeItem("user");
+          deleteSuccessModal.show(); // 성공 완료 모달
+          location.href = "/index.html";
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        localStorage.removeItem("user");
+      });
+  };
 };
+
+// 아래 document.querySelector("#mypage").addEventListener 부분은 
+// 요청하신 대로 절대 건드리지 마세요. (그대로 두시면 됩니다.)
 
 
 document.querySelector("#mypage").addEventListener("click", (e) => {
@@ -102,16 +119,16 @@ document.querySelector("#mypage").addEventListener("click", (e) => {
   } else if (user != null && user.ussocial == "Y") {
     window.location.href = "./pages/mypage/socialpage.html";
   } else if (user != null && user.ussocial == "N") {
-      // 모든 요소를 감싸는 div 추가함
-      mypageView.innerHTML = `
+    // 모든 요소를 감싸는 div 추가함
+    mypageView.innerHTML = `
                             <div class="d-flex flex-column h-100">
 
                               <div class="text-center" style="margin-bottom: 2rem;">
                                 <h3 style="color: #0088FF; font-weight: bold; margin-bottom: 5px;">
-                                  ${user.usname || '사용자'}님, 환영합니다!
+                                  ${user.uname}님, 환영합니다!
                                 </h3>
                                 <p style="color: #999; font-size: 0.9rem; margin: 0;">
-                                  ${user.usemail ||'email@email.com'}
+                                  ${user.uemail}
                                 </p>
                               </div>
 
@@ -151,13 +168,14 @@ document.querySelector("#mypage").addEventListener("click", (e) => {
                                 </a>
                               </div>
                             
-                              <div onclick="handleLogout()" class="d-flex mt-3"
+                              <div class="d-flex mt-3"
                                 style="
                                   justify-content: center;
                                   align-items: center;
                                   margin-top: auto; "
                               >
                                 <a
+                                  onclick="handleLogout()"
                                   style="
                                     text-decoration: none;
                                     width: 40%;
@@ -174,7 +192,7 @@ document.querySelector("#mypage").addEventListener("click", (e) => {
                                   |
                                 </span>
 
-                                <a href="#"
+                                <a onclick="deleteUser()"
                                   style=";
                                     text-decoration: none;
                                     width: 40%;
@@ -190,6 +208,6 @@ document.querySelector("#mypage").addEventListener("click", (e) => {
                               </div>
 
                             </div>`;
-                            // 비밀번호 변경하기는 리뷰보기를 그대로 복붙해서 a 필요 없으면 태그 바꿔야 됨
+    // 비밀번호 변경하기는 리뷰보기를 그대로 복붙해서 a 필요 없으면 태그 바꿔야 됨
   }
 });

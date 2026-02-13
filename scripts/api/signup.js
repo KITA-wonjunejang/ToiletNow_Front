@@ -94,6 +94,12 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('checkEmailBtn').addEventListener('click', async () => {
     const emailValue = uEmail.value.trim();
 
+    if (uEmail.value.includes("gmail.com")) {
+      alert("구글 이메일은 구글로 가입하기 버튼을 눌러주세요");
+      Checked = false;
+      return;
+    }
+
     if (!emailValue.includes('@')) {
       emailCheckMsg.textContent = "올바른 이메일 형식을 입력하세요.";
       emailCheckMsg.style.color = "red";
@@ -156,12 +162,11 @@ document.addEventListener('DOMContentLoaded', () => {
   signupForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    // 이름 제한
+    // --- 기존 유효성 검사 (로직 그대로 유지) ---
     const uNameEl = document.getElementById('uName');
     const uname = (uNameEl?.value || "").trim();
     if (uname.length < 2) return alert("이름은 2자 이상 입력해주세요.");
 
-    // 비밀번호 제한
     const pwRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
     if (!pwRegex.test(uPassword.value)) {
       return alert("비밀번호는 8자 이상의 문자, 숫자, 특수문자 조합이어야 합니다.");
@@ -170,39 +175,55 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!isEmailChecked) return alert("이메일 중복 체크를 완료해주세요.");
     if (!checkPasswordMatch()) return alert("비밀번호 확인이 일치하지 않습니다.");
 
-    // 약관 체크 
     const agree = document.getElementById('agreeTerms');
     if (agree && !agree.checked) return alert("약관에 동의해주세요.");
+    // ------------------------------------------
 
-    const userData = {
-      uemail: uEmail.value.trim(),
-      uname,
-      upassword: uPassword.value
-    };
+    // [추가] 1. 질문 모달 띄우기
+    const signupConfirmModal = new bootstrap.Modal(document.getElementById('signupConfirmModal'));
+    signupConfirmModal.show();
 
-    try {
-      const { ok, status, json, raw, url } = await fetchJsonWithFallback("/api/common/signup", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(userData)
-      });
+    // [추가] 2. 모달 내 '네' 버튼 클릭 시 기존 Fetch 로직 실행
+    document.getElementById('btnConfirmSignup').onclick = async () => {
+      signupConfirmModal.hide();
 
-      console.log("✅ signup URL:", url, "status:", status, "json:", json);
+      const userData = {
+        uemail: uEmail.value.trim(),
+        uname,
+        upassword: uPassword.value
+      };
 
-      if (ok && json?.success) {
-        alert("회원가입 성공!");
-        //  메인페이지로 이동  
-        window.location.href = "/index.html";
-      } else {
-        alert(json?.message || "회원가입에 실패했습니다.");
-        console.warn("⚠️ 서버 응답 원문:", raw);
+      try {
+        const { ok, status, json, raw, url } = await fetchJsonWithFallback("/api/common/signup", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(userData)
+        });
+
+        console.log("✅ signup URL:", url, "status:", status, "json:", json);
+
+        if (ok && json?.success) {
+          // [수정] 성공 시 alert 대신 성공 모달 실행
+          const signupSuccessModal = new bootstrap.Modal(document.getElementById('signupSuccessModal'));
+          signupSuccessModal.show();
+
+          // [추가] 성공 모달 닫힐 때 인덱스로 이동
+          document.getElementById('signupSuccessModal').addEventListener('hidden.bs.modal', () => {
+            window.location.href = "/index.html";
+          });
+        } else {
+          alert(json?.message || "회원가입에 실패했습니다.");
+          console.warn("⚠️ 서버 응답 원문:", raw);
+        }
+      } catch (error) {
+        console.error("❌ signup 실패:", error);
+        alert(error.message);
       }
-    } catch (error) {
-      console.error("❌ signup 실패:", error);
-      alert(error.message);
-    }
+    };
   });
 });
+
+

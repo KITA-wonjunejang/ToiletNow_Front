@@ -1,8 +1,8 @@
 :root {
     --main-blue: #0088FF;
     --bg-white: #FFFFFF;
-    --text-dark: #1A1A1A;
-    --text-gray: #718096;
+    --text-dark: #000;
+    --text-gray: #999;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0;}

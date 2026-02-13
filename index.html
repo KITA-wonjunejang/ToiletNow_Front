@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./styles/base.css" />
   <link rel="stylesheet" href="./styles/main.css" />
   <link rel="stylesheet" href="./styles/header.css" />
+  <link rel="stylesheet" href="./styles/detail-slide.css">
   <!-- script -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
@@ -26,7 +27,7 @@
   <script defer type="module" src="./viewResolver.js"></script>
   <script type="text/javascript"
     src="http://dapi.kakao.com/v2/maps/sdk.js?appkey=eacba0c7e1b19adaa0c7d21da34154fe&autoload=false&libraries=clusterer,services"></script>
-    
+
 <body>
   <!-- wrapper -->
   <div class="vh-100 d-flex flex-column position-relative">
@@ -104,11 +105,68 @@
       </svg>
     </div>
   </div>
-   <div class="offcanvas offcanvas-bottom h-75" tabindex="-1" id="toiletDetailCanvas"
+  <div class="offcanvas offcanvas-bottom h-75" tabindex="-1" id="toiletDetailCanvas"
     aria-labelledby="offcanvasBottomLabel" style="border-top-left-radius: 20px; border-top-right-radius: 20px;">
     <div class="offcanvas-body" id="canvasContent" style="padding: 0;">
     </div>
   </div>
+
+  <div class="modal fade" id="logoutConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <p class="modal_con">로그아웃 하시겠습니까?</p>
+        </div>
+        <div class="modal_btn_group">
+          <button type="button" class="modal_btn no_btn" data-bs-dismiss="modal">아니요</button>
+          <button type="button" class="modal_btn yes_btn" id="btnConfirmLogout">네</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="logoutSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <p class="modal_con mb-0">로그아웃 되었습니다.</p>
+        </div>
+        <div class="modal_btn_group">
+          <button type="button" class="modal_btn yes_btn w-100" data-bs-dismiss="modal">확인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center p-4">
+          <p class="modal_con mb-0">정말 회원 탈퇴하시겠습니까?<br>
+            <span style="font-size: 0.8rem; color: #FF3B30;">이 작업은 되돌릴 수 없습니다.</span>
+          </p>
+        </div>
+        <div class="modal_btn_group d-flex">
+          <button type="button" class="modal_btn no_btn flex-fill" data-bs-dismiss="modal">아니요</button>
+          <button type="button" class="modal_btn yes_btn flex-fill" id="btnConfirmDelete">네</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="deleteSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center p-4">
+          <p class="modal_con mb-0">회원탈퇴가 완료되었습니다.</p>
+        </div>
+        <div class="modal_btn_group">
+          <button type="button" class="modal_btn yes_btn w-100" data-bs-dismiss="modal">확인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 
 </html>

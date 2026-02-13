@@ -34,6 +34,9 @@ document.addEventListener("DOMContentLoaded", () => {
         loginForm.addEventListener("submit", async (e) => {
             e.preventDefault();
 
+            const loginSuccessModal = document.querySelector("#loginSuccessModal");
+            const loginModal = new bootstrap.Modal(loginSuccessModal);
+
             const uemail = emailInput.value.trim();
             const upassword = passwordInput.value;
 
@@ -66,10 +69,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // 선택: 화면에서 쓸 최소 정보 저장 (세션이 진짜 로그인 유지)
                 localStorage.setItem("user", JSON.stringify(user));
+                loginModal.show();
 
-                alert(`반갑습니다, ${user.uemail}님!`);
+                const confirmBtn = document.querySelector(".yes_btn"); // HTML의 확인 버튼 클래스명 확인
+                confirmBtn.addEventListener('click', () => {
+                    location.href = "../../index.html";
+                });
 
-                location.href = "../../index.html";
             } catch (error) {
                 console.error("Login error:", error);
                 alert("서버 연결에 실패했습니다.");
