@@ -513,7 +513,7 @@ const clearAll = () => {
 // };
 
 // 길찾기에 쓸 사용자 위치값
-const [lat, lon] = await currentLatLon();
+const [lat, lon] = await getPosition();
 
 // 마커 클릭시 상세정보 보기
 const detailSlide = (toilet) => {
