@@ -25,6 +25,8 @@ color: #999999;
 }
 
 #gpsBtn {
+width: 52px;
+height: 52px;
 bottom: 35px;
 right: 25px;
 z-index: 99;
