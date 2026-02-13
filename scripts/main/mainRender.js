@@ -1,6 +1,6 @@
 let isLogin = false;
 
-function renderMain() {
+export default function renderMain() {
 
     //[메뉴 사이드바]
     //열기
