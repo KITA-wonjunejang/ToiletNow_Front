@@ -34,11 +34,15 @@ async function checkPendingToilet() {
   sessionStorage.removeItem("pendingToilet");
 
   try {
-    const response = await fetch(`http://localhost:8081/api/toilet/?lat=${tlat}&lon=${tlon}`);
+    console.log("🔄 화장실 정보 가져오는 중...");
+    const [lat, lon] = await currentLatLon();
+    console.log("📍 현재 위치:", { lat, lon });
+
+    const response = await fetch(`http://localhost:8081/api/toilet/?lat=${lat}&lon=${lon}`);
     const toilets = await response.json();
+    console.log("🚽 받아온 화장실 개수:", toilets.length);
 
     const toilet = toilets.find((t) => t.tid == toiletId);
-    if (!toilet) return;
 
     if (!toilet) {
       console.error("❌ 화장실을 찾을 수 없습니다:", toiletId);
@@ -264,7 +268,10 @@ const currentLatLon = () => {
       (position) => {
         resolve([position.coords.latitude, position.coords.longitude]);
       },
-      (error) => reject(error),
+      (error) =>{
+        console.log('🌍 위치 권한이 거부되었습니다.', error);
+        reject(error); // error 그대로 전달
+      }
     );
   });
 };
