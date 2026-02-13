@@ -7,12 +7,13 @@ let bounds; // 지도를 재설정할 범위정보
 let markers = []; // 마커를 저장하는 배열
 let infowindows = []; // 인포윈도우 저장하는 배열
 const selectedFilterObj = {
-  별점: false,
+  "별점": false,
   "기저귀 교환대": false,
-  안심: false,
-  장애인용: false,
+  "안심": false,
+  "장애인용": false,
 };
-let hasCurrMarker = false;
+// let hasCurrMarker = false;
+let currentMarker = null; // 사용자 위치 마커
 // async : 순서를 지켜야할 때
 
 // 🔗 sessionStorage에서 대기중인 화장실 확인
@@ -150,16 +151,17 @@ window.onload = async () => {
       const state = node.nextElementSibling.textContent.trim(); // 클릭한 버튼 명칭(ex. 별점, 안심) = 객체 key
       selectedFilterObj[state] = node.checked; // 체크 여부를 value값으로 넣어줌
     });
-
-    // 필터 버튼 조회하면서
-    // 각 버튼의 값이 true이면 해당 json의 값이 "Y"인 것
     // 선택한 필터만
     const trueFilters = Object.keys(selectedFilterObj).filter((key) => selectedFilterObj[key]);
 
-    // 지역 검색했으면 지역명으로 지도 출력
-    // 안했으면 현재 위치 기준으로 지도 출력
+    // ✅ 필터 없으면 바로 종료 (제일 먼저!)
+    if (trueFilters.length == 0) return;
+
     try {
       let lat, lon;
+
+      // 지역 검색했으면 지역명으로 지도 출력
+      // 안했으면 현재 위치 기준으로 지도 출력
       if (regionInput != null) {
         // 해당 위치의 json 값 받아오기
         [lat, lon] = await regionLatLon(regionInput);
@@ -171,9 +173,9 @@ window.onload = async () => {
 
       // 필터링
       const filterMap = {
-        안심: (item) => item.talarm === "Y" && item.tcctv === "Y",
-        장애인용: (item) => item.tdisabled === "Y",
-        "기저귀 교환대": (item) => item.tbaby === "Y",
+       "안심": (item) => item.talarm === "Y" && item.tcctv === "Y",
+        "장애인용": (item) => item.tdisabled === "Y",
+        "기저귀 교환대": (item) => item.tdiaper === "Y",
       };
 
       // ⭐ 실제 필터는 별점 제외
@@ -183,8 +185,9 @@ window.onload = async () => {
         activeFilters.every((filter) => filterMap[filter](item)),
       );
 
-      // allfiltered : 필터링 거친 json들
+      console.log(json);
 
+      // allfiltered : 필터링 거친 json들
       if (allfiltered.length > 0) {
         displayAllMarker(
           allfiltered,
@@ -200,6 +203,7 @@ window.onload = async () => {
       console.log("정보를 불러올 수 없습니다.", err);
     }
   }); //필터 버튼 클릭
+  
 };
 
 // 맵 관련 함수들은 여기서 실행
@@ -219,9 +223,11 @@ kakao.maps.load(() => {
       node.checked = false; // 모두 다 체크 해제되게
     });
 
-    await markToiletJsonByUserLoc();
-    currentLoc();
+    await currentLoc(); // 사용자의 현재 위치 마커
+    await markToiletJsonByUserLoc(); // 사용자 위치 주변 화장실 마커들 찍기
   });
+
+  // 현재 위치랑 맵에서 이동한 위치랑 다르면
 });
 
 // SDK 로드 완료 후 실행해야 함.로드 전에 접근하면 undefined 뜸.
@@ -298,13 +304,6 @@ const markToiletJsonByUserLoc = async () => {
   }
 };
 
-//-------------------------------------------------------------------
-
-// 버그 수정용
-const bug = (str) => {
-  console.log(str);
-};
-
 // -------------------------------------------------------------------
 
 // 현재 위치에 마커 찍기
@@ -336,8 +335,12 @@ const displayMarker = (locPosition) => {
 
   // 마커 이미지를 생성합니다
   var markerImage = new kakao.maps.MarkerImage(imageSrc, imageSize);
-
-  const marker = new kakao.maps.Marker({
+  
+  if(currentMarker!=null) {
+    currentMarker.setMap(null);
+  }
+  
+  currentMarker = new kakao.maps.Marker({
     map: map,
     position: locPosition,
     image: markerImage,
@@ -349,10 +352,9 @@ const displayMarker = (locPosition) => {
 
   //   infowindow.open(map, marker);
 
-  // 지도 중심을 부드럽게 이동시킵니다
-  // 만약 이동할 거리가 지도 화면보다 크면 부드러운 효과 없이 이동합니다
-  map.panTo(locPosition);
-  hasCurrMarker = true;
+    // 지도 중심을 부드럽게 이동시킵니다
+    // 만약 이동할 거리가 지도 화면보다 크면 부드러운 효과 없이 이동합니다
+    map.panTo(locPosition);
 };
 
 // 마커 제거하는 함수
@@ -434,66 +436,68 @@ const averageFetch = async (tid) => {
 // 마커 여러개 (1km 반경 화장실 출력)
 // hasRateFilter : boolean값.
 const displayAllMarker = async (json, hasRateFilter) => {
-  // 기존 마커 제거
-  clearAll();
 
-  // bounds 초기화
-  // bounds = new kakao.maps.LatLngBounds();
+    // 기존 마커 제거
+    clearAll();
 
-  try {
-    for (const j of json) {
-      // 마커 이미지의 이미지 크기 입니다
-      var imageSize = new kakao.maps.Size(40, 40);
+    // bounds 초기화
+    // bounds = new kakao.maps.LatLngBounds();
 
-      // 마커 이미지를 생성합니다
-      var markerImage = new kakao.maps.MarkerImage(
-        // 개방 여부에 따라 다르게 렌더링
-        isToiletOpen(j.ttime, j.toptime)
-          ? "../../assets/images/openMarker.png"
-          : "../../assets/images/closeMarker.png",
-        imageSize,
-      );
+    try {
+        for (const j of json) {
 
-      // 마커를 생성합니다
-      const marker = new kakao.maps.Marker({
-        map: map, // 마커를 표시할 지도
-        position: new kakao.maps.LatLng(j.tlat, j.tlot), // 마커를 표시할 위치
-        title: j.tname, // 마커의 타이틀, 마커에 마우스를 올리면 타이틀이 표시됩니다
-        image: markerImage, // 마커 이미지
-        clickable: true, // 클릭이벤트 설정
-      });
+            // 마커 이미지의 이미지 크기 입니다
+            var imageSize = new kakao.maps.Size(40, 40);
 
-      // 클릭 이벤트
-      kakao.maps.event.addListener(marker, "click", function () {
-        document.querySelector("#canvasContent").innerHTML = detailSlide(j);
-        // console.log("클릭클릭");
-        const myOffcanvas = document.getElementById("toiletDetailCanvas");
-        const bsOffcanvas = new bootstrap.Offcanvas(myOffcanvas);
-        bsOffcanvas.show();
+            // 마커 이미지를 생성합니다    
+            var markerImage = new kakao.maps.MarkerImage(
+                // 개방 여부에 따라 다르게 렌더링
+                isToiletOpen(j.ttime, j.toptime)
+                    ? "../../assets/images/openMarker.png"
+                    : "../../assets/images/closeMarker.png",
+                imageSize
+            );
 
-        myOffcanvas.addEventListener(
-          "shown.bs.offcanvas",
-          async function () {
-            // 로그인 정보 가져오기
-            const userInfo = getLoginInfo();
-            const currentUserId = userInfo ? userInfo.userId : null;
+            // 마커를 생성합니다
+            const marker = new kakao.maps.Marker({
+                map: map, // 마커를 표시할 지도
+                position: new kakao.maps.LatLng(j.tlat, j.tlot), // 마커를 표시할 위치
+                title: j.tname,// 마커의 타이틀, 마커에 마우스를 올리면 타이틀이 표시됩니다
+                image: markerImage, // 마커 이미지 
+                clickable: true // 클릭이벤트 설정
+            });
 
-            // 리뷰 시스템 초기화
-            await initToiletReviewPage(j.tid, currentUserId);
-          },
-          { once: true },
-        ); // once: true로 이벤트 한 번만 실행
-      });
+            // 클릭 이벤트
+            kakao.maps.event.addListener(marker, "click", function () {
+              document.querySelector("#canvasContent").innerHTML = detailSlide(j);
+              // console.log("클릭클릭");
+              const myOffcanvas = document.getElementById("toiletDetailCanvas");
+              const bsOffcanvas = new bootstrap.Offcanvas(myOffcanvas);
+              bsOffcanvas.show();
 
-      // 배열에 저장
-      markers.push(marker);
+              myOffcanvas.addEventListener(
+                "shown.bs.offcanvas",
+                async function () {
+                  // 로그인 정보 가져오기
+                  const userInfo = getLoginInfo();
+                  const currentUserId = userInfo ? userInfo.userId : null;
 
-      // 별점 정보
-      const reviewInfo = await averageFetch(j.tid);
-      const avgRate = reviewInfo.data.averageRating.toFixed(1);
+                  // 리뷰 시스템 초기화
+                  await initToiletReviewPage(j.tid, currentUserId);
+                },
+                { once: true },
+              ); // once: true로 이벤트 한 번만 실행
+            });
 
-      // 별점 말풍선
-      let content = `
+            // 배열에 저장
+            markers.push(marker);
+
+            // 별점 정보
+            const reviewInfo = await averageFetch(j.tid);
+            const avgRate = reviewInfo.data.averageRating.toFixed(1);
+
+            // 별점 말풍선
+            let content = `
                 <div class='starOverlay'>
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
                         <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
@@ -526,13 +530,13 @@ const displayAllMarker = async (json, hasRateFilter) => {
 };
 
 // 마커 클릭시 상세정보 보기
+// 마커 클릭시 상세정보 보기
 const detailSlide = (toilet) => {
+
   // ttime => 상시,  / toptime => 시간
   console.log(toilet);
-  const time = isToiletOpen(toilet.ttime, toilet.toptime)
-    ? toilet.ttime == "상시"
-      ? toilet.ttime
-      : toilet.toptime
+  const time = isToiletOpen(toilet.ttime, toilet.toptime) ? toilet.ttime == "상시"
+    ? toilet.ttime : toilet.toptime
     : "개방 안함";
 
   let str = "";
@@ -585,7 +589,7 @@ const detailSlide = (toilet) => {
   }
 
   return `
-      <div class="container" style="padding: 0; position: relative;">
+    <div style="padding: 0; position: relative;">
     <!-- 슬라이드 화면 영역 -->
     <div class="detail-container mx-auto shadow-sm" id="detailSlide" style="
           border-radius: 20px 20px 0 0;
@@ -630,7 +634,7 @@ const detailSlide = (toilet) => {
 
           <!-- 개방 정보 -->
           <div class="open-info">
-            <p class="fw-bold" style="font-size: 0.8em; color: #999">운영 시간</p>
+            <p class="fw-bold" style="font-size: 0.8em; color: #999">개방 시간</p>
 
             <p id="openingHours" class="fw-bold" style="font-size: 1.1em">${time}</p>
 
@@ -663,9 +667,9 @@ const detailSlide = (toilet) => {
           <div id="toiletReviewList" class="review-list"></div>
         </div>
         <div class="d-flex justify-content-center">
-          <button class="btn btn-find-road fw-bold" style="border-radius: 15px; width: 100%; height: 60px">
+          <a href="https://map.kakao.com/link/map/${toilet.tname},${toilet.tlat},${toilet.tlot}" target="_blanck" class="btn btn-find-road fw-bold" style="border-radius: 15px; width: 100%; height: 60px">
             길찾기
-          </button>
+          </a>
         </div>
       </div>
       <!-- 화장실 정보 끝 -->

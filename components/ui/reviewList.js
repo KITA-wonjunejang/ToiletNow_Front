@@ -222,7 +222,7 @@ function createMyReviewCard(review, currentUserId = null) {
         </div>
         <div class="user-info">
           <div class="user-name-row">
-            <span class="review-time">• ${review.updatedat}</span>
+            <span class="review-time">${review.updatedat}</span>
           </div>
           <div class="star-rating">
             ${generateStars(review.rating)}
@@ -318,7 +318,7 @@ function createToiletReviewCard(review, currentUserId = null, showActions = fals
         </div>
         <div class="user-info">
           <div class="user-name-row">
-            <span class="review-time">• ${review.updatedat}</span>
+            <span class="review-time">${review.updatedat}</span>
           </div>
           <div class="star-rating">
             ${generateStars(review.rating)}
