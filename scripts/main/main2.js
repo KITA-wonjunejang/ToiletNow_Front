@@ -11,6 +11,7 @@ kmap.initMap();
 document.querySelector("#regionFilterInput").addEventListener("keyup", async (e) => {
   if (e.key == "Enter") {
     try {
+        console.log('엔터로 마커 표시');
         await selectFilter();
     } catch (err) {
       console.error(`${e.target.value}의 화장실 정보를 받아오지 못했습니다.`, err);
@@ -67,26 +68,23 @@ const selectFilter = async () => {
 
         kmap.moveTo(lat, lon);
 
-        // 선택한 필터 없으면 전체 렌더링
-        if (activeFilters.length == 0) {
+        if (activeFilters.length == 0) { // 선택한 필터 없으면 전체 렌더링
             await kmap.displayAllMarker(json);
-        };
+        }else{ // 선택한 필터 있을 때
 
-        /**
-         * filter: 조건에 부합하는 모든 요소를 포함하는 배열을 리턴.
-            every: 모든 요소가 조건을 충족하면 true, 아니면 false를 리턴 (하나라도 만족 못 하면 false)
-         */
-        
-        let filterResult = json.filter(item =>
-            activeFilters.every(key => {
-                if(!filterMap[key]) return true; // 별점은 따로 필터링 안하니까 넘김
-                return filterMap[key](item);
-            })
-        );
+            /**
+             * filter: 조건에 부합하는 모든 요소를 포함하는 배열을 리턴.
+                every: 모든 요소가 조건을 충족하면 true, 아니면 false를 리턴 (하나라도 만족 못 하면 false)
+            */
+            
+            let filterResult = json.filter(item =>
+                activeFilters.every(key => {
+                    if(!filterMap[key]) return true; // 별점은 따로 필터링 안하니까 넘김
+                    return filterMap[key](item);
+                })
+            );
 
-        if (filterResult.length > 0) {
             await kmap.displayAllMarker(filterResult);
-            kmap.moveTo(lat, lon);
         }
     } catch (err) {
         console.log("정보를 불러올 수 없습니다.", err);
