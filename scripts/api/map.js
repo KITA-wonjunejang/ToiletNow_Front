@@ -172,7 +172,6 @@ const isToiletOpen = (ttime, toptime) => {
     try {
       // 3-1. 시간 형식을 ~로 통일
       toptime = toptime.replace(/-|`|[``]/, "~").replace(/시|[시간]/g, ""); // ~로 통일하고 '시' 제거
-      console.log(toptime);
       // 3-2. 시작시간 종료시간 분리
       const [startStr, endStr] = toptime.split(/∼|~/); // ~가 특수문자인 경우도 있음;;
 
@@ -210,6 +209,7 @@ const isToiletOpen = (ttime, toptime) => {
  * @param {json} json 
  */
 export const displayAllMarker = async (json) => {
+  console.log('마커 표시중•••');
 
   // 마커 초기화
   markerManager.clear();
@@ -284,6 +284,7 @@ export const displayAllMarker = async (json) => {
         console.warn('별점을 불러오지 못했습니다.', err);
       }
     }
+    console.log('👍🏻 마커 표시 완료');
   } catch (err) {
     console.warn("⚠ 화장실 정보를 불러오지 못했습니다.", err);
   }
@@ -304,7 +305,7 @@ export const getRate = async (tid) => {
 const [lat, lon] = await getPosition();
 
 // 마커 클릭시 상세정보 보기
-const detailSlide = (toilet) => {
+const detailSlide = async (toilet) => {
 
   // ttime => 상시,  / toptime => 시간
   console.log(toilet);
