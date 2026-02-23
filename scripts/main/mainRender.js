@@ -1,20 +1,20 @@
-let isLogin = false;
+let isLogin = false; // 로그인 여부
 
 export default function renderMain() {
 
     //[메뉴 사이드바]
     //열기
     document.querySelector('#menuBtn').addEventListener('click', e => {
+        // 부트스트랩의 display 클래스명을 바꿔줌
         document.querySelector('#menuSideBar').classList.toggle('isOpen');
     });
-    //닫기
     const closeBtns = document.querySelectorAll('#closeBtn, #homeBtn');
+
     closeBtns.forEach(el => {
         el.addEventListener('click', () => {
             document.querySelector('#menuSideBar').classList.remove('isOpen');
         });
     });
-
     //로그인전후
     if(isLogin) {
         document.querySelector('#afterLoginContainer').classList.replace('d-none', 'd-block');
